@@ -1,37 +1,37 @@
 import React from 'react';
-import { Search, RotateCcw } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import ScholarshipCard from './ScholarshipCard';
-import Button from '../common/Button';
+import { Glyph, RollingButton } from '../framer/FramerArtwork';
 
+const RISE_CYCLE = ['A', 'B', 'C'];
+
+/**
+ * Responsive 3-column Framer grid with shimmer loading placeholders and spinning-Glyph empty state.
+ */
 export default function ScholarshipGrid({
+  id = 'scholarships-catalog-grid',
   scholarships = [],
   isLoading = false,
   savedIds = [],
-  onToggleSave,
+  onToggleSave = () => {},
   onViewDetails,
-  onWhatsAppShare,
-  onResetFilters,
+  onWhatsAppShare = () => {},
+  onResetFilters = () => {},
 }) {
+  const { t } = useTranslation('pages');
+
   if (isLoading) {
     return (
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div id={id} className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 md:gap-5">
         {[1, 2, 3].map((n) => (
-          <div key={n} className="bg-white rounded-3xl p-7 border border-slate-200/80 space-y-4 animate-pulse">
-            <div className="flex justify-between">
-              <div className="h-5 bg-slate-200 rounded-full w-24"></div>
-              <div className="h-5 bg-slate-200 rounded-full w-28"></div>
-            </div>
-            <div className="h-7 bg-slate-200 rounded-lg w-4/5"></div>
-            <div className="h-4 bg-slate-100 rounded w-1/2"></div>
-            <div className="space-y-2 pt-2">
-              <div className="h-3 bg-slate-100 rounded w-full"></div>
-              <div className="h-3 bg-slate-100 rounded w-3/4"></div>
-            </div>
-            <div className="pt-6 flex justify-between gap-3">
-              <div className="h-10 bg-slate-200 rounded-xl flex-1"></div>
-              <div className="h-10 bg-slate-200 rounded-xl w-10"></div>
-              <div className="h-10 bg-slate-200 rounded-xl w-10"></div>
-            </div>
+          <div
+            key={n}
+            className="bg-[#f4f4f5] rounded-[22px] p-4 space-y-4 animate-pulse"
+          >
+            <div className="h-4 bg-[#e8e8eb] rounded-full w-28" />
+            <div className="aspect-[16/10] bg-[#e8e8eb] rounded-[16px]" />
+            <div className="h-5 bg-[#e8e8eb] rounded w-3/4" />
+            <div className="h-4 bg-[#e8e8eb] rounded w-1/2" />
           </div>
         ))}
       </div>
@@ -40,33 +40,43 @@ export default function ScholarshipGrid({
 
   if (scholarships.length === 0) {
     return (
-      <div className="bg-white rounded-3xl p-12 sm:p-16 border border-slate-200 text-center max-w-lg mx-auto shadow-sm space-y-4">
-        <div className="w-16 h-16 bg-indigo-50 text-indigo-600 rounded-full flex items-center justify-center mx-auto shadow-inner">
-          <Search className="w-8 h-8" />
+      <div
+        id={id}
+        className="w-full bg-[#f4f4f5] rounded-[22px] py-[70px] px-5 flex flex-col items-center text-center gap-3"
+      >
+        <div className="w-[40px] h-[40px]">
+          <Glyph
+            shape="asterisk"
+            color="#171717"
+            weight={6}
+            spin={14}
+            className="w-full h-full"
+          />
         </div>
-        <h3 className="text-xl font-black text-slate-900">No scholarships match your filters</h3>
-        <p className="text-xs sm:text-sm text-slate-500 max-w-xs mx-auto leading-relaxed">
-          Try expanding your search keywords or resetting the category and location filters.
+        <h3 className="text-[21px] font-medium leading-[1.25] tracking-[-0.035em] text-[#171717]">
+          {t('directory.emptyTitle')}
+        </h3>
+        <p className="text-[15.5px] leading-[1.55] tracking-[-0.02em] text-[#5f5f66] max-w-md">
+          {t('directory.emptyDescription')}
         </p>
-        <Button 
-          variant="primary" 
-          size="md" 
-          icon={RotateCcw} 
-          onClick={onResetFilters}
-          className="mx-auto"
-        >
-          Reset All Filters
-        </Button>
+        <div className="pt-2">
+          <RollingButton
+            label={t('directory.resetButton')}
+            variant="dark"
+            onClick={onResetFilters}
+          />
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      {scholarships.map((s) => (
+    <div id={id} className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 md:gap-5">
+      {scholarships.map((s, idx) => (
         <ScholarshipCard
           key={s.id}
           scholarship={s}
+          riseVariant={RISE_CYCLE[idx % RISE_CYCLE.length]}
           isSaved={savedIds.includes(s.id)}
           onToggleSave={onToggleSave}
           onViewDetails={onViewDetails}

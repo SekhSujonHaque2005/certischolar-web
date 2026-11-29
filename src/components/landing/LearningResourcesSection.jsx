@@ -1,25 +1,27 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { ScrollReveal } from '../../hooks/useScrollReveal';
 import { ArrowUpRight } from 'lucide-react';
+import { navigateTo } from '../../utils/navigation';
 
 const ARTICLES = [
   {
     title: "How We Verify Academic Marksheets Online",
     description: "A quick guide on how 10th and 12th board marks are checked safely to give you the highest scholarship you deserve.",
-    image: "https://framerusercontent.com/images/AuNMTxFb2gdYMgzE5W1TQXHnLs4.jpg?width=2000&height=1333",
-    slug: "#resources"
+    image: "/images/card-code.jpg",
+    slug: "/resources/marksheet-verification-guide"
   },
   {
     title: "How to Get the Maximum Scholarship Amount",
     description: "Understand how the system automatically selects the highest scholarship benefit for your branch and category.",
-    image: "https://framerusercontent.com/images/NaGMKeql8FnolnikdR35FIRdg.jpg?width=2000&height=1333",
-    slug: "#resources"
+    image: "/images/card-finance.jpg",
+    slug: "/resources/maximum-scholarship-rules"
   },
   {
     title: "Keeping Your Personal Data Safe & Private",
     description: "How your certificates, roll numbers, and personal details stay encrypted and secure under Indian privacy laws.",
-    image: "https://framerusercontent.com/images/C1KpNH6IWsrXJkqpcGfPeLfsb8.jpg?width=2000&height=1333",
-    slug: "#resources"
+    image: "/images/card-data.jpg",
+    slug: "/resources/dpdp-student-privacy"
   }
 ];
 
@@ -30,6 +32,10 @@ const ARTICLES = [
  * authentic photography, and minimal typographic hierarchy.
  */
 export default function LearningResourcesSection() {
+  const { t } = useTranslation('landing');
+  const rawArticles = t('resources.articles', { returnObjects: true });
+  const articles = Array.isArray(rawArticles) ? rawArticles : ARTICLES;
+
   return (
     <section id="resources" className="w-full max-w-[1400px] mx-auto px-4 sm:px-8 py-20 sm:py-28 select-none">
       
@@ -46,18 +52,18 @@ export default function LearningResourcesSection() {
                 </svg>
               </div>
               <span className="text-[12px] font-semibold text-slate-500 font-['Manrope'] uppercase tracking-wider">
-                Helpful Guides
+                {t('resources.eyebrow')}
               </span>
             </div>
 
             {/* Headline */}
             <h2 className="text-[38px] sm:text-[46px] font-medium text-[#171717] tracking-[-0.04em] leading-[1.12] font-['Manrope']">
-              Simple Guides for Your Application.
+              {t('resources.headline')}
             </h2>
             
             {/* Subhead */}
             <p className="text-[15.5px] text-[#6b6b75] max-w-2xl font-normal leading-relaxed font-['Manrope']">
-              Step-by-step articles to help you understand eligibility, prepare your documents, and get your scholarship approved.
+              {t('resources.subheadline')}
             </p>
           </div>
         </ScrollReveal>
@@ -65,19 +71,36 @@ export default function LearningResourcesSection() {
         {/* Action Button matching Framer outline button */}
         <ScrollReveal yOffset={30} delay={100}>
           <a
-            href="#scholarships"
+            href="/resources"
+            onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+              e.preventDefault();
+              navigateTo('/resources');
+            }}
             className="group inline-flex items-center gap-2 border border-[#171717] rounded-full px-6 py-2.5 text-[14px] font-semibold text-[#171717] hover:bg-[#171717] hover:text-white transition-all cursor-pointer font-['Manrope'] shrink-0"
           >
-            <span>Explore All Articles</span>
+            <span>{t('resources.exploreAll')}</span>
           </a>
         </ScrollReveal>
       </div>
 
       {/* 3 Articles Grid matching Framer exact layout */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-10">
-        {ARTICLES.map((article, idx) => (
-          <ScrollReveal key={idx} yOffset={40} delay={idx * 120} duration={800}>
-            <div className="group flex flex-col cursor-pointer select-none">
+        {articles.map((article, idx) => {
+          const slug = article.slug && !article.slug.startsWith('#')
+            ? article.slug
+            : `/resources/${idx === 0 ? 'marksheet-verification-guide' : idx === 1 ? 'maximum-scholarship-rules' : 'dpdp-student-privacy'}`;
+          return (
+            <ScrollReveal key={idx} yOffset={40} delay={idx * 120} duration={800}>
+              <a
+                href={slug}
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                  e.preventDefault();
+                  navigateTo(slug);
+                }}
+                className="group flex flex-col cursor-pointer select-none"
+              >
               
               {/* Image Container with floating arrow in top-right */}
               <div className="relative aspect-[16/11] rounded-[24px] overflow-hidden bg-slate-100 shadow-xs">
@@ -106,14 +129,15 @@ export default function LearningResourcesSection() {
 
               {/* Read Article Link */}
               <div className="mt-3">
-                <span className="text-[14px] font-semibold text-[#171717] hover:underline font-['Manrope']">
-                  Read Article
+                <span className="text-[14px] font-semibold text-[#171717] group-hover:underline font-['Manrope']">
+                  {t('resources.readArticle')}
                 </span>
               </div>
 
-            </div>
-          </ScrollReveal>
-        ))}
+              </a>
+            </ScrollReveal>
+          );
+        })}
       </div>
 
     </section>

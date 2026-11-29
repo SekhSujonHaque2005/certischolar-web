@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 
 const TECH_LOGOS = [
   {
@@ -89,19 +90,22 @@ const TECH_LOGOS = [
  * representing CertiScholar's real enterprise technology architecture and SRS specifications.
  */
 export default function TrustStatsGrid({
-  headline = "Built on trusted, secure technology.",
-  sublabel = "Fast, reliable, and verified with top institutional security standards.",
+  headline,
+  sublabel,
 }) {
+  const { t } = useTranslation('landing');
+  const resolvedHeadline = headline ?? t('trustStats.headline');
+  const resolvedSublabel = sublabel ?? t('trustStats.sublabel');
   return (
     <div className="w-full bg-[#f4f4f5] rounded-[28px] pt-[44px] pb-[48px] px-4 sm:px-8 space-y-[34px] overflow-hidden select-none">
       
       {/* Copy Matching Framer LEROVA Typography */}
       <div className="text-center space-y-[6px]">
         <h2 className="text-[17px] font-medium text-[#171717] tracking-[-0.51px] leading-[22.1px] font-['Manrope']">
-          {headline}
+          {resolvedHeadline}
         </h2>
-        <p className="text-[13.5px] font-normal text-[#9a9aa1] tracking-[-0.2025px] leading-[19.575px] max-w-xl mx-auto font-['Manrope']">
-          {sublabel}
+        <p className="text-[13.5px] font-normal text-[#52525b] tracking-[-0.2025px] leading-[19.575px] max-w-xl mx-auto font-['Manrope']">
+          {resolvedSublabel}
         </p>
       </div>
 

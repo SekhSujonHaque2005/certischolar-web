@@ -1,106 +1,153 @@
 import React from 'react';
-import { Search, RotateCcw } from 'lucide-react';
-import Button from '../common/Button';
+import { useTranslation } from 'react-i18next';
+import { Bookmark, RotateCcw, Search, X } from 'lucide-react';
+import FilterTabBar from '../common/FilterTabBar';
+import AriaListbox from '../common/AriaListbox';
 
+/**
+ * Framer LEROVA Courses-style search bar, stacked FilterTabBar rows, and accessible sort/shortlist strip.
+ */
 export default function ScholarshipFilterBar({
   searchTerm = '',
-  onSearchChange,
+  onSearchChange = () => {},
   selectedCategory = 'All',
-  onCategoryChange,
+  onCategoryChange = () => {},
   selectedLevel = 'All',
-  onLevelChange,
-  selectedLocation = 'All',
-  onLocationChange,
-  onReset,
+  onLevelChange = () => {},
+  sortBy = 'deadline',
+  onSortChange = () => {},
+  onlySaved = false,
+  onToggleOnlySaved = () => {},
+  savedCount = 0,
+  onReset = () => {},
   resultsCount = 0,
   searchInputRef,
 }) {
+  const { t } = useTranslation(['pages', 'landing']);
+
+  const rawCategories = t('pages:directory.categoryTabs', { returnObjects: true });
+  const categoryTabs = Array.isArray(rawCategories)
+    ? rawCategories
+    : [
+        { id: 'All', label: 'All Schemes' },
+        { id: 'Merit', label: 'Merit & Entrance' },
+        { id: 'Need-Based', label: 'Need-Based (EWS)' },
+        { id: 'Special Wards', label: 'Wards & Sports' },
+      ];
+
+  const rawLevels = t('pages:directory.levelTabs', { returnObjects: true });
+  const levelTabs = Array.isArray(rawLevels)
+    ? rawLevels
+    : [
+        { id: 'All', label: 'All Levels' },
+        { id: 'Undergraduate', label: 'Undergraduate' },
+        { id: 'Postgraduate', label: 'Postgraduate' },
+        { id: 'All Levels', label: 'All University Levels' },
+      ];
+
+  const rawSorts = t('pages:directory.sortOptions', { returnObjects: true });
+  const sortOptions = Array.isArray(rawSorts)
+    ? rawSorts
+    : [
+        { value: 'deadline', label: 'Soonest Deadline' },
+        { value: 'cutoff', label: 'Lowest Cutoff %' },
+      ];
+
   return (
-    <div className="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-slate-200/90 mb-8 space-y-4">
-      {/* Search Bar with Key Shortcut Indicator */}
-      <div className="relative">
-        <Search className="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" />
+    <div className="space-y-4">
+      {/* Framer Rounded Fog Search Bar */}
+      <div className="w-full max-w-[680px] bg-[#f4f4f5] rounded-full px-5 py-2.5 flex items-center gap-3 border border-[rgba(23,23,23,0.06)] focus-within:bg-white focus-within:border-[#171717] transition-colors">
+        <Search className="w-4 h-4 text-[#52525b] shrink-0" aria-hidden="true" />
         <input
           ref={searchInputRef}
-          type="text"
+          type="search"
           value={searchTerm}
-          onChange={(e) => onSearchChange && onSearchChange(e.target.value)}
-          placeholder="Search by scheme name, university, or eligibility keywords... (Press / to focus)"
-          className="w-full pl-12 pr-12 py-3.5 bg-slate-50 border border-slate-200 rounded-2xl text-xs sm:text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-600/30 focus:bg-white transition"
+          onChange={(e) => onSearchChange(e.target.value)}
+          placeholder={t('pages:directory.searchPlaceholder')}
+          aria-label={t('pages:directory.searchPlaceholder')}
+          className="flex-1 bg-transparent text-[15.5px] text-[#171717] placeholder:text-[#5f5f66] focus:outline-none min-h-[36px]"
         />
-        <span className="hidden sm:inline-block absolute right-4 top-1/2 -translate-y-1/2 text-[10px] bg-slate-200 text-slate-600 px-2 py-0.5 rounded-md font-mono">
-          /
-        </span>
+        {searchTerm ? (
+          <button
+            type="button"
+            onClick={() => onSearchChange('')}
+            aria-label={t('pages:directory.clearSearch')}
+            className="w-8 h-8 rounded-full hover:bg-[#e8e8eb] flex items-center justify-center text-[#52525b] hover:text-[#171717] transition-colors cursor-pointer"
+          >
+            <X className="w-4 h-4" aria-hidden="true" />
+          </button>
+        ) : (
+          <span
+            aria-hidden="true"
+            className="hidden sm:inline-flex items-center justify-center px-2 py-0.5 rounded-full bg-white text-[11px] font-medium text-[#52525b] border border-[rgba(23,23,23,0.09)]"
+          >
+            /
+          </span>
+        )}
       </div>
 
-      {/* Dropdown Filters Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
-        <div>
-          <label className="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">
-            Category
-          </label>
-          <select
-            value={selectedCategory}
-            onChange={(e) => onCategoryChange && onCategoryChange(e.target.value)}
-            className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-600/30 cursor-pointer"
-          >
-            <option value="All">All Categories</option>
-            <option value="Merit">Merit & Entrance</option>
-            <option value="Need-Based">Need-Based (EWS)</option>
-            <option value="Faculty Wards">Faculty & Teacher Wards</option>
-            <option value="Research">Research & STEM</option>
-            <option value="Diversity">Diversity & Leadership</option>
-          </select>
-        </div>
+      {/* Stacked Framer Filter Tab Rows + Utility Controls */}
+      <div className="flex flex-col gap-2.5">
+        <FilterTabBar
+          tabs={categoryTabs}
+          activeId={selectedCategory}
+          onChange={onCategoryChange}
+          controlsId="scholarships-catalog-grid"
+          ariaLabel={t('pages:directory.categoryAria')}
+          idPrefix="sch-cat"
+        />
 
-        <div>
-          <label className="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">
-            Education Level
-          </label>
-          <select
-            value={selectedLevel}
-            onChange={(e) => onLevelChange && onLevelChange(e.target.value)}
-            className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-600/30 cursor-pointer"
-          >
-            <option value="All">All Education Levels</option>
-            <option value="Undergraduate">Undergraduate (UG)</option>
-            <option value="Postgraduate">Postgraduate (PG)</option>
-            <option value="All Levels">All University Levels</option>
-          </select>
-        </div>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <FilterTabBar
+            tabs={levelTabs}
+            activeId={selectedLevel}
+            onChange={onLevelChange}
+            controlsId="scholarships-catalog-grid"
+            ariaLabel={t('pages:directory.levelAria')}
+            idPrefix="sch-lvl"
+          />
 
-        <div>
-          <label className="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">
-            Location / Region
-          </label>
-          <select
-            value={selectedLocation}
-            onChange={(e) => onLocationChange && onLocationChange(e.target.value)}
-            className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-600/30 cursor-pointer"
-          >
-            <option value="All">All Locations</option>
-            <option value="Punjab">Punjab (LPU Campus)</option>
-            <option value="National">National (India)</option>
-            <option value="International">International</option>
-          </select>
-        </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={onToggleOnlySaved}
+              aria-pressed={onlySaved}
+              className={`min-h-[42px] px-4 py-2 rounded-full text-[13px] font-medium inline-flex items-center gap-2 border transition-colors cursor-pointer ${
+                onlySaved
+                  ? 'bg-[#171717] text-white border-[#171717]'
+                  : 'bg-[#f4f4f5] text-[#171717] border-[rgba(23,23,23,0.09)] hover:bg-[#e8e8eb]'
+              }`}
+            >
+              <Bookmark className={`w-3.5 h-3.5 ${onlySaved ? 'fill-current' : ''}`} aria-hidden="true" />
+              <span>{t('pages:directory.savedFilter', { count: savedCount })}</span>
+            </button>
 
-        <div className="flex items-end gap-2">
-          <Button 
-            variant="secondary" 
-            size="md" 
-            className="w-full h-[42px]"
-          >
-            {resultsCount} Available Schemes
-          </Button>
+            <div className="w-[180px]">
+              <AriaListbox
+                id="sch-sort-listbox"
+                variant="field"
+                ariaLabel={t('pages:directory.sortAria')}
+                options={sortOptions}
+                value={sortBy}
+                onChange={onSortChange}
+                triggerClassName="bg-[#f4f4f5] hover:bg-[#e8e8eb] border-[rgba(23,23,23,0.09)] rounded-full px-4 py-2 text-[13px] font-medium text-[#171717] min-h-[42px]"
+              />
+            </div>
 
-          <button
-            onClick={onReset}
-            title="Reset Filters"
-            className="h-[42px] px-3 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl transition cursor-pointer"
-          >
-            <RotateCcw className="w-4 h-4" />
-          </button>
+            <button
+              type="button"
+              onClick={onReset}
+              aria-label={t('landing:scholarshipFilter.resetFilters')}
+              title={t('landing:scholarshipFilter.resetFilters')}
+              className="min-h-[42px] min-w-[42px] px-3.5 rounded-full bg-[#f4f4f5] hover:bg-[#e8e8eb] text-[#171717] border border-[rgba(23,23,23,0.09)] inline-flex items-center justify-center transition-colors cursor-pointer"
+            >
+              <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+            </button>
+
+            <span className="text-[13px] font-medium text-[#52525b] px-2 tabular-nums">
+              {t('landing:scholarshipFilter.availableCount', { count: resultsCount })}
+            </span>
+          </div>
         </div>
       </div>
     </div>

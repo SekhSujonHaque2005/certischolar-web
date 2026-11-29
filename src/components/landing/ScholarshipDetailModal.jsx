@@ -1,116 +1,205 @@
-import React from 'react';
-import { X, Share2, ArrowRight, CheckCircle2, MapPin, Building2 } from 'lucide-react';
-import Badge from '../common/Badge';
-import Button from '../common/Button';
+import React, { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { ArrowRight, Building2, CheckCircle2, MapPin, Share2 } from 'lucide-react';
+import DialogModal from '../common/DialogModal';
+import { Eyebrow, RollingButton } from '../framer/FramerArtwork';
+import { evaluateEligibility } from '../../utils/eligibility';
+import { navigateTo } from '../../utils/navigation';
 
+/**
+ * Framer-styled quick preview modal with inline Eligibility Pre-checker and full detail link.
+ */
 export default function ScholarshipDetailModal({
   scholarship,
   onClose,
   onApply,
   onWhatsAppShare,
 }) {
-  if (!scholarship) return null;
+  const { t } = useTranslation(['landing', 'pages']);
+  const [percentage, setPercentage] = useState('');
+  const [annualIncome, setAnnualIncome] = useState('');
+
+  const rawDocuments = t('landing:scholarshipModal.documents', { returnObjects: true });
+  const documents = Array.isArray(rawDocuments) ? rawDocuments : [];
+
+  const preCheck = useMemo(
+    () => evaluateEligibility(scholarship, { percentage, annualIncome }),
+    [scholarship, percentage, annualIncome],
+  );
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4">
-      <div className="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 space-y-6 max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
-        
-        {/* Modal Header */}
-        <div className="flex items-start justify-between pb-4 border-b border-slate-100">
-          <div>
-            <Badge variant="indigo" className="mb-2">
-              {scholarship.category}
-            </Badge>
-            <h3 className="text-2xl font-black text-slate-900 leading-tight">
+    <DialogModal
+      open={Boolean(scholarship)}
+      onClose={onClose}
+      titleId="scholarship-detail-title"
+      closeLabel={t('landing:scholarshipModal.closeLabel')}
+      maxWidthClass="max-w-2xl"
+      backdropClassName="bg-black/55 backdrop-blur-xs"
+      panelClassName="bg-white rounded-[28px] w-full p-6 sm:p-8 space-y-5 max-h-[90vh] overflow-y-auto shadow-2xl border border-[rgba(23,23,23,0.09)] relative"
+    >
+      {scholarship && (
+        <>
+          <div className="pb-4 border-b border-[rgba(23,23,23,0.09)] pr-10 space-y-2">
+            <Eyebrow label={scholarship.category} />
+            <h3 id="scholarship-detail-title" className="text-2xl sm:text-[26px] font-medium tracking-[-0.03em] text-[#171717] leading-tight">
               {scholarship.title}
             </h3>
-            <p className="text-xs text-slate-500 font-medium mt-1 flex items-center gap-2">
-              <Building2 className="w-3.5 h-3.5 text-slate-400" />
+            <p className="text-xs text-[#52525b] font-medium flex flex-wrap items-center gap-2">
+              <Building2 className="w-3.5 h-3.5 text-[#171717]" aria-hidden="true" />
               <span>{scholarship.publisher}</span>
-              <span>•</span>
-              <MapPin className="w-3.5 h-3.5 text-slate-400" />
+              <span aria-hidden="true">&middot;</span>
+              <MapPin className="w-3.5 h-3.5 text-[#171717]" aria-hidden="true" />
               <span>{scholarship.location}</span>
             </p>
           </div>
-          <button 
-            onClick={onClose}
-            className="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition cursor-pointer"
-          >
-            <X className="w-5 h-5" />
-          </button>
-        </div>
 
-        {/* Modal Content Details */}
-        <div className="space-y-5 text-xs text-slate-600">
-          {/* Key Metric Highlights */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 bg-slate-50 p-4 rounded-2xl border border-slate-200/80">
-            <div>
-              <span className="text-[10px] text-slate-400 block font-bold uppercase tracking-wider">Benefit</span>
-              <span className="font-black text-indigo-700 text-sm">{scholarship.benefit}</span>
+          <div className="space-y-5 text-xs text-[#5f5f66]">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-[#f4f4f5] p-4 rounded-[18px] border border-[rgba(23,23,23,0.06)]">
+              <div>
+                <span className="text-[11px] text-[#52525b] block font-medium uppercase tracking-wider">
+                  {t('landing:scholarshipModal.benefitLabel')}
+                </span>
+                <span className="font-semibold text-[#171717] text-sm">{scholarship.benefit}</span>
+              </div>
+              <div>
+                <span className="text-[11px] text-[#52525b] block font-medium uppercase tracking-wider">
+                  {t('landing:scholarshipModal.minPercentageLabel')}
+                </span>
+                <span className="font-semibold text-[#171717] text-sm tabular-nums">{scholarship.minPercentage}%</span>
+              </div>
+              <div>
+                <span className="text-[11px] text-[#52525b] block font-medium uppercase tracking-wider">
+                  {t('landing:scholarshipModal.deadlineLabel')}
+                </span>
+                <span className="font-semibold text-[#171717] text-sm tabular-nums">{scholarship.deadline}</span>
+              </div>
             </div>
+
             <div>
-              <span className="text-[10px] text-slate-400 block font-bold uppercase tracking-wider">Min. Percentage</span>
-              <span className="font-black text-slate-800 text-sm">{scholarship.minPercentage}%</span>
+              <h4 className="font-medium text-[#171717] text-sm mb-1.5">
+                {t('landing:scholarshipModal.aboutHeading')}
+              </h4>
+              <p className="leading-relaxed text-[13.5px] text-[#5f5f66]">{scholarship.description}</p>
             </div>
+
+            {/* Inline Quick Eligibility Pre-checker */}
+            <div className="bg-[#f4f4f5] rounded-[18px] p-4 space-y-3 border border-[rgba(23,23,23,0.06)]">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-semibold text-[#171717]">
+                  {t('pages:preChecker.title')}
+                </span>
+                <span className="text-[11px] font-medium text-[#52525b]">
+                  {t('pages:preChecker.subtitle')}
+                </span>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label htmlFor="modal-pct-input" className="text-[11px] font-semibold text-[#171717] block mb-1">
+                    {t('pages:preChecker.marksLabel')}
+                  </label>
+                  <input
+                    id="modal-pct-input"
+                    type="number"
+                    min="0"
+                    max="100"
+                    step="0.1"
+                    value={percentage}
+                    onChange={(e) => setPercentage(e.target.value)}
+                    placeholder="e.g. 92"
+                    className="w-full px-3 py-2 rounded-xl bg-white text-sm text-[#171717] border border-[rgba(23,23,23,0.1)] focus:outline-none focus:border-[#171717]"
+                  />
+                </div>
+                {typeof scholarship.maxAnnualIncome === 'number' && scholarship.maxAnnualIncome > 0 && (
+                  <div>
+                    <label htmlFor="modal-income-input" className="text-[11px] font-semibold text-[#171717] block mb-1">
+                      {t('pages:preChecker.incomeLabel')}
+                    </label>
+                    <input
+                      id="modal-income-input"
+                      type="number"
+                      min="0"
+                      step="1000"
+                      value={annualIncome}
+                      onChange={(e) => setAnnualIncome(e.target.value)}
+                      placeholder="e.g. 180000"
+                      className="w-full px-3 py-2 rounded-xl bg-white text-sm text-[#171717] border border-[rgba(23,23,23,0.1)] focus:outline-none focus:border-[#171717]"
+                    />
+                  </div>
+                )}
+              </div>
+              {preCheck.status !== 'incomplete' && (
+                <div
+                  role="status"
+                  className={`rounded-xl px-3.5 py-2 text-xs font-medium ${
+                    preCheck.status === 'eligible'
+                      ? 'bg-[#bfe9d2] text-[#171717]'
+                      : preCheck.status === 'quorum'
+                        ? 'bg-[#ffe08a] text-[#171717]'
+                        : 'bg-white text-[#171717] border border-[rgba(23,23,23,0.14)]'
+                  }`}
+                >
+                  {t(`pages:preChecker.verdicts.${preCheck.status}`)}
+                </div>
+              )}
+            </div>
+
             <div>
-              <span className="text-[10px] text-slate-400 block font-bold uppercase tracking-wider">Application Deadline</span>
-              <span className="font-black text-emerald-700 text-sm">{scholarship.deadline}</span>
+              <h4 className="font-medium text-[#171717] text-sm mb-2">
+                {t('landing:scholarshipModal.documentsHeading')}
+              </h4>
+              <ul className="space-y-1.5 text-[13px] text-[#5f5f66]">
+                {documents.map((doc) => (
+                  <li key={doc} className="flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-[#171717] shrink-0" aria-hidden="true" />
+                    <span>{doc}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
 
-          {/* Scheme Description */}
-          <div>
-            <h4 className="font-black text-slate-900 text-sm mb-1.5">About the Scheme</h4>
-            <p className="leading-relaxed text-slate-600">{scholarship.description}</p>
+          <div className="pt-4 border-t border-[rgba(23,23,23,0.09)] flex items-center justify-between gap-3 flex-wrap">
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => onWhatsAppShare && onWhatsAppShare(scholarship)}
+                className="min-h-[44px] flex items-center gap-1.5 px-4 py-2 rounded-full border border-[rgba(23,23,23,0.14)] text-[#171717] bg-[#f4f4f5] text-xs font-semibold hover:bg-[#e8e8eb] transition cursor-pointer"
+              >
+                <Share2 className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>{t('landing:scholarshipModal.shareWhatsApp')}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  const id = scholarship.id;
+                  onClose();
+                  navigateTo(`/scholarships/${encodeURIComponent(id)}`);
+                }}
+                className="min-h-[44px] px-4 py-2 rounded-full text-xs font-semibold text-[#171717] hover:bg-[#f4f4f5] transition cursor-pointer underline"
+              >
+                {t('pages:directory.openFullDetails')}
+              </button>
+            </div>
+
+            <div className="flex items-center gap-2">
+              <RollingButton
+                label={t('landing:scholarshipModal.close')}
+                variant="outline"
+                onClick={onClose}
+              />
+              <button
+                type="button"
+                onClick={onApply}
+                className="min-h-[44px] px-5 py-2.5 rounded-full bg-[#171717] hover:bg-black text-white text-xs font-semibold inline-flex items-center gap-2 transition-colors cursor-pointer"
+              >
+                <span>{t('landing:scholarshipModal.applyCta')}</span>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </button>
+            </div>
           </div>
-
-          {/* Required Verification Documents */}
-          <div>
-            <h4 className="font-black text-slate-900 text-sm mb-2">Required Verification Documents</h4>
-            <ul className="space-y-1.5 text-slate-600">
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>Original 10th & 12th Standard Marksheets (Classified via M3)</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>Annual Family Income Certificate issued by Sub-Divisional Magistrate / Tehsildar</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>Proof of Enrollment / LPUNEST Registration Receipt</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        {/* Modal Action Controls */}
-        <div className="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
-          <button
-            onClick={() => onWhatsAppShare && onWhatsAppShare(scholarship)}
-            className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-emerald-200 text-emerald-700 bg-emerald-50 text-xs font-bold hover:bg-emerald-100 transition cursor-pointer"
-          >
-            <Share2 className="w-4 h-4" />
-            <span>Share on WhatsApp</span>
-          </button>
-
-          <div className="flex gap-2">
-            <Button variant="outline" size="md" onClick={onClose}>
-              Close
-            </Button>
-            <Button 
-              variant="primary" 
-              size="md" 
-              icon={ArrowRight} 
-              iconPosition="right"
-              onClick={onApply}
-            >
-              Apply with Student Passport
-            </Button>
-          </div>
-        </div>
-
-      </div>
-    </div>
+        </>
+      )}
+    </DialogModal>
   );
 }

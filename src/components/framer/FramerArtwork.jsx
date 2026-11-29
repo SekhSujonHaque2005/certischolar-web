@@ -362,6 +362,161 @@ export function Art({
     );
   }
 
+  if (kind === 'laptop') {
+    return (
+      <svg viewBox="0 0 120 120" className={className} aria-hidden="true">
+        <motion.g
+          animate={active ? { y: [-2, 2] } : undefined}
+          transition={
+            active
+              ? { duration: 3.4, repeat: Infinity, repeatType: 'mirror', ease: 'easeInOut' }
+              : undefined
+          }
+        >
+          <rect x="20" y="28" width="80" height="54" rx="8" fill={paper} stroke={ink} strokeWidth="3" strokeLinejoin="round" />
+          <rect x="27" y="35" width="66" height="40" rx="4" fill={tintA} stroke={ink} strokeWidth="2.2" strokeLinejoin="round" />
+          <circle cx="60" cy="55" r="11" fill={paper} stroke={ink} strokeWidth="2.4" />
+          <polygon points="57,50 66,55 57,60" fill={ink} />
+          <path d="M12 84 H108 L100 94 H20 Z" fill={ink} stroke={ink} strokeWidth="2" strokeLinejoin="round" />
+          <motion.circle
+            cx="96"
+            cy="24"
+            r="5"
+            fill={accent}
+            stroke={ink}
+            strokeWidth="2.2"
+            animate={active ? { scale: [0.88, 1.14] } : undefined}
+            transition={
+              active
+                ? { duration: 2, repeat: Infinity, repeatType: 'mirror', ease: 'easeInOut' }
+                : undefined
+            }
+            style={{ originX: '96px', originY: '24px' }}
+          />
+        </motion.g>
+      </svg>
+    );
+  }
+
+  if (kind === 'pencil') {
+    return (
+      <svg viewBox="0 0 120 120" className={className} aria-hidden="true">
+        <path
+          d="M22 92 Q36 82 48 91 T74 90 T96 92"
+          fill="none"
+          stroke={accent}
+          strokeWidth="3"
+          strokeLinecap="round"
+        />
+        <motion.g
+          animate={active ? { x: [-2, 2], y: [-2, 2], rotate: [-1.5, 1.5] } : undefined}
+          transition={
+            active
+              ? { duration: 3, repeat: Infinity, repeatType: 'mirror', ease: 'easeInOut' }
+              : undefined
+          }
+          style={{ originX: '60px', originY: '60px' }}
+        >
+          <g transform="rotate(-40 60 56)">
+            <rect x="49" y="22" width="22" height="58" rx="4" fill={tintC} stroke={ink} strokeWidth="3" strokeLinejoin="round" />
+            <rect x="49" y="18" width="22" height="12" rx="4" fill={tintA} stroke={ink} strokeWidth="3" strokeLinejoin="round" />
+            <polygon points="49,80 71,80 60,98" fill={paper} stroke={ink} strokeWidth="3" strokeLinejoin="round" />
+            <polygon points="56,91 64,91 60,98" fill={ink} />
+          </g>
+        </motion.g>
+      </svg>
+    );
+  }
+
+  if (kind === 'bubbles') {
+    return (
+      <svg viewBox="0 0 120 120" className={className} aria-hidden="true">
+        <motion.g
+          animate={active ? { y: [-2.5, 2.5] } : undefined}
+          transition={
+            active
+              ? { duration: 3.2, repeat: Infinity, repeatType: 'mirror', ease: 'easeInOut' }
+              : undefined
+          }
+        >
+          <path
+            d="M16 26 H76 A10 10 0 0 1 86 36 V60 A10 10 0 0 1 76 70 H42 L26 82 V70 H16 A10 10 0 0 1 6 60 V36 A10 10 0 0 1 16 26 Z"
+            transform="translate(8 0)"
+            fill={tintA}
+            stroke={ink}
+            strokeWidth="3"
+            strokeLinejoin="round"
+          />
+          <circle cx="34" cy="48" r="3.5" fill={ink} />
+          <circle cx="50" cy="48" r="3.5" fill={ink} />
+          <circle cx="66" cy="48" r="3.5" fill={ink} />
+        </motion.g>
+        <path
+          d="M58 60 H100 A8 8 0 0 1 108 68 V86 A8 8 0 0 1 100 94 H90 V104 L77 94 H58 A8 8 0 0 1 50 86 V68 A8 8 0 0 1 58 60 Z"
+          fill={ink}
+          stroke={ink}
+          strokeWidth="2.6"
+          strokeLinejoin="round"
+        />
+        <line x1="63" y1="73" x2="95" y2="73" stroke={paper} strokeWidth="2.8" strokeLinecap="round" />
+        <line x1="63" y1="82" x2="83" y2="82" stroke={paper} strokeWidth="2.8" strokeLinecap="round" />
+      </svg>
+    );
+  }
+
+  if (kind === 'shapes') {
+    return (
+      <svg viewBox="0 0 120 120" className={className} aria-hidden="true">
+        <motion.polygon
+          points="44,18 68,58 20,58"
+          fill={tintB}
+          stroke={ink}
+          strokeWidth="3"
+          strokeLinejoin="round"
+          animate={active ? { y: [-2, 2] } : undefined}
+          transition={
+            active
+              ? { duration: 3, repeat: Infinity, repeatType: 'mirror', ease: 'easeInOut' }
+              : undefined
+          }
+        />
+        <motion.rect
+          x="78"
+          y="24"
+          width="20"
+          height="20"
+          rx="5"
+          fill={tintC}
+          stroke={ink}
+          strokeWidth="3"
+          animate={active ? { rotate: [-4, 4] } : undefined}
+          transition={
+            active
+              ? { duration: 3.4, repeat: Infinity, repeatType: 'mirror', ease: 'easeInOut' }
+              : undefined
+          }
+          style={{ originX: '88px', originY: '34px' }}
+        />
+        <rect x="26" y="66" width="34" height="34" rx="8" fill={tintA} stroke={ink} strokeWidth="3" strokeLinejoin="round" />
+        <motion.circle
+          cx="82"
+          cy="82"
+          r="18"
+          fill={accent}
+          stroke={ink}
+          strokeWidth="3"
+          animate={active ? { scale: [0.95, 1.05] } : undefined}
+          transition={
+            active
+              ? { duration: 2.6, repeat: Infinity, repeatType: 'mirror', ease: 'easeInOut' }
+              : undefined
+          }
+          style={{ originX: '82px', originY: '82px' }}
+        />
+      </svg>
+    );
+  }
+
   return null;
 }
 
@@ -439,7 +594,7 @@ export function CountUpNumber({
   className = '',
 }) {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, amount: 0.6 });
+  const inView = useInView(ref, { once: true, amount: 0.1 });
   const reduced = useReducedMotion();
   const [display, setDisplay] = useState(0);
 

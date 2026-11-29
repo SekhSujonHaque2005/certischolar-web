@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { ScrollReveal } from '../../hooks/useScrollReveal';
 
 /**
@@ -7,9 +8,12 @@ import { ScrollReveal } from '../../hooks/useScrollReveal';
  * luxury Manrope typography, and pill email input with embedded black Subscribe button.
  */
 export default function NewsletterSection({
-  headline = "Never Miss a Scholarship Deadline.",
-  description = "Get notified about new scholarships, application deadlines, and fee concession updates directly in your inbox.",
+  headline,
+  description,
 }) {
+  const { t } = useTranslation('landing');
+  const resolvedHeadline = headline ?? t('newsletter.headline');
+  const resolvedDescription = description ?? t('newsletter.description');
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
 
@@ -45,10 +49,10 @@ export default function NewsletterSection({
           {/* Left Copy */}
           <div className="space-y-3 max-w-xl z-10">
             <h2 className="text-[34px] sm:text-[40px] font-medium text-[#171717] tracking-[-0.04em] leading-[1.12] font-['Manrope']">
-              {headline}
+              {resolvedHeadline}
             </h2>
             <p className="text-[14.5px] font-normal text-[#6b6b75] leading-relaxed font-['Manrope']">
-              {description}
+              {resolvedDescription}
             </p>
           </div>
 
@@ -59,23 +63,26 @@ export default function NewsletterSection({
               className="bg-white rounded-full p-1.5 pl-6 flex items-center shadow-[0_1px_3px_rgba(23,23,23,0.06)] border border-black/6 transition-shadow focus-within:shadow-[0_4px_12px_rgba(23,23,23,0.1)]"
             >
               <input
+                id="newsletter-email"
+                name="email"
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="Enter your email address"
+                placeholder={t('newsletter.placeholder')}
+                aria-label={t('newsletter.placeholder')}
                 required
-                className="flex-1 bg-transparent text-[14px] text-[#171717] placeholder:text-[#9a9aa1] focus:outline-none font-['Manrope']"
+                className="flex-1 bg-transparent text-[14px] text-[#171717] placeholder:text-[#5f5f66] focus:outline-none font-['Manrope']"
               />
               <button
                 type="submit"
                 className="bg-[#171717] text-white text-[13px] font-semibold px-6 py-3 rounded-full hover:bg-black active:scale-98 transition-all cursor-pointer shrink-0 font-['Manrope']"
               >
-                {subscribed ? "Subscribed!" : "Subscribe"}
+                {subscribed ? t('newsletter.subscribed') : t('newsletter.subscribe')}
               </button>
             </form>
 
-            <p className="text-[12px] text-[#9a9aa1] font-['Manrope'] pl-3">
-              By subscribing, you agree to receive updates from CertiScholar. You can unsubscribe at any time.
+            <p className="text-[12px] text-[#52525b] font-['Manrope'] pl-3">
+              {t('newsletter.disclaimer')}
             </p>
           </div>
 

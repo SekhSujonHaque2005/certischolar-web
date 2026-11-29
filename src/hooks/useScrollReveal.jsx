@@ -1,17 +1,25 @@
 /* eslint-disable react-refresh/only-export-components */
 import React, { useEffect, useRef, useState } from 'react';
 
+function prefersReducedMotion() {
+  return (
+    typeof window !== 'undefined' &&
+    window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+  );
+}
+
 /**
  * Custom Hook for Framer-style scroll entrance animations:
  * Triggers entrance animation when the element enters the viewport.
  */
 export function useScrollReveal(threshold = 0.15) {
   const ref = useRef(null);
-  const [isRevealed, setIsRevealed] = useState(false);
+  const [isRevealed, setIsRevealed] = useState(() => prefersReducedMotion());
 
   useEffect(() => {
+    if (isRevealed) return undefined;
     const node = ref.current;
-    if (!node) return;
+    if (!node) return undefined;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -31,7 +39,7 @@ export function useScrollReveal(threshold = 0.15) {
     return () => {
       if (node) observer.unobserve(node);
     };
-  }, [threshold]);
+  }, [threshold, isRevealed]);
 
   return [ref, isRevealed];
 }
@@ -49,21 +57,26 @@ export function ScrollReveal({
   duration = 850,
 }) {
   const [ref, isRevealed] = useScrollReveal(0.12);
+  const reduced = prefersReducedMotion();
 
   return (
     <div
       ref={ref}
-      className={`transition-all ${className}`}
-      style={{
-        opacity: isRevealed ? 1 : 0,
-        transform: isRevealed 
-          ? 'translateY(0px) scale(1)' 
-          : `translateY(${yOffset}px) scale(${scale})`,
-        transitionDuration: `${duration}ms`,
-        transitionDelay: `${delay}ms`,
-        transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
-        willChange: 'transform, opacity',
-      }}
+      className={`${reduced ? '' : 'transition-all'} ${className}`}
+      style={
+        reduced
+          ? undefined
+          : {
+              opacity: isRevealed ? 1 : 0,
+              transform: isRevealed
+                ? 'translateY(0px) scale(1)'
+                : `translateY(${yOffset}px) scale(${scale})`,
+              transitionDuration: `${duration}ms`,
+              transitionDelay: `${delay}ms`,
+              transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)',
+              willChange: 'transform, opacity',
+            }
+      }
     >
       {children}
     </div>
@@ -73,12 +86,13 @@ export function ScrollReveal({
 /**
  * Hook for smooth scroll-driven parallax transform relative to viewport center:
  * Produces 0px offset when the section is centered in the viewport, and gently
- * glides ±40px as the user scrolls past, matching Framer's transform physics.
+ * glides +/-40px as the user scrolls past, matching Framer's transform physics.
  */
 export function useScrollParallax(speed = 0.08, containerRef = null) {
   const [offset, setOffset] = useState(0);
 
   useEffect(() => {
+    if (prefersReducedMotion()) return undefined;
     let ticking = false;
 
     const handleScroll = () => {

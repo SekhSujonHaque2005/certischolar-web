@@ -1,55 +1,40 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { ArrowUpRight } from 'lucide-react';
+import BrandMark from '../common/BrandMark';
+import { navigateTo, openStudentPortal } from '../../utils/navigation';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
 /**
- * Authentic Framer LEROVA Luxury Footer:
- * Encapsulated in a rounded-[28px] white card inside #eeeef0 root padding
- * with 1px solid rgba(23,23,23,0.09) hairline border, 34px Manrope brandmark,
- * WCAG 2.2 AA contrast, and LPU institutional pilot baseline attribution.
+ * Authentic Framer LEROVA Luxury Footer shared via PublicLayout.
  */
 export default function Footer({
-  brandName = "CertiScholar",
+  brandName,
   onNavigateHome,
   onNavigateLogin,
   onNavigateRegister,
   onExploreClick,
   onLoginClick,
   onRegisterClick,
-  onOpenPrivacy = () => {},
-  onOpenTerms = () => {},
-  onOpenAccessibility = () => {},
+  onOpenPrivacy = () => navigateTo('/privacy'),
+  onOpenTerms = () => navigateTo('/terms'),
+  onOpenAccessibility = () => navigateTo('/accessibility'),
 }) {
+  const { t } = useTranslation('common');
+  const resolvedBrandName = brandName ?? t('brand.name');
   const handleHome =
     onNavigateHome ??
     onExploreClick ??
-    (() => {
-      window.location.hash = '#home';
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
+    (() => navigateTo('/'));
 
-  const handleLogin = onNavigateLogin ?? onLoginClick ?? (() => {});
-  const handleRegister = onNavigateRegister ?? onRegisterClick ?? (() => {});
+  const handleLogin = onNavigateLogin ?? onLoginClick ?? (() => openStudentPortal());
+  const handleRegister = onNavigateRegister ?? onRegisterClick ?? (() => openStudentPortal());
 
-  const handleFooterLinkClick = (e, href) => {
+  const handleFooterLinkClick = (e, path) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
-    if (href === '#home' || href === '#about' || href === '#faq') {
-      window.location.hash = href;
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
-    }
-
-    const targetId = href.replace('#', '');
-    const el = document.getElementById(targetId);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    } else {
-      window.location.hash = '#home';
-      setTimeout(() => {
-        document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth' });
-      }, 120);
-    }
+    navigateTo(path);
   };
 
   return (
@@ -58,34 +43,20 @@ export default function Footer({
         style={{ border: '1px solid rgba(23,23,23,0.09)' }}
         className="max-w-[1400px] mx-auto bg-white rounded-[28px] shadow-[0_1px_2px_rgba(23,23,23,0.05)] p-8 sm:p-14 space-y-12 sm:space-y-14"
       >
-        {/* Main Grid: Left Brand Column + Right 3 Link Columns */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
-          {/* Brand Info (5 cols) */}
           <div className="lg:col-span-5 space-y-5">
-            <button
-              type="button"
-              onClick={handleHome}
-              className="inline-flex items-center gap-3 cursor-pointer group text-left focus:outline-none focus:ring-2 focus:ring-[#171717]/20 rounded-full pr-2"
-            >
-              <div className="w-9 h-9 rounded-full border-[3px] border-[#171717] flex items-center justify-center shrink-0 transition-transform group-hover:scale-105">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#ff5a2b] transition-transform group-hover:scale-125" />
-              </div>
-              <span className="font-['Manrope'] font-medium text-[30px] sm:text-[34px] tracking-[-0.045em] text-[#171717] leading-none">
-                {brandName}
-              </span>
-            </button>
+            <BrandMark brandName={resolvedBrandName} size="lg" as="button" onClick={handleHome} />
 
             <p className="text-[15px] font-normal text-[#171717] leading-relaxed max-w-sm font-['Manrope']">
-              A clear way to verify student documents and administer institutional scholarships.
+              {t('footer.tagline')}
             </p>
             <p className="text-[13px] text-[#52525b] leading-relaxed max-w-sm font-['Manrope']">
-              Institutional pilot baseline built for Lovely Professional University under CS-SRS-002 v3.2.
+              {t('footer.baselineNote')}
             </p>
 
-            {/* Follow Us Social Icon Buttons */}
             <div className="space-y-3 pt-1">
               <span className="text-[13px] font-semibold text-[#171717] block font-['Manrope']">
-                Follow us
+                {t('footer.followUsHeading')}
               </span>
               <div className="flex items-center gap-2.5">
                 <a
@@ -138,92 +109,68 @@ export default function Footer({
             </div>
           </div>
 
-          {/* Right Links Columns (7 cols) */}
           <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-8 sm:gap-10">
-            {/* Column 1: Explore */}
             <div className="space-y-4">
               <h2 className="text-[#171717] font-semibold text-[15px] font-['Manrope']">
-                Explore
+                {t('footer.exploreHeading')}
               </h2>
               <ul className="space-y-3 text-[14px] text-[#52525b] font-['Manrope']">
                 <li>
-                  <a
-                    href="#home"
-                    onClick={(e) => handleFooterLinkClick(e, '#home')}
-                    className="hover:text-[#171717] transition-colors"
-                  >
-                    Home
+                  <a href="/" onClick={(e) => handleFooterLinkClick(e, '/')} className="hover:text-[#171717] transition-colors">
+                    {t('footer.exploreLinks.home')}
                   </a>
                 </li>
                 <li>
-                  <a
-                    href="#about"
-                    onClick={(e) => handleFooterLinkClick(e, '#about')}
-                    className="hover:text-[#171717] transition-colors"
-                  >
-                    About Us
+                  <a href="/about" onClick={(e) => handleFooterLinkClick(e, '/about')} className="hover:text-[#171717] transition-colors">
+                    {t('footer.exploreLinks.about')}
                   </a>
                 </li>
                 <li>
-                  <a
-                    href="#scholarships"
-                    onClick={(e) => handleFooterLinkClick(e, '#scholarships')}
-                    className="hover:text-[#171717] transition-colors"
-                  >
-                    All Scholarships
+                  <a href="/features" onClick={(e) => handleFooterLinkClick(e, '/features')} className="hover:text-[#171717] transition-colors">
+                    {t('footer.exploreLinks.capabilities')}
                   </a>
                 </li>
                 <li>
-                  <a
-                    href="#verification"
-                    onClick={(e) => handleFooterLinkClick(e, '#verification')}
-                    className="hover:text-[#171717] transition-colors"
-                  >
-                    Verification Quorum
+                  <a href="/how-it-works" onClick={(e) => handleFooterLinkClick(e, '/how-it-works')} className="hover:text-[#171717] transition-colors">
+                    {t('footer.exploreLinks.howItWorks')}
                   </a>
                 </li>
                 <li>
-                  <a
-                    href="#how-it-works"
-                    onClick={(e) => handleFooterLinkClick(e, '#how-it-works')}
-                    className="hover:text-[#171717] transition-colors"
-                  >
-                    How It Works
+                  <a href="/scholarships" onClick={(e) => handleFooterLinkClick(e, '/scholarships')} className="hover:text-[#171717] transition-colors">
+                    {t('footer.exploreLinks.scholarships')}
+                  </a>
+                </li>
+                <li>
+                  <a href="/institutions" onClick={(e) => handleFooterLinkClick(e, '/institutions')} className="hover:text-[#171717] transition-colors">
+                    {t('footer.exploreLinks.institutions')}
+                  </a>
+                </li>
+                <li>
+                  <a href="/agencies" onClick={(e) => handleFooterLinkClick(e, '/agencies')} className="hover:text-[#171717] transition-colors">
+                    {t('footer.exploreLinks.agencies')}
                   </a>
                 </li>
               </ul>
             </div>
 
-            {/* Column 2: Resources */}
             <div className="space-y-4">
               <h2 className="text-[#171717] font-semibold text-[15px] font-['Manrope']">
-                Resources
+                {t('footer.resourcesHeading')}
               </h2>
               <ul className="space-y-3 text-[14px] text-[#52525b] font-['Manrope']">
                 <li>
-                  <a
-                    href="#resources"
-                    onClick={(e) => handleFooterLinkClick(e, '#resources')}
-                    className="hover:text-[#171717] transition-colors"
-                  >
-                    Guides &amp; Articles
+                  <a href="/resources" onClick={(e) => handleFooterLinkClick(e, '/resources')} className="hover:text-[#171717] transition-colors">
+                    {t('footer.resourceLinks.guides')}
                   </a>
                 </li>
                 <li>
-                  <a
-                    href="#faq"
-                    onClick={(e) => handleFooterLinkClick(e, '#faq')}
-                    className="hover:text-[#171717] transition-colors"
-                  >
-                    FAQs
+                  <a href="/faq" onClick={(e) => handleFooterLinkClick(e, '/faq')} className="hover:text-[#171717] transition-colors">
+                    {t('footer.resourceLinks.faqs')}
                   </a>
                 </li>
                 <li>
-                  <a
-                    href="mailto:support@certischolar.org"
-                    className="hover:text-[#171717] transition-colors"
-                  >
-                    Institutional Contact
+                  <a href="/contact" onClick={(e) => handleFooterLinkClick(e, '/contact')} className="hover:text-[#171717] transition-colors">
+                    {t('footer.resourceLinks.contact')}
                   </a>
                 </li>
                 <li>
@@ -232,7 +179,7 @@ export default function Footer({
                     onClick={handleLogin}
                     className="hover:text-[#171717] transition-colors inline-flex items-center gap-1 cursor-pointer text-left"
                   >
-                    <span>Student Portal</span>
+                    <span>{t('footer.resourceLinks.studentPortal')}</span>
                     <ArrowUpRight className="w-3.5 h-3.5 text-[#5f5f66]" aria-hidden="true" />
                   </button>
                 </li>
@@ -242,46 +189,30 @@ export default function Footer({
                     onClick={handleRegister}
                     className="hover:text-[#171717] transition-colors inline-flex items-center gap-1 cursor-pointer text-left"
                   >
-                    <span>Create Passport</span>
+                    <span>{t('footer.resourceLinks.createPassport')}</span>
                     <ArrowUpRight className="w-3.5 h-3.5 text-[#5f5f66]" aria-hidden="true" />
                   </button>
                 </li>
               </ul>
             </div>
 
-            {/* Column 3: Follow Us */}
             <div className="space-y-4 col-span-2 sm:col-span-1">
               <h2 className="text-[#171717] font-semibold text-[15px] font-['Manrope']">
-                Follow Us
+                {t('footer.followColumnHeading')}
               </h2>
               <ul className="space-y-3 text-[14px] text-[#52525b] font-['Manrope']">
                 <li>
-                  <a
-                    href="https://instagram.com"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="hover:text-[#171717] transition-colors"
-                  >
+                  <a href="https://instagram.com" target="_blank" rel="noreferrer" className="hover:text-[#171717] transition-colors">
                     Instagram
                   </a>
                 </li>
                 <li>
-                  <a
-                    href="https://linkedin.com"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="hover:text-[#171717] transition-colors"
-                  >
+                  <a href="https://linkedin.com" target="_blank" rel="noreferrer" className="hover:text-[#171717] transition-colors">
                     LinkedIn
                   </a>
                 </li>
                 <li>
-                  <a
-                    href="https://youtube.com"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="hover:text-[#171717] transition-colors"
-                  >
+                  <a href="https://youtube.com" target="_blank" rel="noreferrer" className="hover:text-[#171717] transition-colors">
                     YouTube
                   </a>
                 </li>
@@ -290,41 +221,28 @@ export default function Footer({
           </div>
         </div>
 
-        {/* Bottom Legal Bar */}
         <div
           style={{ borderTop: '1px solid rgba(23,23,23,0.09)' }}
           className="pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-[13px] text-[#52525b] font-['Manrope']"
         >
           <div className="space-y-1">
             <p className="text-[#171717] font-medium">
-              &copy; {CURRENT_YEAR} CertiScholar. All rights reserved.
+              {t('footer.copyright', { year: CURRENT_YEAR })}
             </p>
             <p className="text-[12.5px] text-[#5f5f66]">
-              LPU Institutional Pilot Baseline: CS-SRS-002 v3.2, DPDP Act 2023 aligned, subject to university governance approval.
+              {t('footer.legalNote')}
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-5 sm:gap-6">
-            <button
-              type="button"
-              onClick={onOpenPrivacy}
-              className="hover:text-[#171717] transition-colors cursor-pointer py-1"
-            >
-              Privacy Policy
+            <button type="button" onClick={onOpenPrivacy} className="hover:text-[#171717] transition-colors cursor-pointer py-1">
+              {t('footer.legalLinks.privacy')}
             </button>
-            <button
-              type="button"
-              onClick={onOpenTerms}
-              className="hover:text-[#171717] transition-colors cursor-pointer py-1"
-            >
-              Terms of Service
+            <button type="button" onClick={onOpenTerms} className="hover:text-[#171717] transition-colors cursor-pointer py-1">
+              {t('footer.legalLinks.terms')}
             </button>
-            <button
-              type="button"
-              onClick={onOpenAccessibility}
-              className="hover:text-[#171717] transition-colors cursor-pointer py-1"
-            >
-              Accessibility
+            <button type="button" onClick={onOpenAccessibility} className="hover:text-[#171717] transition-colors cursor-pointer py-1">
+              {t('footer.legalLinks.accessibility')}
             </button>
           </div>
         </div>

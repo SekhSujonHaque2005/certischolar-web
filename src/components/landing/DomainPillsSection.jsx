@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { ScrollReveal } from '../../hooks/useScrollReveal';
 
 const CATEGORIES = [
@@ -103,12 +104,27 @@ const CATEGORIES = [
 ];
 
 export default function DomainPillsSection({
-  eyebrow = "FIND YOUR SCHOLARSHIP",
-  titleBold = "Scholarships for every ambition. ",
-  titleFaded = "From engineering and board merits to financial aid and sports grants, find the right scholarship for you.",
+  eyebrow,
+  titleBold,
+  titleFaded,
   onSelectCategory = () => {},
-  categories = CATEGORIES,
+  categories: categoriesProp,
 }) {
+  const { t } = useTranslation('landing');
+  const resolvedEyebrow = eyebrow ?? t('domainPills.eyebrow');
+  const resolvedTitleBold = titleBold ?? t('domainPills.titleBold');
+  const resolvedTitleFaded = titleFaded ?? t('domainPills.titleFaded');
+
+  const categories = useMemo(() => {
+    if (categoriesProp) return categoriesProp;
+    const raw = t('domainPills.categories', { returnObjects: true });
+    const list = Array.isArray(raw) ? raw : [];
+    return CATEGORIES.map((base, idx) => ({
+      ...base,
+      ...(list[idx] || {}),
+    }));
+  }, [categoriesProp, t]);
+
   return (
     <section className="py-20 sm:py-28 bg-white">
       <div className="max-w-[1400px] mx-auto px-6 sm:px-10 space-y-14">
@@ -116,15 +132,15 @@ export default function DomainPillsSection({
         {/* Header matching Framer with red/orange spark and two-tone heading */}
         <ScrollReveal yOffset={30}>
           <div className="space-y-4 max-w-4xl">
-            <div className="flex items-center gap-2 text-[12px] font-semibold tracking-wider text-[#FF5A2B] uppercase font-['Manrope']">
-              <svg viewBox="0 0 100 100" className="w-3.5 h-3.5 fill-current">
+            <div className="flex items-center gap-2 text-[12px] font-semibold tracking-wider text-[#b93815] uppercase font-['Manrope']">
+              <svg viewBox="0 0 100 100" className="w-3.5 h-3.5 fill-current" aria-hidden="true">
                 <path d="M50 4C53 34 66 47 96 50C66 53 53 66 50 96C47 66 34 53 4 50C34 47 47 34 50 4Z" />
               </svg>
-              <span>{eyebrow}</span>
+              <span>{resolvedEyebrow}</span>
             </div>
             <h2 className="font-['Manrope'] text-[28px] sm:text-[38px] lg:text-[44px] leading-[1.18] tracking-[-0.035em]">
-              <span className="font-medium text-[#171717]">{titleBold}</span>
-              <span className="font-normal text-slate-400">{titleFaded}</span>
+              <span className="font-medium text-[#171717]">{resolvedTitleBold}</span>
+              <span className="font-normal text-[#52525b]">{resolvedTitleFaded}</span>
             </h2>
           </div>
         </ScrollReveal>
@@ -138,9 +154,10 @@ export default function DomainPillsSection({
               yOffset={40 + idx * 30}
               className="h-full"
             >
-              <div
-                onClick={() => onSelectCategory(cat.category)}
-                className="group relative rounded-[26px] p-7 flex flex-col justify-between items-center text-center min-h-[390px] bg-[#f4f4f5] hover:bg-[#171717] text-[#171717] hover:text-white border border-slate-200/50 hover:border-[#171717] shadow-2xs hover:shadow-xl hover:scale-[1.01] transition-all duration-300 cursor-pointer select-none"
+              <button
+                type="button"
+                onClick={() => onSelectCategory(cat.id === 'ews' ? 'Need-Based' : cat.id === 'defense' || cat.id === 'sports' ? 'Special Wards' : 'Merit')}
+                className="w-full group relative rounded-[26px] p-7 flex flex-col justify-between items-center text-center min-h-[390px] bg-[#f4f4f5] hover:bg-[#171717] text-[#171717] hover:text-white border border-slate-200/50 hover:border-[#171717] shadow-2xs hover:shadow-xl hover:scale-[1.01] transition-all duration-300 cursor-pointer select-none focus:outline-none focus:ring-2 focus:ring-[#171717]"
               >
                 {/* Top space filler to balance vertical rhythm */}
                 <div className="w-full pt-4"></div>
@@ -157,22 +174,22 @@ export default function DomainPillsSection({
                     <h3 className="text-[19px] sm:text-[20px] font-semibold tracking-tight font-['Manrope'] text-[#171717] group-hover:text-white transition-colors duration-200">
                       {cat.title}
                     </h3>
-                    <p className="text-[12.5px] leading-relaxed font-normal font-['Manrope'] text-slate-500 group-hover:text-zinc-400 transition-colors duration-200 max-w-[210px] mx-auto">
+                    <p className="text-[12.5px] leading-relaxed font-normal font-['Manrope'] text-[#52525b] group-hover:text-zinc-300 transition-colors duration-200 max-w-[210px] mx-auto">
                       {cat.subtext}
                     </p>
                   </div>
                 </div>
 
-                {/* Bottom Pill Button: Appears ON HOVER ONLY */}
+                {/* Bottom Pill Button: Visible on Hover OR Keyboard Focus */}
                 <div className="w-full pt-4 pb-2 flex justify-center h-[52px]">
-                  <div className="opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto transition-all duration-300">
-                    <span className="inline-flex items-center px-6 py-2.5 rounded-full bg-white text-[#171717] text-[12px] font-semibold shadow-sm hover:bg-slate-100 transition-colors font-['Manrope']">
-                      Explore Category
+                  <div className="opacity-0 translate-y-2 pointer-events-none group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0 transition-all duration-300">
+                    <span className="inline-flex items-center px-6 py-2.5 rounded-full bg-white text-[#171717] text-[12px] font-semibold shadow-sm font-['Manrope']">
+                      {t('domainPills.exploreCategory')}
                     </span>
                   </div>
                 </div>
 
-              </div>
+              </button>
             </ScrollReveal>
           ))}
         </div>

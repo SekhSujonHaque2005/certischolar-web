@@ -1,0 +1,175 @@
+{
+  "hero": {
+    "ariaLabel": "About CertiScholar",
+    "eyebrow": "Get to know CertiScholar",
+    "title": "Making scholarships simple and stress-free.",
+    "description": "Built for Lovely Professional University students and families, CertiScholar brings scholarship search, easy marksheet uploads, clear eligibility rules, and fair university reviews together in one place.",
+    "actionLabel": "See Scholarships",
+    "imageAlt": "Students collaborating on campus at Lovely Professional University"
+  },
+  "ourStory": {
+    "eyebrow": "OUR STORY",
+    "lead": "Built on the belief that deserving students should never lose aid to paperwork.",
+    "mutedLead": "CertiScholar brings Lovely Professional University scholarships, clear document checks, and written rules together so students, parents, and university staff stay on the same page.",
+    "body": "Started as a campus student initiative at Lovely Professional University, the platform checks whether photos of marksheets are clear before upload, reads scores across school boards cleanly, and routes uncertain cases to real university staff before any committee decision.",
+    "stats": [
+      {
+        "id": "stat-01",
+        "tag": "{ 01 }",
+        "glyph": "burst",
+        "value": 4,
+        "suffix": "",
+        "label": "Indian Languages",
+        "sublabel": "English, Hindi, Punjabi & Bengali",
+        "variant": "A"
+      },
+      {
+        "id": "stat-02",
+        "tag": "{ 02 }",
+        "glyph": "asterisk",
+        "value": 100,
+        "suffix": "%",
+        "label": "Online Marksheet Upload",
+        "sublabel": "Digital & Paperless Checks",
+        "variant": "B"
+      },
+      {
+        "id": "stat-03",
+        "tag": "{ 03 }",
+        "glyph": "sun",
+        "value": 90,
+        "suffix": "%+",
+        "label": "Clear Scan Reading Goal*",
+        "sublabel": "Planned Campus Pilot Target",
+        "variant": "C"
+      }
+    ],
+    "footnote": "* This target reflects our planned campus pilot accuracy goal for clear document reading and remains subject to university pilot testing."
+  },
+  "missionVision": {
+    "eyebrow": "WHAT DRIVES US",
+    "title": "Our Mission and Vision",
+    "mission": {
+      "tag": "{ OUR MISSION }",
+      "title": "Our Mission",
+      "description": "Replace confusing scholarship queues at Lovely Professional University with instant photo clarity checks, plain eligibility explanations, and careful review by university staff."
+    },
+    "vision": {
+      "tag": "{ OUR VISION }",
+      "title": "Our Vision",
+      "description": "Give every eligible student and family clear rules, safe document handling, and timely fee waivers from an accountable university review committee."
+    }
+  },
+  "coreValues": {
+    "eyebrow": "OUR CORE VALUES",
+    "lead": "Five simple promises guide every check and decision.",
+    "mutedLead": "They shape how documents are handled, when university staff step in to help, and how every scholarship decision stays honest and easy to read.",
+    "items": [
+      {
+        "id": "val-01",
+        "tag": "{ value 01 }",
+        "shape": "burst",
+        "title": "Clear, Written Rules",
+        "desc": "Every result points to official university scholarship notices so families always know why a decision was made.",
+        "variant": "A"
+      },
+      {
+        "id": "val-02",
+        "tag": "{ value 02 }",
+        "shape": "grid",
+        "title": "Clear Photo & Scan Checks",
+        "desc": "Instant blur warnings help students upload readable marksheets and income certificates on the very first try.",
+        "variant": "B"
+      },
+      {
+        "id": "val-03",
+        "tag": "{ value 03 }",
+        "shape": "wave",
+        "title": "Human Review First",
+        "desc": "Whenever an automated check is unsure, a real university staff member checks the page before any final decision.",
+        "variant": "C"
+      },
+      {
+        "id": "val-04",
+        "tag": "{ value 04 }",
+        "shape": "bloom",
+        "title": "Easy for Every Family",
+        "desc": "Simple instructions in four languages guide students and parents step by step without confusing technical words.",
+        "variant": "D"
+      },
+      {
+        "id": "val-05",
+        "tag": "{ value 05 }",
+        "shape": "orbit",
+        "title": "Student Privacy First",
+        "desc": "Marksheets and family income certificates stay private, protected, and visible only to authorized scholarship staff.",
+        "variant": "A"
+      }
+    ]
+  },
+  "approach": {
+    "imageAlt": "Student checking verified scholarship application records",
+    "eyebrow": "Our Approach",
+    "title": "Built around real university care.",
+    "description": "Good scholarship support should never feel like guesswork. CertiScholar turns published university notices into clear checks, asks staff to double-check unclear scans side by side, and keeps a clear record of every committee approval.",
+    "chips": [
+      "Clear Rules",
+      "Scan Quality Help",
+      "Committee Review",
+      "Privacy Protection"
+    ],
+    "ctaLabel": "Open Student Portal"
+  },
+  "stakeholders": {
+    "eyebrow": "WHO HELPS MAKE IT FAIR",
+    "lead": "Real people stand behind every decision.",
+    "mutedLead": "Technology helps check forms faster, while university teachers, records officers, policy teams, and scholarship committee members remain responsible for fair final decisions.",
+    "items": [
+      {
+        "name": "Sekh Sujon Haque",
+        "role": "Student Project Creator & Designer",
+        "tag": "{ creator }",
+        "image": "/images/mentor-1.jpg",
+        "variant": "A"
+      },
+      {
+        "name": "Document Checker",
+        "role": "Checks Marks & Certificates Side by Side",
+        "tag": "{ verification }",
+        "image": "/images/mentor-2.jpg",
+        "variant": "B"
+      },
+      {
+        "name": "Scholarship Policy Team",
+        "role": "Updates Official University Rules",
+        "tag": "{ policy }",
+        "image": "/images/mentor-3.jpg",
+        "variant": "C"
+      },
+      {
+        "name": "Scholarship Committee",
+        "role": "Approves Final Student Awards",
+        "tag": "{ committee }",
+        "image": "/images/mentor-4.jpg",
+        "variant": "D"
+      }
+    ]
+  },
+  "whyInstitutions": {
+    "eyebrow": "Why Families & Universities Trust CertiScholar",
+    "title": "A calmer, fairer way to verify scholarships.",
+    "reasons": [
+      "Instant clarity alerts catch blurry or cut-off marksheet photos before submission",
+      "Supports CBSE, ICSE, NIOS, and state board marksheets in one shared format",
+      "Follows published university rules consistently so every student is treated fairly",
+      "Final awards are reviewed together by faculty and registrar committee members",
+      "Follows Indian student data privacy rules with private storage and clear access logs"
+    ]
+  },
+  "closingCta": {
+    "eyebrow": "Get Started Today",
+    "title": "Fair scholarships start with clear checks.",
+    "description": "Browse open LPU scholarships, check your marksheet clarity before uploading, and track every step from one simple place.",
+    "buttonLabel": "Explore Scholarships"
+  }
+}

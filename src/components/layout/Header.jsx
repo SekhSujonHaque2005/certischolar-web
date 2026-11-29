@@ -1,74 +1,106 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { Globe, ChevronDown, ArrowUpRight } from 'lucide-react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { ArrowUpRight, ChevronDown, Globe } from 'lucide-react';
+import BrandMark from '../common/BrandMark';
+import AriaListbox from '../common/AriaListbox';
+import { usePreferences } from '../../hooks/usePreferences';
+import { useDismissible } from '../../hooks/useDismissible';
+import { navigateTo, resolveRouteFromLocation } from '../../utils/navigation';
 
-const NAV_LINKS = [
-  { name: "Home", href: "#home", view: "landing" },
-  { name: "About", href: "#about", view: "about" },
-  { name: "Scholarships", href: "#scholarships" },
-  { name: "How It Works", href: "#how-it-works" },
-  { name: "Governance", href: "#verification" },
-  { name: "FAQ", href: "#faq", view: "faq" },
+const NAV_LINK_DEFS = [
+  { key: 'home', href: '/', view: 'landing' },
+  { key: 'about', href: '/about', view: 'about' },
+  { key: 'scholarships', href: '/scholarships', view: 'scholarships' },
+  { key: 'resources', href: '/resources', view: 'resources' },
+  { key: 'contact', href: '/contact', view: 'contact' },
+  { key: 'faq', href: '/faq', view: 'faq' },
 ];
 
-const LANGUAGE_OPTIONS = [
-  { code: "EN", label: "English" },
-  { code: "HI", label: "Hindi" },
-  { code: "PA", label: "Punjabi" },
+const EXTRA_DRAWER_LINKS = [
+  { key: 'capabilities', href: '/features', view: 'capabilities' },
+  { key: 'howItWorks', href: '/how-it-works', view: 'how-it-works' },
+  { key: 'institutions', href: '/institutions', view: 'partner' },
+  { key: 'agencies', href: '/agencies', view: 'partner' },
 ];
 
-const FONT_SCALE_OPTIONS = [
-  { scale: 90, label: "A-", title: "Smaller text" },
-  { scale: 100, label: "A", title: "Default text size" },
-  { scale: 110, label: "A+", title: "Larger text" },
-];
+const LANGUAGE_CODES = ['EN', 'HI', 'PA', 'BN'];
 
-function resolveViewFromHash() {
-  if (typeof window === 'undefined') return 'landing';
-  const hash = window.location.hash.toLowerCase();
-  if (hash === '#about') return 'about';
-  if (hash === '#faq' || hash === '#faq-page' || hash === '#help' || hash === '#help-center') {
-    return 'faq';
-  }
-  return 'landing';
-}
+const FONT_SCALE_DEFS = [
+  { scale: 90, label: 'A-', titleKey: 'header.textSize.smaller' },
+  { scale: 100, label: 'A', titleKey: 'header.textSize.default' },
+  { scale: 110, label: 'A+', titleKey: 'header.textSize.larger' },
+];
 
 /**
- * Inverted Tabbed Header matching Framer LEROVA template:
- * - Hanging Logo Tab (left, rounded-br-[20px]), Links Tab (center, rounded-b-[22px]), and Action Tab (right, rounded-bl-[20px]).
- * - Animated show/hide behavior on scroll with Framer spring physics.
- * - Accessible ARIA listbox language switcher (EN / HI / PA) with zero native select elements.
- * - Framer-styled < 1024px island drawer with numbered rows and 44px+ touch targets.
+ * Inverted Tabbed Header matching Framer LEROVA template using BrandMark, AriaListbox,
+ * PreferencesContext, and useDismissible mobile navigation drawer.
  */
 export default function Header({
-  brandName = "CertiScholar",
+  brandName,
   currentView,
   onLogin = () => {},
   onRegister = () => {},
-  language = "EN",
-  onLanguageChange = () => {},
-  fontScale = 100,
-  onFontScaleChange = () => {},
+  language: languageProp,
+  onLanguageChange: onLanguageChangeProp,
+  fontScale: fontScaleProp,
+  onFontScaleChange: onFontScaleChangeProp,
 }) {
+  const { t } = useTranslation('common');
+  const resolvedBrandName = brandName ?? t('brand.name');
+  const prefs = usePreferences();
+  const language = languageProp ?? prefs?.language ?? 'EN';
+  const onLanguageChange = onLanguageChangeProp ?? prefs?.setLanguage ?? (() => {});
+  const fontScale = fontScaleProp ?? prefs?.fontScale ?? 100;
+  const onFontScaleChange = onFontScaleChangeProp ?? prefs?.setFontScale ?? (() => {});
+
+  const navLinks = useMemo(
+    () =>
+      NAV_LINK_DEFS.map((item) => ({
+        ...item,
+        name: t(`header.nav.${item.key}`),
+      })),
+    [t],
+  );
+
+  const languageOptions = useMemo(
+    () =>
+      LANGUAGE_CODES.map((code) => ({
+        value: code,
+        label: t(`header.language.options.${code}`),
+        code,
+      })),
+    [t],
+  );
+
+  const fontScaleOptions = useMemo(
+    () =>
+      FONT_SCALE_DEFS.map((item) => ({
+        ...item,
+        title: t(item.titleKey),
+      })),
+    [t],
+  );
+
   const [isVisible, setIsVisible] = useState(true);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isLangOpen, setIsLangOpen] = useState(false);
-  const [hashView, setHashView] = useState(resolveViewFromHash);
+  const [locationView, setLocationView] = useState(() => resolveRouteFromLocation().view);
 
-  const langMenuRef = useRef(null);
-  const langButtonRef = useRef(null);
+  const menuTriggerRef = useRef(null);
+  const activeView = currentView || locationView;
 
-  const activeView = currentView || hashView;
-
-  // Keep fallback hash view synced when currentView prop is omitted
   useEffect(() => {
-    const syncHash = () => setHashView(resolveViewFromHash());
-    syncHash();
-    window.addEventListener('hashchange', syncHash);
-    return () => window.removeEventListener('hashchange', syncHash);
-  }, []);
+    if (currentView) return undefined;
+    const syncLocation = () => setLocationView(resolveRouteFromLocation().view);
+    syncLocation();
+    window.addEventListener('popstate', syncLocation);
+    window.addEventListener('cs:navigate', syncLocation);
+    return () => {
+      window.removeEventListener('popstate', syncLocation);
+      window.removeEventListener('cs:navigate', syncLocation);
+    };
+  }, [currentView]);
 
-  // Scroll detection for show/hide behavior
   useEffect(() => {
     let lastY = typeof window !== 'undefined' ? window.scrollY : 0;
 
@@ -79,7 +111,6 @@ export default function Header({
       }
 
       const currentY = window.scrollY;
-
       if (currentY <= 20) {
         setIsVisible(true);
         setIsScrolled(false);
@@ -88,17 +119,10 @@ export default function Header({
       }
 
       setIsScrolled(true);
-
       const diff = currentY - lastY;
       if (Math.abs(diff) < 6) return;
 
-      if (diff > 0) {
-        setIsVisible(false);
-        setIsLangOpen(false);
-      } else {
-        setIsVisible(true);
-      }
-
+      setIsVisible(diff <= 0);
       lastY = currentY;
     };
 
@@ -106,53 +130,18 @@ export default function Header({
     return () => window.removeEventListener('scroll', handleScroll);
   }, [isMobileMenuOpen]);
 
-  // Close language popover on outside click or Escape
+  useDismissible(isMobileMenuOpen, () => setIsMobileMenuOpen(false), {
+    returnFocusRef: menuTriggerRef,
+    handleOutsideClick: false,
+  });
+
   useEffect(() => {
-    if (!isLangOpen) return;
-
-    const handleClickOutside = (e) => {
-      if (langMenuRef.current && !langMenuRef.current.contains(e.target)) {
-        setIsLangOpen(false);
-      }
-    };
-
-    const handleEscape = (e) => {
-      if (e.key === 'Escape') {
-        setIsLangOpen(false);
-        langButtonRef.current?.focus();
-      }
-    };
-
-    document.addEventListener('mousedown', handleClickOutside);
-    window.addEventListener('keydown', handleEscape);
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-      window.removeEventListener('keydown', handleEscape);
-    };
-  }, [isLangOpen]);
-
-  // Lock body scroll and listen for Escape key when mobile menu is open
-  useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') {
-        setIsMobileMenuOpen(false);
-      }
-    };
-
-    if (isMobileMenuOpen) {
-      document.body.style.overflow = 'hidden';
-      window.addEventListener('keydown', handleKeyDown);
-    } else {
-      document.body.style.overflow = '';
-    }
-
+    document.body.style.overflow = isMobileMenuOpen ? 'hidden' : '';
     return () => {
       document.body.style.overflow = '';
-      window.removeEventListener('keydown', handleKeyDown);
     };
   }, [isMobileMenuOpen]);
 
-  // Automatically close mobile menu on screen resize to desktop
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth >= 1024) {
@@ -164,57 +153,10 @@ export default function Header({
   }, []);
 
   const handleNavClick = (e, href) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     setIsMobileMenuOpen(false);
-    setIsLangOpen(false);
-
-    if (href === '#about' || href === '#faq' || href === '#home' || href === '#workspace') {
-      window.location.hash = href;
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
-    }
-
-    const targetId = href.replace('#', '');
-    const element = document.getElementById(targetId);
-    if (element) {
-      setTimeout(() => {
-        element.scrollIntoView({ behavior: 'smooth' });
-      }, 80);
-    } else {
-      window.location.hash = '#home';
-      setTimeout(() => {
-        const el = document.getElementById(targetId);
-        el?.scrollIntoView({ behavior: 'smooth' });
-      }, 120);
-    }
-  };
-
-  const handleSelectLanguage = (code) => {
-    onLanguageChange(code);
-    setIsLangOpen(false);
-    langButtonRef.current?.focus();
-  };
-
-  const handleLangOptionKeyDown = (e, idx) => {
-    if (e.key === 'ArrowDown') {
-      e.preventDefault();
-      const next = (idx + 1) % LANGUAGE_OPTIONS.length;
-      langMenuRef.current?.querySelectorAll('[role="option"]')[next]?.focus();
-    } else if (e.key === 'ArrowUp') {
-      e.preventDefault();
-      const prev = (idx - 1 + LANGUAGE_OPTIONS.length) % LANGUAGE_OPTIONS.length;
-      langMenuRef.current?.querySelectorAll('[role="option"]')[prev]?.focus();
-    }
-  };
-
-  const handleLoginClick = () => {
-    setIsMobileMenuOpen(false);
-    onLogin();
-  };
-
-  const handleRegisterClick = () => {
-    setIsMobileMenuOpen(false);
-    onRegister();
+    navigateTo(href);
   };
 
   const islandSurface = isScrolled
@@ -231,42 +173,41 @@ export default function Header({
         }`}
       >
         <div className="relative w-full flex items-start justify-between">
-          {/* Left: Logo Tab (rounded-br-[20px], flush against top-left viewport edge) */}
+          {/* Left: Logo Tab */}
           <div
             className={`rounded-br-[20px] px-4 sm:px-6 py-3 sm:py-3.5 pointer-events-auto flex items-center gap-2 sm:gap-2.5 border-b border-r transition-all duration-300 ${islandSurface}`}
           >
-            <a
-              href="#home"
-              onClick={(e) => handleNavClick(e, '#home')}
-              className="flex items-center gap-2 sm:gap-2.5 group cursor-pointer min-h-[32px]"
-            >
-              <div className="w-5 h-5 rounded-full border-2 border-[#171717] flex items-center justify-center shrink-0">
-                <span className="w-2 h-2 rounded-full bg-[#ff5a2b] group-hover:scale-125 transition-transform duration-300" />
-              </div>
-              <span className="tracking-[-0.045em] text-[15px] sm:text-[17px] font-semibold text-[#171717] font-['Manrope']">
-                {brandName}
-              </span>
-            </a>
+            <BrandMark
+              brandName={resolvedBrandName}
+              size="sm"
+              href="/"
+              onClick={(e) => handleNavClick(e, '/')}
+              className="min-h-[32px]"
+            />
           </div>
 
-          {/* Center: Links Tab (rounded-b-[22px], centered on desktop >= 1024px) */}
+          {/* Center: Links Tab */}
           <nav
-            aria-label="Primary navigation"
+            aria-label={t('header.navAria')}
             className={`hidden lg:flex items-center rounded-b-[22px] px-5 xl:px-7 py-2.5 pointer-events-auto gap-1 xl:gap-1.5 text-[13.5px] xl:text-[14.5px] font-medium font-['Manrope'] text-[#171717] border-b border-x transition-all duration-300 absolute left-1/2 -translate-x-1/2 top-0 ${islandSurface}`}
           >
-            {NAV_LINKS.map((link) => {
-              const isActive = Boolean(link.view && activeView === link.view);
+            {navLinks.map((link) => {
+              const isActive = Boolean(
+                link.view &&
+                  (activeView === link.view ||
+                    (link.view === 'scholarships' && activeView === 'scholarship-detail')),
+              );
               return (
                 <a
-                  key={link.name}
+                  key={link.key}
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
-                  data-framer-page-link-current={isActive ? "true" : undefined}
-                  aria-current={isActive ? "page" : undefined}
+                  data-framer-page-link-current={isActive ? 'true' : undefined}
+                  aria-current={isActive ? 'page' : undefined}
                   className={
                     isActive
-                      ? "bg-[#e8e8eb] text-[#171717] px-3 xl:px-3.5 py-1.5 rounded-full tracking-[-0.02em] font-medium transition-colors whitespace-nowrap"
-                      : "text-[#171717] hover:bg-[#f4f4f5] hover:text-black px-3 xl:px-3.5 py-1.5 rounded-full tracking-[-0.02em] transition-colors whitespace-nowrap"
+                      ? 'bg-[#e8e8eb] text-[#171717] px-3 xl:px-3.5 py-1.5 rounded-full tracking-[-0.02em] font-medium transition-colors whitespace-nowrap'
+                      : 'text-[#171717] hover:bg-[#f4f4f5] hover:text-black px-3 xl:px-3.5 py-1.5 rounded-full tracking-[-0.02em] transition-colors whitespace-nowrap'
                   }
                 >
                   {link.name}
@@ -274,67 +215,44 @@ export default function Header({
               );
             })}
 
-            <span className="text-[rgba(23,23,23,0.16)] px-1" aria-hidden="true">|</span>
+            <span className="text-[rgba(23,23,23,0.16)] px-1" aria-hidden="true">
+              |
+            </span>
 
-            {/* Accessible ARIA Listbox Language Switcher + Font Scale */}
             <div className="flex items-center gap-1.5 text-[12px] text-[#52525b] font-sans">
-              <div className="relative" ref={langMenuRef}>
-                <button
-                  ref={langButtonRef}
-                  type="button"
-                  onClick={() => setIsLangOpen((prev) => !prev)}
-                  aria-haspopup="listbox"
-                  aria-expanded={isLangOpen}
-                  aria-controls="header-lang-listbox"
-                  aria-label={`Select language, current ${language}`}
-                  className="inline-flex items-center gap-1 px-2 py-1 rounded-full text-[#171717] hover:bg-[#f4f4f5] font-semibold cursor-pointer transition-colors focus:outline-none focus:ring-2 focus:ring-[#171717]/20"
-                >
-                  <Globe className="w-3.5 h-3.5 text-[#52525b]" aria-hidden="true" />
-                  <span>{language}</span>
-                  <ChevronDown
-                    className={`w-3 h-3 text-[#52525b] transition-transform duration-200 ${
-                      isLangOpen ? 'rotate-180' : ''
-                    }`}
-                    aria-hidden="true"
-                  />
-                </button>
-
-                {isLangOpen && (
-                  <div
-                    id="header-lang-listbox"
-                    role="listbox"
-                    aria-label="Language options"
-                    className="absolute right-0 mt-2 w-36 bg-white rounded-[16px] border border-[rgba(23,23,23,0.09)] shadow-[0_16px_40px_-12px_rgba(23,23,23,0.18)] p-1.5 z-50"
-                  >
-                    {LANGUAGE_OPTIONS.map((opt, idx) => {
-                      const isSelected = language === opt.code;
-                      return (
-                        <button
-                          key={opt.code}
-                          type="button"
-                          role="option"
-                          aria-selected={isSelected}
-                          onClick={() => handleSelectLanguage(opt.code)}
-                          onKeyDown={(e) => handleLangOptionKeyDown(e, idx)}
-                          className={`w-full flex items-center justify-between px-3 py-2 rounded-[10px] text-xs font-medium cursor-pointer transition-colors text-left ${
-                            isSelected
-                              ? 'bg-[#e8e8eb] text-[#171717] font-semibold'
-                              : 'text-[#52525b] hover:bg-[#f4f4f5] hover:text-[#171717]'
-                          }`}
-                        >
-                          <span>{opt.label}</span>
-                          <span className="text-[11px] font-semibold text-[#171717]">{opt.code}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
+              <AriaListbox
+                id="header-lang-listbox"
+                variant="pill"
+                ariaLabel={t('header.language.ariaTrigger', { lng: language })}
+                options={languageOptions}
+                value={language}
+                onChange={onLanguageChange}
+                renderTriggerContent={(activeOpt, isOpen) => (
+                  <>
+                    <Globe className="w-3.5 h-3.5 text-[#52525b]" aria-hidden="true" />
+                    <span>{activeOpt?.value || language}</span>
+                    <ChevronDown
+                      className={`w-3 h-3 text-[#52525b] transition-transform duration-200 ${
+                        isOpen ? 'rotate-180' : ''
+                      }`}
+                      aria-hidden="true"
+                    />
+                  </>
                 )}
-              </div>
+                renderOptionContent={(opt) => (
+                  <>
+                    <span>{opt.label}</span>
+                    <span className="text-[11px] font-semibold text-[#171717]">{opt.code}</span>
+                  </>
+                )}
+              />
 
-              <span className="text-[rgba(23,23,23,0.2)]" aria-hidden="true">&middot;</span>
+              <span className="text-[rgba(23,23,23,0.2)]" aria-hidden="true">
+                &middot;
+              </span>
 
-              <div className="flex items-center gap-0.5" role="group" aria-label="Text size">
-                {FONT_SCALE_OPTIONS.map((f) => {
+              <div className="flex items-center gap-0.5" role="group" aria-label={t('header.textSize.ariaGroup')}>
+                {fontScaleOptions.map((f) => {
                   const isActiveScale = fontScale === f.scale;
                   return (
                     <button
@@ -357,38 +275,38 @@ export default function Header({
             </div>
           </nav>
 
-          {/* Right: Action Tab (rounded-bl-[20px], flush against top-right viewport edge) */}
+          {/* Right: Action Tab */}
           <div
             className={`ml-auto rounded-bl-[20px] px-3 sm:px-5 py-2 sm:py-2.5 pointer-events-auto flex items-center gap-2 sm:gap-2.5 border-b border-l transition-all duration-300 ${islandSurface}`}
           >
             <button
               type="button"
               onClick={onLogin}
-              className="hidden sm:inline-flex items-center justify-center text-xs font-semibold text-[#52525b] hover:text-[#171717] hover:bg-[#f4f4f5] px-3 py-2 rounded-full transition cursor-pointer font-['Manrope'] min-h-[38px]"
+              className="hidden sm:inline-flex items-center justify-center text-xs font-semibold text-[#52525b] hover:text-[#171717] hover:bg-[#f4f4f5] px-3.5 py-2 rounded-full transition cursor-pointer font-['Manrope'] min-h-[44px]"
             >
-              Login
+              {t('header.actions.login')}
             </button>
 
             <button
               type="button"
               onClick={onRegister}
-              className="hidden sm:inline-flex group relative bg-[#171717] hover:bg-black text-white px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs font-semibold tracking-tight transition-all duration-300 shadow-sm cursor-pointer overflow-hidden font-['Manrope'] shrink-0 items-center justify-center min-h-[38px]"
+              className="hidden sm:inline-flex group relative bg-[#171717] hover:bg-black text-white px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs font-semibold tracking-tight transition-all duration-300 shadow-sm cursor-pointer overflow-hidden font-['Manrope'] shrink-0 items-center justify-center min-h-[44px]"
             >
               <span className="btn-roll">
                 <span className="btn-roll-inner">
-                  <span>Get Started</span>
-                  <span>Get Started</span>
+                  <span>{t('header.actions.getStarted')}</span>
+                  <span>{t('header.actions.getStarted')}</span>
                 </span>
               </span>
             </button>
 
-            {/* Tablet / Mobile (< 1024px) Framer Dark Pill Menu / Close Toggle */}
             <button
+              ref={menuTriggerRef}
               type="button"
               onClick={() => setIsMobileMenuOpen((prev) => !prev)}
               aria-expanded={isMobileMenuOpen}
               aria-controls="mobile-nav-drawer"
-              aria-label={isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+              aria-label={isMobileMenuOpen ? t('header.closeMenuAria') : t('header.openMenuAria')}
               className="lg:hidden inline-flex items-center justify-center gap-2 bg-[#171717] hover:bg-black text-white px-4 py-2 rounded-full text-xs font-semibold tracking-tight transition-colors cursor-pointer font-['Manrope'] min-h-[44px] min-w-[76px] shrink-0 focus:outline-none focus:ring-2 focus:ring-[#171717]/25"
             >
               <span
@@ -397,7 +315,7 @@ export default function Header({
                 }`}
                 aria-hidden="true"
               />
-              <span>{isMobileMenuOpen ? "Close" : "Menu"}</span>
+              <span>{isMobileMenuOpen ? t('header.closeLabel') : t('header.menuLabel')}</span>
             </button>
           </div>
         </div>
@@ -408,69 +326,65 @@ export default function Header({
         id="mobile-nav-drawer"
         role="dialog"
         aria-modal="true"
-        aria-label="Mobile navigation"
+        aria-label={t('header.mobileNavAria')}
         aria-hidden={!isMobileMenuOpen}
+        inert={!isMobileMenuOpen}
         className={`lg:hidden fixed inset-0 z-50 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
           isMobileMenuOpen
             ? 'opacity-100 pointer-events-auto visible'
             : 'opacity-0 pointer-events-none invisible'
         }`}
       >
-        {/* Backdrop Overlay */}
         <div
           onClick={() => setIsMobileMenuOpen(false)}
           className="absolute inset-0 bg-black/40 backdrop-blur-xs transition-opacity duration-300"
           aria-hidden="true"
         />
 
-        {/* Top-Docked Framer Island Panel */}
         <div
-          className={`relative w-full max-w-2xl mx-auto bg-white rounded-b-[22px] shadow-[0_24px_60px_-15px_rgba(23,23,23,0.22)] border-b border-x border-[rgba(23,23,23,0.09)] overflow-hidden transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] flex flex-col ${
+          className={`relative w-full bg-white rounded-b-[22px] shadow-[0_24px_60px_-15px_rgba(23,23,23,0.22)] border-b border-x border-[rgba(23,23,23,0.09)] overflow-hidden transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] flex flex-col ${
             isMobileMenuOpen ? 'translate-y-0 opacity-100' : '-translate-y-6 opacity-0'
           }`}
         >
-          {/* Drawer Header Bar */}
           <div className="flex items-center justify-between px-4 sm:px-6 py-3">
-            <a
-              href="#home"
-              onClick={(e) => handleNavClick(e, '#home')}
-              className="flex items-center gap-2.5 min-h-[44px]"
-            >
-              <div className="w-5 h-5 rounded-full border-2 border-[#171717] flex items-center justify-center shrink-0">
-                <span className="w-2 h-2 rounded-full bg-[#ff5a2b]" />
-              </div>
-              <span className="tracking-[-0.045em] text-[16px] sm:text-[17px] font-semibold text-[#171717] font-['Manrope']">
-                {brandName}
-              </span>
-            </a>
+            <BrandMark
+              brandName={resolvedBrandName}
+              size="sm"
+              href="/"
+              onClick={(e) => handleNavClick(e, '/')}
+              className="min-h-[44px]"
+            />
 
             <button
               type="button"
               onClick={() => setIsMobileMenuOpen(false)}
-              aria-label="Close navigation menu"
+              aria-label={t('header.closeMenuAria')}
               className="inline-flex items-center justify-center gap-2 bg-[#171717] hover:bg-black text-white px-4 py-2 rounded-full text-xs font-semibold tracking-tight transition-colors cursor-pointer font-['Manrope'] min-h-[44px] min-w-[76px]"
             >
               <span className="w-1.5 h-1.5 rounded-full bg-[#ff5a2b]" aria-hidden="true" />
-              <span>Close</span>
+              <span>{t('header.closeLabel')}</span>
             </button>
           </div>
 
-          {/* Drawer Body: Numbered Navigation Rows */}
           <nav
-            aria-label="Mobile navigation links"
+            aria-label={t('header.mobileLinksAria')}
             className="px-4 sm:px-6 pb-4 max-h-[calc(100vh-140px)] overflow-y-auto"
           >
             <div className="flex flex-col">
-              {NAV_LINKS.map((link, index) => {
-                const isActive = Boolean(link.view && activeView === link.view);
+              {navLinks.map((link, index) => {
+                const isActive = Boolean(
+                  link.view &&
+                    (activeView === link.view ||
+                      (link.view === 'scholarships' && activeView === 'scholarship-detail')),
+                );
                 const rowNumber = `{ 0${index + 1} }`;
                 return (
                   <a
-                    key={link.name}
+                    key={link.key}
                     href={link.href}
                     onClick={(e) => handleNavClick(e, link.href)}
-                    data-framer-page-link-current={isActive ? "true" : undefined}
-                    aria-current={isActive ? "page" : undefined}
+                    data-framer-page-link-current={isActive ? 'true' : undefined}
+                    aria-current={isActive ? 'page' : undefined}
                     style={{ borderTop: '1px solid rgba(23,23,23,0.09)' }}
                     className={`flex items-center justify-between px-3 py-3 min-h-[48px] text-[15px] font-medium font-['Manrope'] transition-colors group ${
                       isActive
@@ -493,20 +407,42 @@ export default function Header({
               })}
             </div>
 
-            {/* Accessible Language & Font-Scale Row */}
+            <div className="pt-2 pb-1 flex flex-wrap gap-2">
+              {EXTRA_DRAWER_LINKS.map((item) => {
+                const isActive =
+                  typeof window !== 'undefined' &&
+                  window.location.pathname.toLowerCase() === item.href;
+                return (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    aria-current={isActive ? 'page' : undefined}
+                    onClick={(e) => handleNavClick(e, item.href)}
+                    className={`min-h-[44px] inline-flex items-center px-4 py-2 rounded-full text-xs font-medium transition-colors ${
+                      isActive
+                        ? 'bg-[#171717] text-white'
+                        : 'bg-[#f4f4f5] hover:bg-[#e8e8eb] text-[#171717]'
+                    }`}
+                  >
+                    {t(`header.nav.${item.key}`)}
+                  </a>
+                );
+              })}
+            </div>
+
             <div
               style={{ borderTop: '1px solid rgba(23,23,23,0.09)' }}
               className="pt-3.5 pb-3 mt-1 flex flex-wrap items-center justify-between gap-3"
             >
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <Globe className="w-4 h-4 text-[#52525b]" aria-hidden="true" />
-                <span className="text-xs text-[#52525b] font-semibold">Language:</span>
+                <span className="text-xs text-[#52525b] font-semibold">{t('header.language.label')}</span>
                 <div
                   role="listbox"
-                  aria-label="Select language"
-                  className="flex items-center bg-[#f4f4f5] rounded-full p-1 gap-1"
+                  aria-label={t('header.language.ariaSelect')}
+                  className="flex flex-wrap items-center bg-[#f4f4f5] rounded-full p-1 gap-1"
                 >
-                  {LANGUAGE_OPTIONS.map((opt) => {
+                  {languageOptions.map((opt) => {
                     const isSelected = language === opt.code;
                     return (
                       <button
@@ -530,13 +466,13 @@ export default function Header({
               </div>
 
               <div className="flex items-center gap-2">
-                <span className="text-xs text-[#52525b] font-semibold">Text:</span>
+                <span className="text-xs text-[#52525b] font-semibold">{t('header.textSize.label')}</span>
                 <div
                   role="group"
-                  aria-label="Text size"
+                  aria-label={t('header.textSize.ariaGroup')}
                   className="flex items-center bg-[#f4f4f5] rounded-full p-1 gap-1"
                 >
-                  {FONT_SCALE_OPTIONS.map((f) => {
+                  {fontScaleOptions.map((f) => {
                     const isActiveScale = fontScale === f.scale;
                     return (
                       <button
@@ -559,40 +495,44 @@ export default function Header({
               </div>
             </div>
 
-            {/* Login & Get Started Actions */}
             <div
               style={{ borderTop: '1px solid rgba(23,23,23,0.09)' }}
               className="pt-3.5 flex flex-col sm:flex-row gap-2.5"
             >
               <button
                 type="button"
-                onClick={handleLoginClick}
+                onClick={() => {
+                  setIsMobileMenuOpen(false);
+                  onLogin();
+                }}
                 className="w-full sm:flex-1 min-h-[44px] py-2.5 px-5 rounded-full border border-[rgba(23,23,23,0.14)] text-[#171717] hover:bg-[#f4f4f5] font-semibold text-xs tracking-tight transition-colors font-['Manrope'] cursor-pointer flex items-center justify-center"
               >
-                Login to Portal
+                {t('header.actions.mobileLogin')}
               </button>
               <button
                 type="button"
-                onClick={handleRegisterClick}
+                onClick={() => {
+                  setIsMobileMenuOpen(false);
+                  onRegister();
+                }}
                 className="group relative w-full sm:flex-1 min-h-[44px] bg-[#171717] hover:bg-black text-white py-2.5 px-5 rounded-full text-xs font-semibold tracking-tight transition-colors shadow-sm cursor-pointer overflow-hidden font-['Manrope'] flex items-center justify-center"
               >
                 <span className="btn-roll">
                   <span className="btn-roll-inner">
-                    <span>Get Started &middot; Apply Now</span>
-                    <span>Get Started &middot; Apply Now</span>
+                    <span>{t('header.actions.mobileGetStarted')}</span>
+                    <span>{t('header.actions.mobileGetStarted')}</span>
                   </span>
                 </span>
               </button>
             </div>
           </nav>
 
-          {/* Drawer Institutional Footer */}
           <div
             style={{ borderTop: '1px solid rgba(23,23,23,0.09)' }}
             className="px-5 sm:px-6 py-3 bg-[#f4f4f5] text-center"
           >
             <span className="text-[11px] text-[#52525b] font-medium tracking-tight">
-              Lovely Professional University &middot; Institutional Scholarship Vault
+              {t('header.drawerFooter')}
             </span>
           </div>
         </div>

@@ -1,0 +1,460 @@
+{
+  "offlineBanner": "You are currently offline. Showing cached scholarship schemes from your local vault.",
+  "hero": {
+    "eyebrow": "INSTITUTIONAL SCHOLARSHIP PLATFORM",
+    "headlineSans": "Verify credentials.",
+    "headlineSerif": "claim your scholarship.",
+    "description": "The official scholarship portal for Lovely Professional University. Upload your marksheets, check your eligibility in minutes, and get your tuition scholarship approved with zero paperwork.",
+    "exploreCta": "Explore Scholarships",
+    "howItWorksCta": "How It Works",
+    "scholars": [
+      {
+        "id": "scholar-1",
+        "src": "/images/hero-student.jpg",
+        "alt": "Lovely Professional University Campus Promenade",
+        "cohort": "LPUNEST Merit Scholar",
+        "focus": "Undergraduate B.Tech"
+      },
+      {
+        "id": "scholar-2",
+        "src": "/images/hero-student-2.jpg",
+        "alt": "LPU Convocation Gold Medalists and Degree Scholars",
+        "cohort": "Need-Based EWS Grantee",
+        "focus": "Engineering & Robotics"
+      },
+      {
+        "id": "scholar-3",
+        "src": "/images/hero-student-3.jpg",
+        "alt": "LPU Aerospace and Engineering Female Scholar on Campus",
+        "cohort": "Defense Ward Fellow",
+        "focus": "Computer Science & AI"
+      }
+    ],
+    "tabs": [
+      {
+        "id": "01",
+        "badgeNumber": "01",
+        "value": "1-Click",
+        "title": "Easy Verification",
+        "description": "Upload your marksheets once. They are verified and ready for all university scholarships.",
+        "badge": "Fast & Simple"
+      },
+      {
+        "id": "02",
+        "badgeNumber": "02",
+        "value": "10K+",
+        "title": "Students Supported*",
+        "description": "Designed for university-wide scholarship programs across campus departments and student categories.",
+        "badge": "Direct Transfer"
+      },
+      {
+        "id": "03",
+        "badgeNumber": "03",
+        "value": "250+",
+        "title": "Available Schemes*",
+        "description": "Merit, sports, defense, and need-based scholarships all in one single place.",
+        "badge": "All in One"
+      },
+      {
+        "id": "04",
+        "badgeNumber": "04",
+        "value": "95%",
+        "title": "Approval Accuracy*",
+        "description": "Clear eligibility rules with fair committee reviews. No hidden rejections.",
+        "badge": "Fair & Clear"
+      }
+    ]
+  },
+  "trustStats": {
+    "headline": "Built on trusted, secure technology.",
+    "sublabel": "Fast, reliable, and verified with top institutional security standards."
+  },
+  "valueProp": {
+    "eyebrow": "WHY CERTISCHOLAR",
+    "headline": "More than funding. A clear path to college.",
+    "description": "Applying for college scholarships shouldn't be confusing or stressful. CertiScholar brings simple document uploads, clear eligibility rules, and official university reviews together in one easy place.",
+    "learnMore": "Learn more",
+    "features": [
+      {
+        "tag": "{ trusted }",
+        "title": "Officially Verified",
+        "description": "Your marksheets, certificates, and income records are checked directly with official university databases."
+      },
+      {
+        "tag": "{ flexible }",
+        "title": "Apply on Your Schedule",
+        "description": "Connect DigiLocker in seconds. No standing in long college queues, no physical xerox copies needed."
+      },
+      {
+        "tag": "{ clear }",
+        "title": "Clear Eligibility Rules",
+        "description": "Know exactly which scholarships you qualify for before you apply. 100% transparent cutoffs with no surprises."
+      },
+      {
+        "tag": "{ progress }",
+        "title": "Track Every Step",
+        "description": "Follow your application status live from initial review to final scholarship approval and fee deduction."
+      }
+    ]
+  },
+  "domainPills": {
+    "eyebrow": "FIND YOUR SCHOLARSHIP",
+    "titleBold": "Scholarships for every ambition. ",
+    "titleFaded": "From engineering and board merits to financial aid and sports grants, find the right scholarship for you.",
+    "exploreCategory": "Explore Category",
+    "categories": [
+      {
+        "id": "merit",
+        "category": "Merit Scholarships",
+        "title": "Merit & Engineering",
+        "subtext": "LPUNEST, JEE Ranks, 12th Board Marks"
+      },
+      {
+        "id": "ews",
+        "category": "Need-Based Aid",
+        "title": "Need-Based Financial Aid",
+        "subtext": "Family income support and fee concessions"
+      },
+      {
+        "id": "defense",
+        "category": "Special Wards",
+        "title": "Teachers & Defense Wards",
+        "subtext": "Honoring children of armed forces & educators"
+      },
+      {
+        "id": "sports",
+        "category": "Sports & Cultural",
+        "title": "Sports & Cultural Grants",
+        "subtext": "State medalists, athletes & performing artists"
+      }
+    ]
+  },
+  "featuredShowcase": {
+    "eyebrow": "POPULAR SCHOLARSHIPS",
+    "headline": "Scholarships Worth Applying For.",
+    "subheadline": "Explore verified university scholarships that turn your academic hard work into a funded degree.",
+    "cards": [
+      {
+        "id": "lpu-nest-2026",
+        "title": "LPUNEST Merit Scholarship 2026",
+        "category": "Engineering & Technology",
+        "rating": "4.9",
+        "price": "100% Tuition Waiver",
+        "badge": "Top Merit",
+        "description": "Top academic award for high scorers in LPUNEST entrance test and 12th board exams.",
+        "image": "/images/card-code.jpg",
+        "meta": ["Faculty Approved", "48h Review"]
+      },
+      {
+        "id": "lpu-ews-2026",
+        "title": "Need-Based Financial Aid (EWS)",
+        "category": "Financial Assistance",
+        "rating": "4.8",
+        "price": "₹1,50,000 / Year",
+        "badge": "Popular",
+        "description": "Financial support for students with annual family income certified under ₹2.5 Lakh.",
+        "image": "/images/card-design.jpg",
+        "meta": ["Income Verified", "3-Day Review"]
+      },
+      {
+        "id": "lpu-shikshak-2026",
+        "title": "Teachers & Defense Wards Grant",
+        "category": "Special Wards Scheme",
+        "rating": "4.9",
+        "price": "75% Tuition Waiver",
+        "badge": "Priority",
+        "description": "Special fee concession honoring the children of school teachers and armed forces personnel.",
+        "image": "/images/card-finance.jpg",
+        "meta": ["Defense & Teachers", "24h Review"]
+      },
+      {
+        "id": "lpu-sports-2026",
+        "title": "Sports & Cultural Excellence Grant",
+        "category": "Sports & Talent Quota",
+        "rating": "4.8",
+        "price": "100% Fee & Free Hostel",
+        "badge": "State & National",
+        "description": "Full college scholarship and free hostel for national and state sports championship medalists.",
+        "image": "/images/card-business.jpg",
+        "meta": ["Sports Board", "Fast Track"]
+      },
+      {
+        "id": "nsp-post-matric-2026",
+        "title": "Government SC/ST Scholarship",
+        "category": "National Scholarship Portal",
+        "rating": "4.9",
+        "price": "Direct Bank Transfer",
+        "badge": "Govt Verified",
+        "description": "Direct government scholarship transfer verified easily through DigiLocker certificates.",
+        "image": "/images/card-data.jpg",
+        "meta": ["Govt Approved", "Direct Bank Credit"]
+      },
+      {
+        "id": "lpu-research-2026",
+        "title": "Student Research & Innovation Grant",
+        "category": "Research & Innovation",
+        "rating": "4.9",
+        "price": "₹50,000 Project Grant",
+        "badge": "Dean's Honor",
+        "description": "Project funding and lab resources for students building creative tech and science projects.",
+        "image": "/images/card-marketing.jpg",
+        "meta": ["Dean Approved", "Project Grant"]
+      }
+    ]
+  },
+  "howItWorks": {
+    "viewAllCta": "View All Schemes",
+    "headlineLine1": "Three Simple Steps. A",
+    "headlineLine2": "World of Possibilities.",
+    "step1": {
+      "cardTitle": "Pick your scholarship category",
+      "options": [
+        "Merit & Board Marks",
+        "Need-Based Financial Aid",
+        "Sports & Defense Wards"
+      ],
+      "cardButton": "Check Eligibility",
+      "tag": "[ step 01 ]",
+      "title": "Choose Your Scheme",
+      "description": "Find the right scholarship based on your 12th board marks, entrance rank, or family financial background."
+    },
+    "step2": {
+      "items": [
+        {
+          "title": "DigiLocker Marksheet",
+          "meta": "Class 12 Marks · Verified",
+          "status": "Verified"
+        },
+        {
+          "title": "Eligibility Check",
+          "meta": "Cutoff 94.2% · 100% Eligible",
+          "status": "100%"
+        },
+        {
+          "title": "Faculty Committee",
+          "meta": "Official Sign-off · In Review",
+          "status": "Pending"
+        }
+      ],
+      "tag": "[ step 02 ]",
+      "title": "Verify Online in Minutes",
+      "description": "Upload your marksheets or sync via DigiLocker. Our system checks your scores instantly with zero manual errors."
+    },
+    "step3": {
+      "cardHeader": "Scholarship Awarded",
+      "imageAlt": "Scholarship awarded",
+      "statusTitle": "Fee Discount Applied",
+      "statusSubtitle": "Credited to your student account",
+      "tag": "[ step 03 ]",
+      "title": "Receive Your Scholarship",
+      "description": "Once approved, your scholarship grant is directly deducted from your college tuition fee or credited to your account."
+    },
+    "closingQuote": "Simple verification, fair reviews, and guaranteed financial support for your education."
+  },
+  "brandStatement": {
+    "eyebrow": "Built around you",
+    "imageAlt": "Verification Experience",
+    "pillText": "Step 4 of 5",
+    "progressTag": "{ your progress }",
+    "progressTitle": "LPUNEST Document Check",
+    "progressLabel": "Progress",
+    "continueLabel": "Continue",
+    "verifiedTitle": "Approved Scholarship",
+    "verifiedSubtitle": "University Office Sign-Off",
+    "headline": "Your Goals. Your Pace. Your Progress.",
+    "description": "Applying for a scholarship works best when every step is clear. Upload your marksheets online, check your application progress anytime, and move forward with confidence.",
+    "ctaLabel": "Start Your Application Check"
+  },
+  "reviewerQuorum": {
+    "eyebrow": "FAIR & HONEST REVIEWS",
+    "headline": "Reviewed by Real University Staff.",
+    "subheadline": "Every application is checked carefully by university deans and staff so scholarships reach deserving students quickly and fairly.",
+    "ctaLabel": "Meet Our Team",
+    "reviewers": [
+      {
+        "name": "Admissions Scholarship Desk",
+        "role": "Dean of Student Scholarships",
+        "tag": "{ faculty }",
+        "image": "/images/mentor-1.jpg"
+      },
+      {
+        "name": "Academic Records Office",
+        "role": "University Academic Registrar",
+        "tag": "{ registrar }",
+        "image": "/images/mentor-2.jpg"
+      },
+      {
+        "name": "Student Financial Aid Cell",
+        "role": "Financial Aid Coordinator",
+        "tag": "{ financial aid }",
+        "image": "/images/mentor-3.jpg"
+      },
+      {
+        "name": "Scholarship Review Committee",
+        "role": "Scholarship Review Chair",
+        "tag": "{ admissions }",
+        "image": "/images/mentor-4.jpg"
+      }
+    ]
+  },
+  "testimonial": {
+    "eyebrow": "Student Success Stories",
+    "headline": "Real Students. Real Scholarships.",
+    "subheadline": "Read how students from all backgrounds used CertiScholar to verify their marks and fund their university education.",
+    "dotAria": "Go to testimonial {{index}}",
+    "prevAria": "Previous story",
+    "nextAria": "Next story",
+    "discoverMore": "Discover More Stories",
+    "stories": [
+      {
+        "id": "story-sarah",
+        "quote": "“CertiScholar helped me turn my marks into a fully funded degree.”",
+        "description": "The verification was simple, fast, and completely online. Within two days of uploading my 12th marksheets, my full tuition fee waiver was approved and credited directly to my university fee portal.",
+        "author": "Sarah Lin",
+        "role": "B.Tech Computer Science Student · Lovely Professional University",
+        "badge": "100% Merit Fee Waiver",
+        "image": "/images/student-quote.jpg"
+      },
+      {
+        "id": "story-rahul",
+        "quote": "“No office visits or stress, my financial aid was approved from home.”",
+        "description": "Verifying our family income certificate online gave my parents immense relief. CertiScholar saved us from months of traveling to college counters and granted my fee support directly.",
+        "author": "Rahul Sharma",
+        "role": "B.Tech Mechanical Engineering Student · Lovely Professional University",
+        "badge": "Need-Based Financial Aid (EWS)",
+        "image": "/images/mentor-1.jpg"
+      },
+      {
+        "id": "story-priya",
+        "quote": "“Quick and easy fee discount for children of defense personnel.”",
+        "description": "As the daughter of an army veteran, claiming my fee discount used to mean collecting multiple physical stamps and signatures. With CertiScholar, it took just a few minutes online.",
+        "author": "Priya Nair",
+        "role": "B.Design Multimedia Student · Lovely Professional University",
+        "badge": "Defense Personnel Fee Concession",
+        "image": "/images/mentor-4.jpg"
+      }
+    ]
+  },
+  "resources": {
+    "eyebrow": "Helpful Guides",
+    "headline": "Simple Guides for Your Application.",
+    "subheadline": "Step-by-step articles to help you understand eligibility, prepare your documents, and get your scholarship approved.",
+    "exploreAll": "Explore All Articles",
+    "readArticle": "Read Article",
+    "articles": [
+      {
+        "title": "How We Verify Academic Marksheets Online",
+        "description": "A quick guide on how 10th and 12th board marks are checked safely to give you the highest scholarship you deserve.",
+        "image": "/images/card-code.jpg",
+        "slug": "/resources/marksheet-verification-guide"
+      },
+      {
+        "title": "How to Get the Maximum Scholarship Amount",
+        "description": "Understand how the system automatically selects the highest scholarship benefit for your branch and category.",
+        "image": "/images/card-finance.jpg",
+        "slug": "/resources/maximum-scholarship-rules"
+      },
+      {
+        "title": "Keeping Your Personal Data Safe & Private",
+        "description": "How your certificates, roll numbers, and personal details stay encrypted and secure under Indian privacy laws.",
+        "image": "/images/card-data.jpg",
+        "slug": "/resources/dpdp-student-privacy"
+      }
+    ]
+  },
+  "faqPreview": {
+    "headline": "Frequently Asked Questions.",
+    "subheadline": "Quick answers to common questions about eligibility, document verification, and claiming your university scholarship.",
+    "items": [
+      {
+        "id": "home-faq-1",
+        "q": "What is CertiScholar?",
+        "a": "CertiScholar is the official online scholarship portal for Lovely Professional University. It allows students to upload their academic certificates, check eligibility automatically, and receive university fee discounts without paperwork."
+      },
+      {
+        "id": "home-faq-2",
+        "q": "Who can apply for scholarships?",
+        "a": "All undergraduate and postgraduate students enrolled at Lovely Professional University. Scholarships are available for high test scores (LPUNEST / JEE / 12th Board marks), family financial need, sports achievements, and defense personnel wards."
+      },
+      {
+        "id": "home-faq-3",
+        "q": "How are my documents verified?",
+        "a": "When you upload your marksheets or connect DigiLocker, the system securely reads your marks and checks them against official board records. This ensures fast verification with zero manual calculation errors."
+      },
+      {
+        "id": "home-faq-4",
+        "q": "Can I receive more than one scholarship?",
+        "a": "The system automatically checks every scholarship you qualify for and awards you the single highest benefit so you save the maximum amount on your tuition fees."
+      },
+      {
+        "id": "home-faq-5",
+        "q": "Who reviews and approves my scholarship?",
+        "a": "Applications are reviewed by an official university committee comprising academic deans, the registrar, and student welfare officers to ensure every decision is fair and honest."
+      },
+      {
+        "id": "home-faq-6",
+        "q": "How is the scholarship money given to me?",
+        "a": "Once approved, your scholarship grant is directly applied to your university fee account, reducing the tuition amount you need to pay for college."
+      }
+    ]
+  },
+  "preFooterCta": {
+    "eyebrow": "Start Today",
+    "title": "Ready to Claim Your Scholarship?",
+    "description": "It takes less than two minutes. Create your account, verify your marks with DigiLocker, and check your college scholarship eligibility today.",
+    "buttonLabel": "Check Your Eligibility Now"
+  },
+  "newsletter": {
+    "headline": "Never Miss a Scholarship Deadline.",
+    "description": "Get notified about new scholarships, application deadlines, and fee concession updates directly in your inbox.",
+    "placeholder": "Enter your email address",
+    "subscribe": "Subscribe",
+    "subscribed": "Subscribed!",
+    "disclaimer": "By subscribing, you agree to receive updates from CertiScholar. You can unsubscribe at any time."
+  },
+  "scholarshipModal": {
+    "closeLabel": "Close scholarship details",
+    "benefitLabel": "Benefit",
+    "minPercentageLabel": "Min. Percentage",
+    "deadlineLabel": "Application Deadline",
+    "aboutHeading": "About the Scheme",
+    "documentsHeading": "Required Verification Documents",
+    "documents": [
+      "Original 10th & 12th Standard Marksheets",
+      "Annual Family Income Certificate issued by Sub-Divisional Magistrate / Tehsildar",
+      "Proof of Enrollment / LPUNEST Registration Receipt"
+    ],
+    "shareWhatsApp": "Share on WhatsApp",
+    "whatsAppText": "Apply for *{{title}}* ({{benefit}}) at CertiScholar LPU! Eligibility criteria & direct portal submission online.",
+    "close": "Close",
+    "applyCta": "Apply Online"
+  },
+  "scholarshipFilter": {
+    "searchPlaceholder": "Search by scheme name, university, or eligibility keywords... (Press / to focus)",
+    "categoryLabel": "Category",
+    "levelLabel": "Education Level",
+    "locationLabel": "Location / Region",
+    "availableCount": "{{count}} Available Schemes",
+    "resetFilters": "Reset Filters",
+    "categories": [
+      { "value": "All", "label": "All Categories" },
+      { "value": "Merit", "label": "Merit & Entrance" },
+      { "value": "Need-Based", "label": "Need-Based (EWS)" },
+      { "value": "Faculty Wards", "label": "Faculty & Teacher Wards" },
+      { "value": "Research", "label": "Research & STEM" },
+      { "value": "Diversity", "label": "Diversity & Leadership" }
+    ],
+    "levels": [
+      { "value": "All", "label": "All Education Levels" },
+      { "value": "Undergraduate", "label": "Undergraduate (UG)" },
+      { "value": "Postgraduate", "label": "Postgraduate (PG)" },
+      { "value": "All Levels", "label": "All University Levels" }
+    ],
+    "locations": [
+      { "value": "All", "label": "All Locations" },
+      { "value": "Punjab", "label": "Punjab (LPU Campus)" },
+      { "value": "National", "label": "National (India)" },
+      { "value": "International", "label": "International" }
+    ]
+  }
+}

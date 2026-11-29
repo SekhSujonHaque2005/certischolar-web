@@ -33,7 +33,7 @@ export const MOCK_SCHOLARSHIPS = [
     benefit: "₹1,50,000 / Year Fee Waiver",
     minPercentage: 60.0,
     maxAnnualIncome: 250000,
-    tags: ["EWS", "Need-Based", "Quorum Verified"],
+    tags: ["EWS", "Need-Based", "Committee Verified"],
     lastChecked: "17 Nov 2026",
     description: "Dedicated assistance for economically weaker sections with annual family income certified under ₹2.5L by an authorized Tehsildar."
   },
@@ -77,7 +77,7 @@ export const MOCK_SCHOLARSHIPS = [
   },
   {
     id: "nsp-post-matric-2026",
-    title: "Post-Matric SC/ST DBT Depository",
+    title: "Post-Matric SC/ST Government Scholarship",
     publisher: "Ministry of Social Justice & LPU Welfare",
     publisherType: "Government / Institutional",
     trustLabel: "NSP & PFMS Verified Gazette",
@@ -92,7 +92,7 @@ export const MOCK_SCHOLARSHIPS = [
     maxAnnualIncome: 250000,
     tags: ["SC/ST", "PFMS Integrated", "DigiLocker Verified"],
     lastChecked: "18 Nov 2026",
-    description: "Direct Benefit Transfer pipeline corroborating state gazette registries and DigiLocker vaults for seamless government aid disbursement."
+    description: "Direct government bank transfer verified with official state records and DigiLocker certificates for smooth scholarship support."
   },
   {
     id: "lpu-research-2026",

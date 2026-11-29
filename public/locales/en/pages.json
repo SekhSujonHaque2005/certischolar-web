@@ -1,0 +1,929 @@
+{
+  "directory": {
+    "hero": {
+      "ariaLabel": "Scholarship Directory Hero",
+      "eyebrow": "All Scholarships",
+      "title": "Explore verified university scholarships.",
+      "description": "Filter open LPU merit, LPUNEST, family income support, sports, and special category scholarships by required marks, course level, and last date."
+    },
+    "searchPlaceholder": "Search scholarships by name, LPUNEST, income support, sports, or keyword...",
+    "clearSearch": "Clear scholarship search",
+    "categoryAria": "Filter by scholarship category",
+    "categoryTabs": [
+      { "id": "All", "label": "All Categories" },
+      { "id": "Merit", "label": "Merit & Research" },
+      { "id": "Need-Based", "label": "Need-Based & EWS" },
+      { "id": "Special Wards", "label": "Wards & Sports" }
+    ],
+    "levelAria": "Filter by education level",
+    "levelTabs": [
+      { "id": "All", "label": "All Levels" },
+      { "id": "Undergraduate", "label": "Undergraduate" },
+      { "id": "Postgraduate", "label": "Postgraduate" },
+      { "id": "All Levels", "label": "Open to All" }
+    ],
+    "sortAria": "Sort scholarship schemes",
+    "sortOptions": [
+      { "value": "deadline", "label": "Earliest Last Date" },
+      { "value": "cutoff", "label": "Lowest Marks Required" }
+    ],
+    "savedFilter": "Saved ({{count}})",
+    "viewScheme": "View Scholarship Details",
+    "cutoffLabel": "Min {{pct}}% Marks",
+    "savedAria": "Remove scholarship from saved list",
+    "saveAria": "Save scholarship to list",
+    "emptyTitle": "No matching scholarships found.",
+    "emptyDescription": "Reset your filters or try another search word to see all open scholarships.",
+    "resetButton": "Show All Scholarships",
+    "openFullDetails": "Open Full Scholarship Page",
+    "benefitsEyebrow": "Why Use This Directory",
+    "benefitsLead": "Written university guidelines.",
+    "benefitsMutedLead": "Quick checks before you apply.",
+    "benefits": [
+      {
+        "tag": "Clear Rules",
+        "title": "Upfront Marks & Income Limits",
+        "description": "Every scholarship clearly shows the minimum marks required, family income limit, and current university notice before you start."
+      },
+      {
+        "tag": "Easy Uploads",
+        "title": "Document Checklist Upfront",
+        "description": "See exactly which marksheets, DigiLocker records, or official income certificates are needed before starting your form."
+      },
+      {
+        "tag": "Fee Discount",
+        "title": "Direct Tuition Fee Reduction",
+        "description": "Approved scholarships apply directly to your university tuition fee account instead of confusing paper receipts."
+      }
+    ],
+    "closingCta": {
+      "eyebrow": "Ready to Apply",
+      "title": "Upload your documents once for every eligible scholarship.",
+      "description": "Open the Student Portal to check whether your marksheet photos are clear and send your application for review.",
+      "buttonLabel": "Open Student Portal"
+    }
+  },
+  "preChecker": {
+    "title": "Quick Eligibility Check",
+    "subtitle": "See if your marks and family income match this scholarship before you apply.",
+    "toggleLabel": "Check My Eligibility",
+    "marksLabel": "Your Qualifying Marks (%)",
+    "incomeLabel": "Annual Family Income (INR)",
+    "hint": "Type your marks percentage (and annual family income if asked) to get a quick estimate.",
+    "verdicts": {
+      "eligible": "Good news: your details match the published requirement for this scholarship. Open the Student Portal to upload your documents.",
+      "quorum": "Your score is close to the cutoff. You can still apply so university staff and the Scholarship Committee can review your documents carefully.",
+      "ineligible": "This does not meet the published requirement for this scholarship. Try another merit or income-support option in the list."
+    }
+  },
+  "schemeDetail": {
+    "notFoundTitle": "Scholarship not found",
+    "notFoundDescription": "This scholarship link may have moved or closed. Go back to the main list to view open scholarships.",
+    "backToDirectory": "Back to All Scholarships",
+    "cardTag": "University Tuition Fee Discount",
+    "cardNote": "Offered by {{authority}} under current university scholarship guidelines.",
+    "requirementsEyebrow": "Documents Needed",
+    "requirementsTitle": "Papers checked when you apply",
+    "stagesEyebrow": "Approval Steps",
+    "stagesTitle": "From application upload to fee discount",
+    "stagesCount": "{{count}} Simple Steps",
+    "stages": [
+      "Step 1: Upload Documents & Clear Photo Check",
+      "Step 2: Read Board Marks or Connect DigiLocker",
+      "Step 3: University Staff Check Your Papers",
+      "Step 4: Committee Approval & Fee Discount"
+    ],
+    "reviewerAlt": "University scholarship committee reviewer",
+    "reviewerEyebrow": "Who Reviews This",
+    "reviewerTitle": "Checked carefully by real university staff",
+    "reviewerDescription": "Automated checks help read marksheets quickly, but no student is ever rejected automatically. Any unclear or borderline paper is checked by a university staff member and kept in a clear record.",
+    "reviewerRoleTag": "University Scholarship Office",
+    "reviewerCardNote": "Official university rules are kept up to date, and students can always request a recheck if needed.",
+    "audienceEyebrow": "Who Can Apply",
+    "audienceLead": "Designed for fair,",
+    "audienceMutedLead": "easy-to-follow review.",
+    "audiences": [
+      { "title": "New undergraduate and postgraduate students with recognized Class 12 or college marksheets" },
+      { "title": "Students meeting family income limits with a valid Tehsildar or Magistrate income certificate" },
+      { "title": "University sports and cultural achievers with official tournament certificates" },
+      { "title": "Current students renewing an existing university fee waiver for the new term" }
+    ],
+    "closingCta": {
+      "eyebrow": "Start Your Application",
+      "title": "Submit your documents through the Student Portal.",
+      "description": "Your selected scholarship details carry straight into your online application draft."
+    }
+  },
+  "resourcesPage": {
+    "hero": {
+      "ariaLabel": "Student Guides and Toolkit Hero",
+      "eyebrow": "Helpful Guides",
+      "title": "Simple guides for clean scholarship forms.",
+      "description": "Easy checklists for taking clear marksheet photos, using DigiLocker, getting family income certificates, and keeping your family data safe."
+    },
+    "featuredLabel": "Featured Guide",
+    "readFeatured": "Read Featured Guide",
+    "readGuide": "Read Full Guide",
+    "backToGuides": "Back to All Guides",
+    "keyTakeaways": "Important Points to Remember",
+    "relatedEyebrow": "Keep Reading",
+    "relatedTitle": "More helpful guides",
+    "allGuidesCta": "View All Guides",
+    "printChecklist": "Print This Checklist",
+    "categoriesAria": "Guide topics",
+    "categories": [
+      { "id": "all", "label": "All Guides" },
+      { "id": "documents", "label": "Marksheets & Photos" },
+      { "id": "digilocker", "label": "DigiLocker Help" },
+      { "id": "ews", "label": "Income Certificates" },
+      { "id": "toolkit", "label": "Before You Apply" },
+      { "id": "glossary", "label": "Common Terms" }
+    ],
+    "articles": [
+      {
+        "slug": "marksheet-verification-guide",
+        "categoryId": "documents",
+        "categoryLabel": "Marksheets & Photos",
+        "readTime": "4 min read",
+        "author": "CertiScholar Student Help Team",
+        "image": "/images/card-code.jpg",
+        "title": "How to Take Clear Photos of Your Marksheet",
+        "excerpt": "Simple tips to avoid glare, cut-off edges, and blurry stamps so your board marks read cleanly on the first try.",
+        "sections": [
+          {
+            "heading": "Good lighting and full-page framing",
+            "body": "Place your CBSE, ICSE, NIOS, or state board marksheet flat on a plain table in bright daylight. Keep all four corners of the page inside your camera frame and turn off flash so shiny paper does not cover your marks."
+          },
+          {
+            "heading": "When university staff step in to help",
+            "body": "If any number is faded, handwritten, or hard to read because of lamination, CertiScholar never rejects your form automatically. A university staff checker opens the page side by side and confirms your true marks."
+          }
+        ],
+        "takeaways": [
+          "Keep all four edges, roll number, and board seal clearly visible.",
+          "Whenever possible, fetch the official PDF from DigiLocker instead of taking a phone photo.",
+          "Check the on-screen preview before clicking Submit."
+        ]
+      },
+      {
+        "slug": "maximum-scholarship-rules",
+        "categoryId": "ews",
+        "categoryLabel": "Scholarship Rules",
+        "readTime": "5 min read",
+        "author": "Student Aid Help Desk",
+        "image": "/images/card-finance.jpg",
+        "title": "How Maximum Fee Discounts Are Chosen for You",
+        "excerpt": "See how CertiScholar checks overlapping university scholarships and gives you the highest eligible tuition discount.",
+        "sections": [
+          {
+            "heading": "Getting the single highest university waiver",
+            "body": "If you qualify for both an LPUNEST entrance scholarship and a Class 12 board marks scholarship in the same term, university guidelines generally award whichever discount saves you more money."
+          },
+          {
+            "heading": "Combining with government aid or education loans",
+            "body": "External National Scholarship Portal (NSP) grants or bank education loans follow government rules separately. You can check the university notice attached to each scholarship card for details."
+          }
+        ],
+        "takeaways": [
+          "Check the minimum marks and income limit shown on each scholarship card.",
+          "Use the quick eligibility check to compare merit awards and income support.",
+          "Keep your family income papers ready even if you are applying through entrance test marks."
+        ]
+      },
+      {
+        "slug": "dpdp-student-privacy",
+        "categoryId": "documents",
+        "categoryLabel": "Student Privacy",
+        "readTime": "4 min read",
+        "author": "Student Data Care Team",
+        "image": "/images/card-data.jpg",
+        "title": "How Your Marksheets and Family Papers Stay Private",
+        "excerpt": "Learn how student consent, hidden sensitive details, and clear viewing logs protect your family documents.",
+        "sections": [
+          {
+            "heading": "Used only for your scholarship application",
+            "body": "You give clear permission before any document is uploaded or fetched from DigiLocker. Authorized university staff only see the details needed to verify your marks and approve your fee discount."
+          },
+          {
+            "heading": "Clear records of every review step",
+            "body": "Every status change, manual marks check, and committee decision is recorded safely with date and time so nothing can be altered quietly."
+          }
+        ],
+        "takeaways": [
+          "Private family details stay hidden from anyone not checking your file.",
+          "Clear privacy permission appears on screen before you upload anything.",
+          "You receive timely alerts whenever your application moves to the next stage."
+        ]
+      },
+      {
+        "slug": "digilocker-guide",
+        "categoryId": "digilocker",
+        "categoryLabel": "DigiLocker Help",
+        "readTime": "3 min read",
+        "author": "CertiScholar Student Help Team",
+        "image": "/images/card-business.jpg",
+        "title": "Using DigiLocker to Bring Official Board Marksheets",
+        "excerpt": "Fetch signed CBSE, ICSE, and state board certificates directly so you do not need to visit photo studios or scan counters.",
+        "sections": [
+          {
+            "heading": "Connecting your DigiLocker account safely",
+            "body": "When starting your application, choose DigiLocker, sign in with your linked mobile number, and pick the marksheets you want to share directly with the university."
+          }
+        ],
+        "takeaways": [
+          "Make sure the name on your DigiLocker account matches your admission form.",
+          "Official DigiLocker files pass quality checks immediately without glare issues.",
+          "If your school board is not yet listed on DigiLocker, upload a clean PDF or photo instead."
+        ]
+      },
+      {
+        "slug": "ews-income-certificate-guide",
+        "categoryId": "ews",
+        "categoryLabel": "Income Certificates",
+        "readTime": "4 min read",
+        "author": "Student Aid Help Desk",
+        "image": "/images/card-design.jpg",
+        "title": "Checklist for Valid Family Income & EWS Certificates",
+        "excerpt": "Confirm who must sign your income certificate, which financial year counts, and how to keep stamps easy to read.",
+        "sections": [
+          {
+            "heading": "Officers allowed to issue income certificates",
+            "body": "Family income and EWS certificates must carry the official signature, certificate number, and stamp of a Tehsildar, Sub-Divisional Magistrate (SDM), or authorized district revenue officer for the current year."
+          }
+        ],
+        "takeaways": [
+          "Check that the certificate issue date is valid for the current admission year.",
+          "Keep the official certificate number and QR code sharp and easy to read.",
+          "Upload both sides if an official stamp or note is printed on the back."
+        ]
+      },
+      {
+        "slug": "board-normalization-guide",
+        "categoryId": "documents",
+        "categoryLabel": "Board Marks Guide",
+        "readTime": "4 min read",
+        "author": "Admissions Marks Help Desk",
+        "image": "/images/card-marketing.jpg",
+        "title": "How Marks from Different School Boards Are Compared Fairly",
+        "excerpt": "See how CBSE grades, ICSE best-of-five totals, and state board marksheets convert fairly into one clear percentage.",
+        "sections": [
+          {
+            "heading": "Using official board conversion rules",
+            "body": "Instead of rough guessing, CertiScholar applies official university conversion rules for each school board and shows both your original grades and converted percentage to university checkers."
+          }
+        ],
+        "takeaways": [
+          "Your original subject marks stay visible alongside your converted percentage.",
+          "University staff double-check special cases like improvement or compartment results.",
+          "All conversion steps follow published university guidelines."
+        ]
+      }
+    ],
+    "toolkit": [
+      {
+        "tag": "Checklist 01",
+        "title": "Before You Upload Academic Marksheets",
+        "description": "Quick checks to make sure your marksheets are sharp and accepted smoothly.",
+        "checklist": [
+          "Clear PDF or photo under file size limit showing all four corners",
+          "Class 10 and Class 12 marksheets matching your admission name",
+          "LPUNEST scorecard or entrance rank letter if applying through entrance marks"
+        ]
+      },
+      {
+        "tag": "Checklist 02",
+        "title": "Before You Apply for Income or Special Category Aid",
+        "description": "Papers needed for family financial support, staff or defence wards, and government schemes.",
+        "checklist": [
+          "Current-year Income or EWS certificate signed by a Tehsildar or SDM",
+          "Official service, defence, or staff relationship certificate where needed",
+          "DigiLocker link ready or clear photo of both sides of the certificate"
+        ]
+      }
+    ],
+    "glossary": [
+      {
+        "term": "Staff Document Check",
+        "definition": "A university staff member looking directly at your uploaded marksheet alongside the computer reading to confirm every number is accurate."
+      },
+      {
+        "term": "Written Scholarship Rules",
+        "definition": "Official university scholarship percentages and income limits reviewed and approved by senior officers before any intake begins."
+      },
+      {
+        "term": "Scholarship Committee",
+        "definition": "A group of university deans, registrar staff, and welfare officers who review verified applications together before granting awards."
+      },
+      {
+        "term": "Student Data Privacy",
+        "definition": "Protecting uploaded marksheets and family income papers with student permission, hidden private fields, and safe access logs under Indian privacy law."
+      },
+      {
+        "term": "LPUNEST",
+        "definition": "Lovely Professional University National Entrance and Scholarship Test used to grant merit fee waivers."
+      },
+      {
+        "term": "Direct Tuition Fee Discount",
+        "definition": "Applying your approved scholarship waiver straight to your university semester fee account so you pay less without waiting for cash."
+      }
+    ],
+    "closingCta": {
+      "eyebrow": "Ready When You Are",
+      "title": "See scholarships open for your marks and background.",
+      "description": "Check required documents, test your eligibility, and apply online with confidence.",
+      "buttonLabel": "Browse Scholarships"
+    }
+  },
+  "contactPage": {
+    "hero": {
+      "ariaLabel": "Contact & Helpdesk Hero",
+      "eyebrow": "Contact & Help Desk",
+      "title": "Talk to our scholarship support team.",
+      "description": "Ask about uploading documents, marksheet corrections, family income certificates, or your scholarship review status."
+    },
+    "infoCards": [
+      {
+        "tag": "Email Help",
+        "value": "scholarships@lpu.co.in",
+        "note": "Write to us anytime with your scholarship or document question."
+      },
+      {
+        "tag": "Campus Help Desk",
+        "value": "Phagwara Campus, Block 32",
+        "note": "Friendly in-person help Monday to Saturday."
+      },
+      {
+        "tag": "Reply Time",
+        "value": "Within 24 Working Hours",
+        "note": "Tracked help request and recheck support for every student."
+      }
+    ],
+    "formTag": "Student Help & Recheck Form",
+    "subjectLabel": "Question Topic",
+    "subjectPlaceholder": "e.g., Help uploading my Class 12 marksheet",
+    "sending": "Sending Question...",
+    "sendButton": "Send Help Request",
+    "successBanner": "Help request {{ticketId}} saved. Check your email for updates from our team.",
+    "quickAnswers": {
+      "eyebrow": "Quick Answers",
+      "title": "Check common questions before waiting.",
+      "description": "Read clear answers on taking marksheet photos, using DigiLocker, and seeing how fee discounts appear in your account.",
+      "buttonLabel": "Open FAQ Page"
+    },
+    "closingCta": {
+      "eyebrow": "Explore Open Scholarships",
+      "title": "Want to check available university scholarships?",
+      "description": "Filter open scholarships by category and check your eligibility right away.",
+      "buttonLabel": "View All Scholarships"
+    }
+  },
+  "capabilities": {
+    "hero": {
+      "ariaLabel": "What CertiScholar Can Do",
+      "eyebrow": "What CertiScholar Can Do",
+      "title": "Simple steps from uploading your marksheet to fee discount.",
+      "description": "Designed to guide students, parents, and university offices cleanly from application to approved tuition savings."
+    },
+    "editorial": {
+      "eyebrow": "How It Helps",
+      "lead": "Fast computer checks meet",
+      "mutedLead": "careful human review.",
+      "body": "Every application goes through clear photo quality checks, automatic reading across school boards, human staff confirmation when needed, and safe committee approval."
+    },
+    "features": [
+      {
+        "tag": "01 Clear Photo Check",
+        "title": "Catches Blurry Scans Early",
+        "description": "Warns you right away if a photo is blurry, cropped, or missing a page before you hit submit."
+      },
+      {
+        "tag": "02 Board Marks & DigiLocker",
+        "title": "Reads Multiple School Boards",
+        "description": "Supports CBSE, ICSE, NIOS, and state board marksheets alongside official DigiLocker files."
+      },
+      {
+        "tag": "03 Human Staff Check",
+        "title": "Staff Double-Check Unclear Numbers",
+        "description": "Whenever the system is unsure about a grade or seal, a real university staff member checks it safely."
+      },
+      {
+        "tag": "04 Written Rules",
+        "title": "Honest Eligibility Results",
+        "description": "Follows official university scholarship circulars so students always see exact marks and income rules."
+      },
+      {
+        "tag": "05 Committee Approval",
+        "title": "Fair Group Decisions",
+        "description": "University deans and scholarship officers review verified packets together and record clear reasons."
+      },
+      {
+        "tag": "06 Privacy & Fee Account",
+        "title": "Safe Records & Direct Fee Savings",
+        "description": "Keeps family papers private and sends approved waivers straight to your university tuition fee account."
+      }
+    ],
+    "ocrPreview": {
+      "eyebrow": "See How Reading Works",
+      "title": "Preview automatic document reading and staff confirmation.",
+      "subtitle": "Click a sample document below to see when CertiScholar reads marks automatically and when it asks university staff to double-check.",
+      "tabsAria": "Sample document reading previews",
+      "confidenceLabel": "Document Check Status",
+      "footnote": "Example preview showing how CertiScholar helps students and staff; an automated read never rejects any student without human review.",
+      "samples": [
+        {
+          "id": "cbse",
+          "tabLabel": "CBSE Class 12",
+          "badge": "Clear Digital File",
+          "docTitle": "CBSE Class 12 Board Marksheet",
+          "scanNote": "Crisp file fetched directly from DigiLocker; all student marks and roll details read cleanly.",
+          "confidence": "96.4% Clear Read",
+          "routeStatus": "Ready for Eligibility Check",
+          "fields": [
+            { "label": "Board & Year", "value": "CBSE (2026)" },
+            { "label": "Calculated Score", "value": "94.20% (Best of 5)" },
+            { "label": "Official Seal", "value": "Verified via DigiLocker" },
+            { "label": "Next Step", "value": "Ready for Scholarship Match" }
+          ]
+        },
+        {
+          "id": "icse",
+          "tabLabel": "Shiny Laminated Scan",
+          "badge": "Sent to Staff Checker",
+          "docTitle": "CISCE Class 12 Marksheet",
+          "scanNote": "Light reflection over one subject mark triggered a helpful check by university staff instead of rejecting the file.",
+          "confidence": "78.1% Partial Read",
+          "routeStatus": "Checked by University Staff",
+          "fields": [
+            { "label": "Board & Year", "value": "CISCE / ISC (2026)" },
+            { "label": "Part Needing Help", "value": "Elective Subject Box #4" },
+            { "label": "Staff Action", "value": "Confirm Mark Against Original Page" },
+            { "label": "Student Protection", "value": "Never Rejected Automatically" }
+          ]
+        },
+        {
+          "id": "ews",
+          "tabLabel": "Family Income Certificate",
+          "badge": "Official Income Proof",
+          "docTitle": "Tehsildar Annual Family Income Certificate",
+          "scanNote": "Certificate number, official seal, and valid year checked cleanly for family financial support.",
+          "confidence": "92.8% Clear Read",
+          "routeStatus": "Ready for Committee Review",
+          "fields": [
+            { "label": "Signed By", "value": "Tehsildar Revenue Office" },
+            { "label": "Family Income", "value": "INR 1,85,000" },
+            { "label": "Valid Financial Year", "value": "FY 2025-2026 Valid" },
+            { "label": "Eligibility Match", "value": "Within INR 2,50,000 Limit" }
+          ]
+        }
+      ]
+    },
+    "comparison": {
+      "eyebrow": "Before & After",
+      "title": "Paper queues vs. CertiScholar online help",
+      "colStage": "Step",
+      "colManual": "Old Paper Process",
+      "colPlatform": "CertiScholar Experience",
+      "rows": [
+        {
+          "stage": "Submitting Papers",
+          "manual": "Standing in office queues only to hear a photocopy was blurry weeks later",
+          "platform": "Instant warning if a photo is blurry or cut off before sending"
+        },
+        {
+          "stage": "Reading Marks",
+          "manual": "Typing grades by hand from many different state board formats",
+          "platform": "Quick automatic reading across boards plus human staff confirmation"
+        },
+        {
+          "stage": "Checking Rules",
+          "manual": "Confusing fine print and unclear answers on why a grant changed",
+          "platform": "Plain written eligibility rules shown before and after you apply"
+        },
+        {
+          "stage": "Final Decision",
+          "manual": "Waiting without knowing who has your file or when fees change",
+          "platform": "Step-by-step updates, committee review, and direct tuition fee discount"
+        }
+      ]
+    },
+    "stats": [
+      {
+        "badge": "Campus Reading Goal*",
+        "value": 90,
+        "suffix": "%+",
+        "label": "Clear Scan Reading Goal",
+        "note": "* Planned campus pilot target for reading clear board marksheets."
+      },
+      {
+        "badge": "Busy Admission Days*",
+        "value": 500,
+        "suffix": "/hr",
+        "label": "Planned Hourly Upload Support",
+        "note": "* Planned campus pilot capacity during admission rush periods."
+      },
+      {
+        "badge": "Simple Journey",
+        "value": 4,
+        "suffix": " Steps",
+        "label": "Upload to Fee Discount",
+        "note": "Clear progress from photo upload and staff check to committee approval."
+      }
+    ],
+    "closingCta": {
+      "eyebrow": "See It in Action",
+      "title": "Open the Student Portal to explore the flow.",
+      "description": "See how scholarships, document checks, and live status updates look for students.",
+      "buttonLabel": "Open Student Portal"
+    }
+  },
+  "howItWorksPage": {
+    "hero": {
+      "ariaLabel": "How CertiScholar Works Hero",
+      "eyebrow": "How It Works",
+      "title": "Four easy steps from finding a grant to fee savings.",
+      "description": "See clearly how your application moves from eligibility check and document upload to staff verification and tuition fee discount."
+    },
+    "explorerEyebrow": "Step-by-Step Guide",
+    "explorerTitle": "Look closely at each stage of your application.",
+    "stageTabsAria": "Application journey steps",
+    "browseSchemesCta": "See Scholarships",
+    "openPortalCta": "Open Student Portal",
+    "stages": [
+      {
+        "id": "discover",
+        "tabLabel": "01 Find",
+        "stepBadge": "Step 01 - Find Your Scholarship",
+        "title": "Compare scholarships and check your eligibility first",
+        "description": "Browse open merit, LPUNEST, family income, and sports scholarships by your course level and see required marks before applying.",
+        "bullets": [
+          "Quick calculator to test your marks and family income immediately",
+          "Clear explanation of which scholarships can or cannot be combined",
+          "Save favorite scholarships in your browser without needing to log in first"
+        ],
+        "moduleLabel": "Step 1: Search & Check",
+        "slaLabel": "Takes 1 Minute",
+        "outputNote": "Result: A shortlist of scholarships that fit your profile."
+      },
+      {
+        "id": "prepare",
+        "tabLabel": "02 Prepare",
+        "stepBadge": "Step 02 - Prepare Documents",
+        "title": "Connect DigiLocker or take a clear photo of your papers",
+        "description": "Bring official marksheets directly from DigiLocker or run a quick clarity check on your photo so university checkers can read every mark.",
+        "bullets": [
+          "Instant alert if edges are cut off, text is blurry, or camera flash covers marks",
+          "Direct official marksheet download from DigiLocker for supported boards",
+          "Simple checklist showing valid income certificate dates and officer stamps"
+        ],
+        "moduleLabel": "Step 2: Clear Upload",
+        "slaLabel": "Instant Photo Check",
+        "outputNote": "Result: Clean, readable documents ready for submission."
+      },
+      {
+        "id": "submit",
+        "tabLabel": "03 Check",
+        "stepBadge": "Step 03 - Automatic & Staff Review",
+        "title": "Fast reading backed up by real university staff",
+        "description": "CertiScholar reads subject marks into a common format and sends any unclear number straight to a university staff checker.",
+        "bullets": [
+          "Fair percentage conversion across CBSE, ICSE, NIOS, and state boards",
+          "Side-by-side page checking by university staff if anything looks unclear",
+          "Strong privacy protection so family records stay safe and hidden from others"
+        ],
+        "moduleLabel": "Step 3: Staff Confirmation",
+        "slaLabel": "Careful Human Check",
+        "outputNote": "Result: Verified application packet sent to the committee."
+      },
+      {
+        "id": "track",
+        "tabLabel": "04 Receive",
+        "stepBadge": "Step 04 - Approval & Fee Discount",
+        "title": "Follow your approval right to your tuition fee discount",
+        "description": "Receive live updates at every step until your approved scholarship reduces your university tuition fee automatically.",
+        "bullets": [
+          "Group approval by university deans and officers with clear reasons",
+          "Downloadable official scholarship award letter in your account",
+          "Easy appeal option if you need to add another supporting certificate"
+        ],
+        "moduleLabel": "Step 4: Fee Waiver Applied",
+        "slaLabel": "Direct Fee Update",
+        "outputNote": "Result: Official award letter and updated tuition fee balance."
+      }
+    ],
+    "readiness": {
+      "eyebrow": "Helpful Checklists",
+      "title": "Quick guides to read before you begin",
+      "items": [
+        {
+          "tag": "Guide 01",
+          "title": "Tips for Clear Marksheet Photos",
+          "description": "How to keep corners visible, avoid flash glare, and help staff check marks fast.",
+          "path": "/resources/marksheet-verification-guide"
+        },
+        {
+          "tag": "Guide 02",
+          "title": "Connecting Your DigiLocker Account",
+          "description": "Bring official CBSE and state board certificates in seconds.",
+          "path": "/resources/digilocker-guide"
+        },
+        {
+          "tag": "Guide 03",
+          "title": "Valid Family Income & EWS Certificates",
+          "description": "Check valid dates, Tehsildar or SDM stamps, and renewal rules.",
+          "path": "/resources/ews-income-certificate-guide"
+        },
+        {
+          "tag": "Guide 04",
+          "title": "How Different School Boards Are Compared",
+          "description": "See how CGPA and subject totals convert into fair percentages.",
+          "path": "/resources/board-normalization-guide"
+        }
+      ]
+    },
+    "closingCta": {
+      "eyebrow": "Start Your Application",
+      "title": "Ready to open the Student Portal?",
+      "description": "Create your account or browse open scholarships in a few simple clicks.",
+      "buttonLabel": "Open Student Portal"
+    }
+  },
+  "partners": {
+    "audienceTabsAria": "Select university or partner organization information",
+    "audienceTabs": [
+      { "id": "institutions", "label": "Universities & Colleges" },
+      { "id": "agencies", "label": "Government & CSR Agencies" }
+    ],
+    "pilotBadge": "University & Partner Program",
+    "sharedModal": {
+      "closeAria": "Close inquiry dialog",
+      "emailLabel": "Work Email Address",
+      "emailPlaceholder": "dean.welfare@university.edu.in",
+      "notesLabel": "Notes or Student Count (Optional)",
+      "notesPlaceholder": "Briefly tell us about your scholarship program or questions...",
+      "errorRequired": "Please enter both your organization name and official email address.",
+      "successTitle": "Request saved",
+      "successBody": "Reference {{refCode}} has been sent to our partnership team."
+    },
+    "institutions": {
+      "hero": {
+        "ariaLabel": "For Institutions & Universities Hero",
+        "eyebrow": "For Universities",
+        "title": "Manage campus scholarships with fairness and clarity.",
+        "description": "Give admissions teams, document checkers, and scholarship committees simple rules, clear side-by-side document views, and direct fee-office updates."
+      },
+      "editorial": {
+        "eyebrow": "For Campus Teams",
+        "lead": "Built for university scale",
+        "mutedLead": "with clear human oversight.",
+        "body": "Designed for university scholarship offices, CertiScholar brings published eligibility rules, staff verification queues, committee approvals, and student fee discounts into one calm workspace."
+      },
+      "cards": [
+        {
+          "tag": "Rule Approval",
+          "title": "Shared Written Scholarship Rules",
+          "description": "Keep scholarship cutoffs and circular rules reviewed and approved before any intake cycle opens."
+        },
+        {
+          "tag": "Staff Desk",
+          "title": "Side-by-Side Document Checking",
+          "description": "View uploaded marksheets right next to extracted marks so staff can confirm corrections in seconds."
+        },
+        {
+          "tag": "Committee Desk",
+          "title": "Shared Committee Decisions",
+          "description": "Route special-category or borderline cases to deans and faculty chairs with clear written notes."
+        },
+        {
+          "tag": "Fee Office",
+          "title": "Direct Fee Account Updates",
+          "description": "Send approved tuition fee discounts directly to university student accounts without messy spreadsheets."
+        }
+      ],
+      "checklist": {
+        "eyebrow": "Campus Readiness",
+        "title": "What a university setup includes",
+        "items": [
+          {
+            "title": "Clear Role Access for Every Team",
+            "description": "Dedicated views for Students, Document Checkers, Policy Teams, Scholarship Committees, and Administrators."
+          },
+          {
+            "title": "Strong Student Data Privacy",
+            "description": "Clear student consent prompts, hidden personal numbers outside authorized roles, and complete access records."
+          },
+          {
+            "title": "Four Indian Languages (EN, HI, PA, BN)",
+            "description": "Help first-time applicants and parents read every instruction comfortably in their own language."
+          },
+          {
+            "title": "Student Questions & Recheck Queue",
+            "description": "Easy appeal handling whenever a student sends a clearer scan or extra supporting letter."
+          }
+        ]
+      },
+      "closingCta": {
+        "eyebrow": "Campus Walkthrough",
+        "title": "Book a live walkthrough with our team.",
+        "description": "See how rules setup, staff document checks, and fee office updates fit your campus workflow.",
+        "buttonLabel": "Request Campus Walkthrough"
+      },
+      "modal": {
+        "title": "Request a University Walkthrough",
+        "subtitle": "Tell us what matters most for your campus scholarship office.",
+        "orgLabel": "University / College Name",
+        "orgPlaceholder": "e.g., Lovely Professional University Admissions Desk",
+        "trackLabel": "What Would You Like to See?",
+        "tracks": [
+          "Complete Student-to-Fee Walkthrough",
+          "Marksheet Reading & Staff Check Desk",
+          "Eligibility Rules & Fee Account Sync",
+          "Committee Approvals & Student Privacy"
+        ],
+        "submitLabel": "Send Walkthrough Request"
+      }
+    },
+    "agencies": {
+      "hero": {
+        "ariaLabel": "For Government & CSR Agencies Hero",
+        "eyebrow": "For Agencies & Trusts",
+        "title": "Clear scholarship delivery for public trusts and CSR teams.",
+        "description": "Run fair eligibility checks, collect clean student folders, and generate transparent reports for community scholarship grants."
+      },
+      "editorial": {
+        "eyebrow": "For Sponsors & Trusts",
+        "lead": "Standardize intake across colleges",
+        "mutedLead": "with complete record care.",
+        "body": "Help educational trusts, CSR teams, and welfare boards check family income certificates and academic continuity without slow paper folders."
+      },
+      "cards": [
+        {
+          "tag": "Separate Programs",
+          "title": "Dedicated Scholarship Workspaces",
+          "description": "Set custom eligibility rules, budgets, and timelines cleanly for each trust or CSR grant."
+        },
+        {
+          "tag": "NSP & DigiLocker Ready",
+          "title": "Trusted Official Records",
+          "description": "Check DigiLocker board marksheets and Tehsildar or SDM income certificates before approving grants."
+        },
+        {
+          "tag": "Clear Reports",
+          "title": "Audit-Ready Grant Summaries",
+          "description": "Create tidy verification trails and anonymized cohort summaries for annual trust reviews."
+        },
+        {
+          "tag": "Privacy Care",
+          "title": "Consent-Based Student Records",
+          "description": "Keep student documents private, clearly permitted, and masked across partner organizations."
+        }
+      ],
+      "checklist": {
+        "eyebrow": "Sponsor Safeguards",
+        "title": "Protections built in for funding partners",
+        "items": [
+          {
+            "title": "Duplicate & Mismatch Alerts",
+            "description": "Spot mismatched names or duplicate scholarship claims early based on your grant rules."
+          },
+          {
+            "title": "Income Certificate Validity Checks",
+            "description": "Verify assessment years and revenue officer stamps on family income and category certificates."
+          },
+          {
+            "title": "Two-Step Grant Sign-Off",
+            "description": "Ensure an independent staff checker confirms every folder before funds are released."
+          },
+          {
+            "title": "Multilingual Student Support",
+            "description": "Welcome first-generation scholars in English, Hindi, Punjabi, and Bengali with clear step-by-step guidance."
+          }
+        ]
+      },
+      "closingCta": {
+        "eyebrow": "Partner With Us",
+        "title": "Work with CertiScholar for transparent CSR grants.",
+        "description": "Speak with our team about matching your trust criteria and verification steps.",
+        "buttonLabel": "Request Partner Onboarding"
+      },
+      "modal": {
+        "title": "Partner & CSR Inquiry",
+        "subtitle": "Tell us a little about your trust, foundation, or scholarship program.",
+        "orgLabel": "Trust / CSR / Agency Name",
+        "orgPlaceholder": "e.g., Northern Merit Education Foundation",
+        "trackLabel": "Program Focus",
+        "tracks": [
+          "CSR Undergraduate Tuition Grants",
+          "Need-Based Family Income Verification",
+          "Multi-College Scholarship Tracking",
+          "Official Registry & DigiLocker Matching"
+        ],
+        "submitLabel": "Send Partner Inquiry"
+      }
+    }
+  },
+  "legalPage": {
+    "tabsAria": "Privacy, terms, and accessibility pages",
+    "tabs": [
+      { "id": "privacy", "label": "Privacy Policy" },
+      { "id": "terms", "label": "Terms of Use" },
+      { "id": "accessibility", "label": "Accessibility Support" }
+    ],
+    "baselineLabel": "Lovely Professional University Student Portal",
+    "printLabel": "Print Page",
+    "closingCta": {
+      "eyebrow": "Need More Help?",
+      "title": "Questions about your privacy, appeals, or screen access?",
+      "description": "Write to our university scholarship desk if you want your data checked or need help using the site.",
+      "buttonLabel": "Contact Help Desk"
+    },
+    "documents": {
+      "privacy": {
+        "hero": {
+          "ariaLabel": "Privacy Policy Hero",
+          "eyebrow": "Privacy & Data Care",
+          "title": "Privacy Policy & Student Data Protection.",
+          "description": "How CertiScholar collects, protects, and safely stores your marksheets and family income papers."
+        },
+        "sections": [
+          {
+            "clauseTag": "Section 01",
+            "heading": "Used only with your permission for scholarships",
+            "body": "CertiScholar uses your personal details and certificates only to check your eligibility for scholarships, verify uploaded marksheets, and apply approved tuition discounts under university rules and Indian privacy law (Digital Personal Data Protection Act, 2023).",
+            "bullets": [
+              "We ask for your clear consent before uploading any document or connecting DigiLocker.",
+              "Your family certificates are never sold or shared with advertisers or outside marketing companies."
+            ]
+          },
+          {
+            "clauseTag": "Section 02",
+            "heading": "Private storage and limited viewing",
+            "body": "Sensitive numbers on marksheets, income certificates, and IDs stay hidden from anyone outside the assigned document checkers and Scholarship Committee. Records are kept only as long as required by university audit rules."
+          },
+          {
+            "clauseTag": "Section 03",
+            "heading": "Your right to inspect and correct mistakes",
+            "body": "Students can always check their application status, ask staff to fix a misread grade or name, or contact our Campus Help Desk (/contact) with any privacy question."
+          }
+        ]
+      },
+      "terms": {
+        "hero": {
+          "ariaLabel": "Terms of Use Hero",
+          "eyebrow": "Honest Use Rules",
+          "title": "Terms of Use & Genuine Documents.",
+          "description": "Simple promises around submitting true certificates, using quick checks, and respecting committee decisions."
+        },
+        "sections": [
+          {
+            "clauseTag": "Rule 01",
+            "heading": "Submitting genuine, unaltered certificates",
+            "body": "By applying, students confirm that every marksheet, entrance rank card, sports certificate, and family income paper uploaded or brought via DigiLocker is real and unchanged. Edited or fake files go straight to the university committee under campus rules."
+          },
+          {
+            "clauseTag": "Rule 02",
+            "heading": "How quick eligibility calculators work",
+            "body": "Public eligibility checks give you a helpful estimate from the marks and family income you enter. Final scholarship awards always depend on staff verifying your original documents and official Scholarship Committee approval."
+          },
+          {
+            "clauseTag": "Rule 03",
+            "heading": "Fee discounts and asking for a recheck",
+            "body": "Approved university scholarships apply directly to your tuition fee account under Lovely Professional University finance rules. If you feel something was missed, you can ask for a recheck with extra documents through our Help Desk."
+          }
+        ]
+      },
+      "accessibility": {
+        "hero": {
+          "ariaLabel": "Accessibility Support Hero",
+          "eyebrow": "Easy for Everyone",
+          "title": "Accessibility & Four-Language Support.",
+          "description": "How we make CertiScholar comfortable to read and navigate with keyboards, screen readers, and larger text."
+        },
+        "sections": [
+          {
+            "clauseTag": "Standard 01",
+            "heading": "Comfortable reading, contrast, and keyboard support",
+            "body": "Every page is built with clear headings, strong color contrast, calm motion settings, and large tap targets so anyone can move through buttons, menus, tabs, and forms comfortably.",
+            "bullets": [
+              "Full keyboard support across menus, dropdown lists, tabs, and popups.",
+              "Custom dropdown menus designed for easy keyboard and screen-reader use.",
+              "Animations respect your device reduced-motion setting automatically."
+            ]
+          },
+          {
+            "clauseTag": "Standard 02",
+            "heading": "Four Indian languages and adjustable text size",
+            "body": "Every public page works in English, Hindi, Punjabi, and Bengali with clear fonts, along with A- / A / A+ text size buttons in the top bar for effortless reading."
+          }
+        ]
+      }
+    }
+  },
+  "notFound": {
+    "ariaLabel": "Page not found hero",
+    "eyebrow": "Page Not Found",
+    "title": "We couldn't find that page.",
+    "description": "The page link you opened may have moved or been typed differently. Go back home or view all open scholarships.",
+    "homeCta": "Back to Home",
+    "scholarshipsCta": "View Scholarships"
+  }
+}

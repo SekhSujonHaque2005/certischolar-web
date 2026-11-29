@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { Star } from 'lucide-react';
 import { ScrollReveal } from '../../hooks/useScrollReveal';
 
@@ -72,12 +73,19 @@ const SCHOLARSHIP_SHOWCASE_CARDS = [
 ];
 
 export default function FeaturedShowcaseSection({
-  eyebrow = "POPULAR SCHOLARSHIPS",
-  headline = "Scholarships Worth Applying For.",
-  subheadline = "Explore verified university scholarships that turn your academic hard work into a funded degree.",
+  eyebrow,
+  headline,
+  subheadline,
   onViewDetails = () => {},
-  cards = SCHOLARSHIP_SHOWCASE_CARDS,
+  cards: cardsProp,
 }) {
+  const { t } = useTranslation('landing');
+  const resolvedEyebrow = eyebrow ?? t('featuredShowcase.eyebrow');
+  const resolvedHeadline = headline ?? t('featuredShowcase.headline');
+  const resolvedSubheadline = subheadline ?? t('featuredShowcase.subheadline');
+  const rawCards = t('featuredShowcase.cards', { returnObjects: true });
+  const cards = cardsProp ?? (Array.isArray(rawCards) ? rawCards : SCHOLARSHIP_SHOWCASE_CARDS);
+
   return (
     <section id="scholarships" className="py-24 sm:py-32 bg-white overflow-hidden">
       <div className="space-y-12">
@@ -85,17 +93,17 @@ export default function FeaturedShowcaseSection({
         {/* Section Header matching Framer red/orange star and typography */}
         <ScrollReveal yOffset={30}>
           <div className="text-center max-w-2xl mx-auto px-6 space-y-3">
-            <div className="flex items-center justify-center gap-1.5 text-xs font-semibold tracking-wider text-[#FF5A2B] uppercase font-['Manrope']">
-              <svg viewBox="0 0 100 100" className="w-3.5 h-3.5 fill-current">
+            <div className="flex items-center justify-center gap-1.5 text-xs font-semibold tracking-wider text-[#b93815] uppercase font-['Manrope']">
+              <svg viewBox="0 0 100 100" className="w-3.5 h-3.5 fill-current" aria-hidden="true">
                 <path d="M50 4C53 34 66 47 96 50C66 53 53 66 50 96C47 66 34 53 4 50C34 47 47 34 50 4Z" />
               </svg>
-              <span>{eyebrow}</span>
+              <span>{resolvedEyebrow}</span>
             </div>
             <h2 className="font-['Manrope'] font-medium text-[36px] sm:text-[46px] lg:text-[52px] leading-[1.08] text-[#171717] tracking-[-0.035em]">
-              {headline}
+              {resolvedHeadline}
             </h2>
-            <p className="text-[14px] sm:text-[15px] text-slate-500 leading-relaxed font-normal font-['Manrope']">
-              {subheadline}
+            <p className="text-[14px] sm:text-[15px] text-[#52525b] leading-relaxed font-normal font-['Manrope']">
+              {resolvedSubheadline}
             </p>
           </div>
         </ScrollReveal>
@@ -105,12 +113,13 @@ export default function FeaturedShowcaseSection({
           {/* Seamless horizontal track with smooth scroll and pause on hover */}
           <div className="animate-showcase-ticker flex items-center gap-5 will-change-transform">
             
-            {/* Set 1 */}
+            {/* Set 1 (keyboard-navigable buttons) */}
             {cards.map((card, idx) => (
-              <div
+              <button
                 key={`card-1-${card.id}-${idx}`}
+                type="button"
                 onClick={() => onViewDetails(card)}
-                className="w-[330px] sm:w-[410px] md:w-[440px] h-[520px] sm:h-[540px] bg-[#171717] rounded-[26px] p-4.5 sm:p-5 shrink-0 flex flex-col justify-between cursor-pointer group/card border border-white/5 hover:border-white/20 transition-all duration-500 hover:scale-[1.015] shadow-lg hover:shadow-2xl"
+                className="w-[330px] sm:w-[410px] md:w-[440px] h-[520px] sm:h-[540px] bg-[#171717] rounded-[26px] p-4.5 sm:p-5 shrink-0 flex flex-col justify-between cursor-pointer group/card border border-white/5 hover:border-white/20 transition-all duration-500 hover:scale-[1.015] shadow-lg hover:shadow-2xl text-left focus:outline-none focus:ring-2 focus:ring-[#171717]"
               >
                 {/* Top: Rounded Image Container matching Framer Image 2 */}
                 <div className="relative w-full aspect-[16/11] rounded-[18px] overflow-hidden bg-slate-800 shrink-0 shadow-inner">
@@ -151,24 +160,25 @@ export default function FeaturedShowcaseSection({
                   </p>
 
                   {/* Bottom Row: Badge & Quorum Metadata */}
-                  <div className="pt-2 flex items-center justify-between border-t border-white/10">
+                  <div className="pt-2 flex items-center justify-between w-full border-t border-white/10">
                     <span className="bg-white text-[#171717] text-[11px] font-bold px-3 py-1 rounded-full font-['Manrope'] shadow-sm">
                       {card.badge}
                     </span>
-                    <div className="flex items-center gap-2 text-[11.5px] text-slate-400 font-['Manrope']">
+                    <div className="flex items-center gap-2 text-[11.5px] text-slate-300 font-['Manrope']">
                       <span>{card.meta[0]}</span>
-                      <span>·</span>
+                      <span aria-hidden="true">·</span>
                       <span>{card.meta[1]}</span>
                     </div>
                   </div>
                 </div>
-              </div>
+              </button>
             ))}
 
-            {/* Set 2 (for continuous seamless looping) */}
+            {/* Set 2 (visual seamless marquee duplicate, hidden from assistive tech & extra Tab stops) */}
             {cards.map((card, idx) => (
               <div
                 key={`card-2-${card.id}-${idx}`}
+                aria-hidden="true"
                 onClick={() => onViewDetails(card)}
                 className="w-[330px] sm:w-[410px] md:w-[440px] h-[520px] sm:h-[540px] bg-[#171717] rounded-[26px] p-4.5 sm:p-5 shrink-0 flex flex-col justify-between cursor-pointer group/card border border-white/5 hover:border-white/20 transition-all duration-500 hover:scale-[1.015] shadow-lg hover:shadow-2xl"
               >

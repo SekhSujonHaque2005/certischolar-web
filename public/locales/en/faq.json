@@ -1,0 +1,138 @@
+{
+  "hero": {
+    "ariaLabel": "Frequently Asked Questions Help Center",
+    "eyebrow": "Help Center",
+    "titleWords": [
+      { "text": "Questions?", "br": true },
+      { "text": "We've", "br": false },
+      { "text": "Got", "br": false },
+      { "text": "You.", "br": false }
+    ],
+    "description": "Simple, clear answers about Lovely Professional University scholarships, uploading marksheets, using DigiLocker, staff reviews, and tuition fee discounts."
+  },
+  "sectionHeading": "Common Questions",
+  "searchPlaceholder": "Search questions (DigiLocker, Income Certificate, Marks, Fees)...",
+  "clearSearch": "Clear FAQ search",
+  "categoriesAria": "Question categories",
+  "categories": [
+    { "id": "all", "label": "All Questions" },
+    { "id": "general", "label": "General Questions" },
+    { "id": "eligibility", "label": "Who Can Apply" },
+    { "id": "ocr", "label": "Documents & DigiLocker" },
+    { "id": "disbursement", "label": "Fee Savings & Status" },
+    { "id": "quorum", "label": "Reviews & Privacy" }
+  ],
+  "emptyState": {
+    "title": "No questions found in this topic.",
+    "description": "Pick another topic above or send our help desk a message."
+  },
+  "items": [
+    {
+      "id": "faq-1",
+      "category": "general",
+      "q": "What is CertiScholar and how does it help university students?",
+      "a": "CertiScholar helps students find campus scholarships, check if their documents are clear, upload marksheets online, and track every step from application to fee discount in one place."
+    },
+    {
+      "id": "faq-2",
+      "category": "general",
+      "q": "How do I see open scholarships and start applying?",
+      "a": "Open the Scholarships page to browse merit awards, LPUNEST grants, family income support, sports awards, international options, and special family categories. Each card clearly shows what documents are needed before you begin."
+    },
+    {
+      "id": "faq-3",
+      "category": "eligibility",
+      "q": "Who can apply for scholarships on CertiScholar?",
+      "a": "Students who meet the published university scholarship notices can apply. Tracks cover entrance scores, board exam marks, family income support (EWS), sports achievements, international study records, and eligible staff or defence wards."
+    },
+    {
+      "id": "faq-4",
+      "category": "eligibility",
+      "q": "How do I know why a scholarship matched or did not match?",
+      "a": "Every match uses the university official scholarship guidelines, not hidden guesses. Before you apply, you can see the required percentage, income limit, and documents side by side."
+    },
+    {
+      "id": "faq-5",
+      "category": "eligibility",
+      "q": "Can I combine more than one scholarship or external financial aid?",
+      "a": "University rules decide whether two internal scholarships can be combined in the same term. If you qualify for more than one campus waiver, CertiScholar applies the highest allowed discount, and you can also apply separately for government aid or bank loans."
+    },
+    {
+      "id": "faq-6",
+      "category": "ocr",
+      "q": "Which documents do I need to upload for marks and income checks?",
+      "a": "For academic merit scholarships, upload your official Class 10, Class 12, or semester marksheet from recognized boards such as CBSE, ICSE, NIOS, or state boards. For family income support, upload a valid income certificate from a Tehsildar or Magistrate."
+    },
+    {
+      "id": "faq-7",
+      "category": "ocr",
+      "q": "Can I bring my certificates from DigiLocker instead of uploading photos?",
+      "a": "Yes. You can connect DigiLocker to fetch your official digital certificates directly from your education board, or upload a clear PDF or photo of your document."
+    },
+    {
+      "id": "faq-8",
+      "category": "ocr",
+      "q": "What happens if the system misreads a number on my marksheet?",
+      "a": "An automated read never rejects a student on its own. Whenever a number is blurry or uncertain, a university staff member looks at your uploaded page directly and enters the verified marks."
+    },
+    {
+      "id": "faq-9",
+      "category": "disbursement",
+      "q": "How is an approved scholarship added to my college fees?",
+      "a": "Approved scholarships are applied directly to your university tuition fee account so your payable semester fees are reduced automatically, along with an official award letter."
+    },
+    {
+      "id": "faq-10",
+      "category": "disbursement",
+      "q": "Where can I check my application status and download my award letter?",
+      "a": "Sign in to check your step-by-step progress across upload, staff check, and committee approval. Once approved, your official award letter and fee discount summary appear inside your student dashboard."
+    },
+    {
+      "id": "faq-11",
+      "category": "quorum",
+      "q": "Who makes the final scholarship decision and can I request a recheck?",
+      "a": "After documents are verified, the university Scholarship Committee reviews your file and records the final award decision. If you believe something was missed, you can send an appeal with supporting documents."
+    },
+    {
+      "id": "faq-12",
+      "category": "quorum",
+      "q": "How does CertiScholar keep my marksheets and family income papers safe?",
+      "a": "Your documents are kept private under Indian student privacy rules, stored securely, masked from unauthorized staff, and tracked whenever anyone opens or updates a file."
+    }
+  ],
+  "closingCta": {
+    "ariaLabel": "Contact Student Support",
+    "eyebrow": "Still Curious?",
+    "title": "Didn't find your answer?",
+    "description": "Drop our student help desk a message and we will point you in the right direction.",
+    "buttonLabel": "Get in Touch"
+  },
+  "supportModal": {
+    "closeLabel": "Close support dialog",
+    "eyebrow": "Student Helpdesk",
+    "title": "Submit a Support Question",
+    "subtitle": "Share your university registration number and question topic so our team can assist you accurately.",
+    "errorRequired": "Please complete your name, email address, and question before submitting.",
+    "nameLabel": "Full Name *",
+    "namePlaceholder": "e.g. Aarav Verma",
+    "regLabel": "Registration Number",
+    "regPlaceholder": "e.g. 12204589",
+    "emailLabel": "Email Address *",
+    "emailPlaceholder": "student@lpu.in",
+    "topicLabel": "Question Topic",
+    "topics": [
+      "Eligibility & Rules",
+      "Reading Marksheets & Scans",
+      "DigiLocker Help",
+      "Tuition Fee Discounts & Status",
+      "Committee Review & Appeals"
+    ],
+    "messageLabel": "Question Details *",
+    "messagePlaceholder": "Describe your question clearly in plain words...",
+    "cancel": "Cancel",
+    "submit": "Send Question",
+    "successTitle": "Support Request Logged",
+    "successMessage": "Reference #{{ticketId}} under {{topic}} has been logged for {{email}}.",
+    "done": "Done"
+  }
+}

@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { ScrollReveal } from '../../hooks/useScrollReveal';
 
 // Custom Arrow Up-Right Icon matching Framer #3642559178
@@ -258,12 +259,27 @@ const FEATURES = [
 ];
 
 export default function ValuePropositionSection({
-  eyebrow = "WHY CERTISCHOLAR",
-  headline = "More than funding. A clear path to college.",
-  description = "Applying for college scholarships shouldn't be confusing or stressful. CertiScholar brings simple document uploads, clear eligibility rules, and official university reviews together in one easy place.",
+  eyebrow,
+  headline,
+  description,
   onLearnMore = () => {},
-  features = FEATURES,
+  features: featuresProp,
 }) {
+  const { t } = useTranslation('landing');
+  const resolvedEyebrow = eyebrow ?? t('valueProp.eyebrow');
+  const resolvedHeadline = headline ?? t('valueProp.headline');
+  const resolvedDescription = description ?? t('valueProp.description');
+
+  const features = useMemo(() => {
+    if (featuresProp) return featuresProp;
+    const raw = t('valueProp.features', { returnObjects: true });
+    const list = Array.isArray(raw) ? raw : [];
+    return FEATURES.map((base, idx) => ({
+      ...base,
+      ...(list[idx] || {}),
+    }));
+  }, [featuresProp, t]);
+
   return (
     <section id="about" className="py-24 sm:py-32 bg-white">
       <div className="max-w-[1400px] mx-auto px-6 sm:px-10 space-y-16">
@@ -272,16 +288,16 @@ export default function ValuePropositionSection({
         <ScrollReveal yOffset={30}>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start">
             <div className="lg:col-span-4">
-              <span className="text-[12px] font-semibold tracking-wider text-slate-400 uppercase font-['Manrope']">
-                {eyebrow}
+              <span className="text-[12px] font-semibold tracking-wider text-[#52525b] uppercase font-['Manrope']">
+                {resolvedEyebrow}
               </span>
             </div>
             <div className="lg:col-span-8 space-y-6">
               <h2 className="font-['Manrope'] font-medium text-[36px] sm:text-[44px] lg:text-[50px] leading-[1.12] tracking-[-0.04em] text-[#171717]">
-                {headline}
+                {resolvedHeadline}
               </h2>
               <p className="text-slate-500 text-[15px] sm:text-[16px] leading-relaxed max-w-2xl font-normal font-['Manrope']">
-                {description}
+                {resolvedDescription}
               </p>
               <div>
                 <button
@@ -290,8 +306,8 @@ export default function ValuePropositionSection({
                 >
                   <span className="btn-roll">
                     <span className="btn-roll-inner">
-                      <span>Learn more</span>
-                      <span>Learn more</span>
+                      <span>{t('valueProp.learnMore')}</span>
+                      <span>{t('valueProp.learnMore')}</span>
                     </span>
                   </span>
                 </button>

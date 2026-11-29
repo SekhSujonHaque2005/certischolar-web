@@ -1,0 +1,155 @@
+{
+  "brand": {
+    "name": "CertiScholar",
+    "documentTitle": "CertiScholar - Trust, Transparency, Opportunity"
+  },
+  "routes": {
+    "loading": "Loading CertiScholar..."
+  },
+  "dialog": {
+    "closeDefault": "Close dialog"
+  },
+  "header": {
+    "navAria": "Primary navigation",
+    "mobileNavAria": "Mobile navigation",
+    "mobileLinksAria": "Mobile navigation links",
+    "openMenuAria": "Open navigation menu",
+    "closeMenuAria": "Close navigation menu",
+    "menuLabel": "Menu",
+    "closeLabel": "Close",
+    "nav": {
+      "home": "Home",
+      "about": "About",
+      "scholarships": "Scholarships",
+      "howItWorks": "How It Works",
+      "governance": "Governance",
+      "faq": "FAQ",
+      "resources": "Resources",
+      "contact": "Contact",
+      "capabilities": "Capabilities",
+      "institutions": "Institutions",
+      "agencies": "Agencies"
+    },
+    "language": {
+      "label": "Language:",
+      "ariaSelect": "Select language",
+      "ariaTrigger": "Select language, current {{lng}}",
+      "options": {
+        "EN": "English",
+        "HI": "Hindi",
+        "PA": "Punjabi",
+        "BN": "Bengali"
+      }
+    },
+    "textSize": {
+      "label": "Text:",
+      "ariaGroup": "Text size",
+      "smaller": "Smaller text",
+      "default": "Default text size",
+      "larger": "Larger text"
+    },
+    "actions": {
+      "login": "Login",
+      "getStarted": "Get Started",
+      "mobileLogin": "Login to Portal",
+      "mobileGetStarted": "Get Started · Apply Now"
+    },
+    "drawerFooter": "Lovely Professional University · Student Scholarship Portal"
+  },
+  "footer": {
+    "tagline": "A simple way to upload student documents, check eligibility, and track university scholarships.",
+    "baselineNote": "Campus scholarship portal designed for Lovely Professional University students and families.",
+    "followUsHeading": "Follow us",
+    "exploreHeading": "Explore",
+    "resourcesHeading": "Resources",
+    "followColumnHeading": "Follow Us",
+    "exploreLinks": {
+      "home": "Home",
+      "about": "About Us",
+      "scholarships": "All Scholarships",
+      "quorum": "Committee Review",
+      "howItWorks": "How It Works",
+      "capabilities": "What It Can Do",
+      "institutions": "For Institutions",
+      "agencies": "For Agencies"
+    },
+    "resourceLinks": {
+      "guides": "Guides & Articles",
+      "faqs": "FAQs",
+      "contact": "Contact & Help Desk",
+      "studentPortal": "Student Portal",
+      "createPassport": "Create Account"
+    },
+    "copyright": "© {{year}} CertiScholar. All rights reserved.",
+    "legalNote": "Built for Lovely Professional University students, following Indian student privacy rules, subject to university approval.",
+    "legalLinks": {
+      "privacy": "Privacy Policy",
+      "terms": "Terms of Service",
+      "accessibility": "Accessibility"
+    },
+    "legalAlerts": {
+      "privacy": "Privacy Policy & Student Data Protection",
+      "terms": "Terms of Use & Honest Application Rules",
+      "accessibility": "Accessibility Support & Reading Guide"
+    }
+  },
+  "loginModal": {
+    "closeLabel": "Close sign in window",
+    "eyebrow": "Lovely Professional University",
+    "titlePrefix": "Welcome back.",
+    "titleAccent": "Choose your doorway.",
+    "subtitle": "Select who you are below so we open the tools and dashboard made specifically for you.",
+    "groupAria": "Choose your portal",
+    "whatYouCanDo": "What you can do here",
+    "launchingTitle": "Preparing your doorway...",
+    "launchingSubtitle": "Getting the right page ready for you.",
+    "securityNote": "One secure sign-in verifies your account and opens your matching dashboard automatically.",
+    "options": {
+      "student": {
+        "title": "I'm a Student",
+        "subtitle": "Find scholarships, check eligibility & track tuition waivers",
+        "stageTitle": "Inside Student Portal",
+        "highlights": [
+          "Check open university & financial-aid grants for your marks",
+          "Upload board marksheets or fetch directly via DigiLocker",
+          "Follow review updates straight to your fee discount"
+        ],
+        "ctaLabel": "Continue as Student",
+        "readyTitle": "Your Student Sign-In is Next",
+        "readyBody": "Individual student login accounts are being connected next. Meanwhile, browse open scholarships and check your eligibility right away.",
+        "primaryActionLabel": "Explore Open Scholarships",
+        "secondaryActionLabel": "See How Verification Works"
+      },
+      "staff": {
+        "title": "I'm University Staff",
+        "subtitle": "Verify uploaded certificates & review scholarship awards",
+        "stageTitle": "Inside Staff & Committee Desk",
+        "highlights": [
+          "Compare uploaded marksheets and board scores side by side",
+          "Review borderline or special-category scholarship applications",
+          "Keep fair, transparent decision logs across campus teams"
+        ],
+        "ctaLabel": "Continue as University Staff",
+        "readyTitle": "Staff Sign-In Connects Here Next",
+        "readyBody": "Staff and committee login access is being linked next. Explore how university rules, checks, and committee tools work in detail.",
+        "primaryActionLabel": "See University Overview",
+        "secondaryActionLabel": "Inspect Reading Tools"
+      },
+      "agency": {
+        "title": "I'm a Partner Trust",
+        "subtitle": "Sponsor student scholarships & view transparent progress",
+        "stageTitle": "Inside Partner Trust Portal",
+        "highlights": [
+          "Set scholarship guidelines and family income limits cleanly",
+          "Verify student certificates before releasing educational aid",
+          "Review clear, privacy-safe summary reports for your trust"
+        ],
+        "ctaLabel": "Continue as Partner",
+        "readyTitle": "Partner Sign-In Connects Here Next",
+        "readyBody": "Partner trust accounts are being connected next. Visit our Partnerships page to explore onboarding or contact our campus team.",
+        "primaryActionLabel": "View Partner Program",
+        "secondaryActionLabel": "Contact Campus Team"
+      }
+    }
+  }
+}

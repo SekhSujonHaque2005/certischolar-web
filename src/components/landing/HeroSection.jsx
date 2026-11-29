@@ -1,25 +1,26 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Plus, Minus } from 'lucide-react';
 
 const HERO_SCHOLARS = [
   {
     id: "scholar-1",
     src: "/images/hero-student.jpg",
-    alt: "LPUNEST Academic Merit Scholar",
+    alt: "Lovely Professional University Campus Promenade",
     cohort: "LPUNEST Merit Scholar",
     focus: "Undergraduate B.Tech"
   },
   {
     id: "scholar-2",
     src: "/images/hero-student-2.jpg",
-    alt: "Engineering & Research Scholar",
+    alt: "LPU Convocation Gold Medalists and Degree Scholars",
     cohort: "Need-Based EWS Grantee",
     focus: "Engineering & Robotics"
   },
   {
     id: "scholar-3",
     src: "/images/hero-student-3.jpg",
-    alt: "Tech Innovators Fellow",
+    alt: "LPU Aerospace and Engineering Female Scholar on Campus",
     cohort: "Defense Ward Fellow",
     focus: "Computer Science & AI"
   }
@@ -45,7 +46,7 @@ const DEFAULT_TABS = [
     badgeNumber: "02",
     value: "10K+",
     title: "Students Supported*",
-    description: "Over 10,000 students verified and funded across university programs.",
+    description: "Designed for university-wide scholarship programs across campus departments and student categories.",
     badge: "Direct Transfer",
     avatars: [
       "/images/avatar-2.jpg", 
@@ -85,14 +86,35 @@ const DEFAULT_TABS = [
 ];
 
 export default function HeroSection({
-  eyebrow = "INSTITUTIONAL SCHOLARSHIP PLATFORM",
-  headlineSans = "Verify credentials.",
-  headlineSerif = "claim your scholarship.",
-  description = "The official scholarship portal for Lovely Professional University. Upload your marksheets, check your eligibility in minutes, and get your tuition scholarship approved with zero paperwork.",
+  eyebrow,
+  headlineSans,
+  headlineSerif,
+  description,
   onExploreClick = () => {},
   onHowItWorksClick = () => {},
-  tabs = DEFAULT_TABS,
+  tabs: tabsProp,
 }) {
+  const { t } = useTranslation('landing');
+  const resolvedEyebrow = eyebrow ?? t('hero.eyebrow');
+  const resolvedHeadlineSans = headlineSans ?? t('hero.headlineSans');
+  const resolvedHeadlineSerif = headlineSerif ?? t('hero.headlineSerif');
+  const resolvedDescription = description ?? t('hero.description');
+
+  const scholars = useMemo(() => {
+    const raw = t('hero.scholars', { returnObjects: true });
+    return Array.isArray(raw) ? raw : HERO_SCHOLARS;
+  }, [t]);
+
+  const tabs = useMemo(() => {
+    if (tabsProp) return tabsProp;
+    const raw = t('hero.tabs', { returnObjects: true });
+    const list = Array.isArray(raw) ? raw : [];
+    return DEFAULT_TABS.map((base, idx) => ({
+      ...base,
+      ...(list[idx] || {}),
+    }));
+  }, [tabsProp, t]);
+
   const [activeTabId, setActiveTabId] = useState("01");
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
@@ -102,7 +124,7 @@ export default function HeroSection({
     if (isPaused) return;
     const interval = setInterval(() => {
       setActiveTabId((prev) => {
-        const idx = tabs.findIndex((t) => t.id === prev);
+        const idx = tabs.findIndex((tItem) => tItem.id === prev);
         const nextIdx = (idx + 1) % tabs.length;
         return tabs[nextIdx].id;
       });
@@ -114,10 +136,10 @@ export default function HeroSection({
   useEffect(() => {
     if (isPaused) return;
     const imgInterval = setInterval(() => {
-      setCurrentImageIndex((prev) => (prev + 1) % HERO_SCHOLARS.length);
+      setCurrentImageIndex((prev) => (prev + 1) % scholars.length);
     }, 5500);
     return () => clearInterval(imgInterval);
-  }, [isPaused]);
+  }, [isPaused, scholars.length]);
 
   return (
     <div id="home" className="w-full">
@@ -129,25 +151,25 @@ export default function HeroSection({
         onTouchEnd={() => setIsPaused(false)}
         className="relative rounded-[22px] sm:rounded-[28px] overflow-hidden min-h-[660px] sm:min-h-[760px] lg:h-[893px] flex flex-col justify-between pt-[88px] sm:pt-[108px] lg:pt-[125px] pb-5 sm:pb-7 lg:pb-9 px-4 sm:px-7 lg:px-9 shadow-2xl transition-all"
         style={{
-          background: 'linear-gradient(100deg, rgb(124, 129, 139) 0%, rgb(162, 167, 175) 62%, rgb(169, 174, 181) 100%)'
+          background: 'linear-gradient(100deg, rgb(22, 24, 30) 0%, rgb(38, 41, 49) 55%, rgb(58, 62, 72) 100%)'
         }}
       >
         {/* Layer 1: Student Photo Carousel with Precise Framer Mask & Silky Crossfade */}
         <div 
-          className="absolute top-0 left-0 lg:left-[220px] right-0 lg:right-[-220px] bottom-0 w-full lg:w-[1376px] h-full pointer-events-none z-0 overflow-hidden"
+          className="absolute top-0 left-0 lg:left-[240px] right-0 lg:right-[-220px] bottom-0 w-full lg:w-[1376px] h-full pointer-events-none z-0 overflow-hidden"
           style={{
-            WebkitMaskImage: 'linear-gradient(90deg, transparent 0%, black 26%)',
-            maskImage: 'linear-gradient(90deg, transparent 0%, black 26%)',
+            WebkitMaskImage: 'linear-gradient(90deg, transparent 0%, black 30%)',
+            maskImage: 'linear-gradient(90deg, transparent 0%, black 30%)',
             transform: 'scale(1.02)',
             transformOrigin: 'center center'
           }}
         >
-          {HERO_SCHOLARS.map((scholar, idx) => (
+          {scholars.map((scholar, idx) => (
             <img
               key={scholar.id}
               src={scholar.src}
               alt={scholar.alt}
-              className={`absolute top-0 left-0 w-full h-full object-cover object-[50%_25%] sm:object-[50%_30%] select-none transition-all duration-1000 ease-in-out ${
+              className={`absolute top-0 left-0 w-full h-full object-cover object-[55%_25%] sm:object-[55%_28%] select-none transition-all duration-1000 ease-in-out ${
                 idx === currentImageIndex 
                   ? 'opacity-100 scale-100 z-1' 
                   : 'opacity-0 scale-[1.03] z-0 pointer-events-none'
@@ -160,7 +182,7 @@ export default function HeroSection({
         <div 
           className="hidden sm:block absolute inset-0 pointer-events-none z-1"
           style={{
-            background: 'linear-gradient(100deg, rgba(88, 92, 104, 0.5) 0%, rgba(88, 92, 104, 0.12) 46%, rgba(88, 92, 104, 0) 70%)'
+            background: 'linear-gradient(100deg, rgba(20, 22, 28, 0.86) 0%, rgba(24, 27, 34, 0.56) 44%, rgba(28, 30, 38, 0.14) 76%)'
           }}
         />
 
@@ -168,7 +190,7 @@ export default function HeroSection({
         <div 
           className="sm:hidden block absolute inset-0 pointer-events-none z-1"
           style={{
-            background: 'linear-gradient(180deg, rgba(25, 27, 33, 0.6) 0%, rgba(55, 58, 68, 0.35) 45%, rgba(18, 20, 26, 0.75) 100%)'
+            background: 'linear-gradient(180deg, rgba(20, 22, 28, 0.72) 0%, rgba(30, 33, 40, 0.45) 45%, rgba(16, 17, 22, 0.84) 100%)'
           }}
         />
 
@@ -176,7 +198,7 @@ export default function HeroSection({
         <div 
           className="absolute bottom-0 left-0 right-0 h-[320px] sm:h-[410px] pointer-events-none z-1"
           style={{
-            background: 'linear-gradient(rgba(60, 63, 72, 0) 0%, rgba(60, 63, 72, 0.55) 100%)'
+            background: 'linear-gradient(rgba(22, 24, 30, 0) 0%, rgba(18, 20, 26, 0.72) 100%)'
           }}
         />
 
@@ -189,7 +211,7 @@ export default function HeroSection({
                 <path d="M50 4C53 34 66 47 96 50C66 53 53 66 50 96C47 66 34 53 4 50C34 47 47 34 50 4Z" />
               </svg>
             </div>
-            <span>{eyebrow}</span>
+            <span>{resolvedEyebrow}</span>
           </div>
 
           {/* Headline H1 (Manrope 500) + H2 (Bodoni Moda 400 Italic) - Scaled smoothly from mobile to desktop */}
@@ -198,13 +220,13 @@ export default function HeroSection({
               className="font-['Manrope'] font-medium text-3xl min-[400px]:text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-[112px] 2xl:text-[128px] leading-[0.94] tracking-[-0.04em] sm:tracking-[-0.055em] lg:tracking-[-0.065em] text-white animate-word-blur break-words"
               style={{ animationDelay: '0.1s' }}
             >
-              {headlineSans}
+              {resolvedHeadlineSans}
             </h1>
             <h2
               className="font-['Bodoni_Moda'] font-normal italic text-2xl min-[400px]:text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-[74px] 2xl:text-[82px] leading-[1.05] tracking-[-0.03em] sm:tracking-[-0.04em] text-white/95 pt-0.5 animate-word-blur break-words"
               style={{ animationDelay: '0.2s' }}
             >
-              {headlineSerif}
+              {resolvedHeadlineSerif}
             </h2>
           </div>
 
@@ -220,8 +242,8 @@ export default function HeroSection({
             >
               <span className="btn-roll">
                 <span className="btn-roll-inner">
-                  <span>Explore Scholarships</span>
-                  <span>Explore Scholarships</span>
+                  <span>{t('hero.exploreCta')}</span>
+                  <span>{t('hero.exploreCta')}</span>
                 </span>
               </span>
             </button>
@@ -230,7 +252,7 @@ export default function HeroSection({
               onClick={onHowItWorksClick}
               className="bg-white/20 hover:bg-white/30 text-white backdrop-blur-md border border-white/20 font-medium px-6 py-3 sm:py-3.5 rounded-full text-xs sm:text-[13px] transition-all duration-300 active:scale-95 cursor-pointer font-['Manrope'] flex items-center justify-center min-h-[44px]"
             >
-              How It Works
+              {t('hero.howItWorksCta')}
             </button>
           </div>
         </div>
@@ -239,7 +261,7 @@ export default function HeroSection({
         <div className="relative z-10 space-y-3 w-full mt-4 sm:mt-0">
           {/* Paragraph stacked above the tabs on the left */}
           <p className="text-white/90 text-xs sm:text-sm leading-relaxed max-w-full sm:max-w-[350px] font-normal font-['Manrope']">
-            {description}
+            {resolvedDescription}
           </p>
 
           {/* 4 Pinned Bottom Tabs spanning the full width with fixed baseline heights */}
@@ -249,37 +271,40 @@ export default function HeroSection({
 
               if (isOpen) {
                 return (
-                  <div
+                  <button
                     key={tab.id}
+                    type="button"
+                    aria-pressed="true"
                     onClick={() => setActiveTabId(tab.id)}
-                    className="w-full sm:w-[300px] md:w-[320px] lg:w-[370px] min-h-[128px] sm:h-[136px] bg-white rounded-[16px] p-3.5 sm:p-4.5 shadow-[0_20px_40px_-20px_rgba(23,23,23,0.35)] flex flex-col justify-between transition-all duration-300 cursor-pointer select-none shrink-0"
+                    className="w-full sm:w-[300px] md:w-[320px] lg:w-[370px] min-h-[128px] sm:h-[136px] bg-white rounded-[16px] p-3.5 sm:p-4.5 shadow-[0_20px_40px_-20px_rgba(23,23,23,0.35)] flex flex-col justify-between transition-all duration-300 cursor-pointer select-none shrink-0 text-left focus:outline-none focus:ring-2 focus:ring-white/80"
                   >
                     {/* Head */}
-                    <div className="flex items-center justify-between">
+                    <div className="flex items-center justify-between w-full">
                       <div className="flex items-center gap-2">
                         <span className="w-5 h-5 rounded-full bg-[#171717] text-white text-[10.5px] font-semibold flex items-center justify-center shrink-0 font-['Manrope']">
                           {tab.badgeNumber}
                         </span>
-                        <h4 className="text-[13.5px] font-semibold text-slate-900 tracking-tight font-['Manrope']">
+                        <h3 className="text-[13.5px] font-semibold text-slate-900 tracking-tight font-['Manrope']">
                           {tab.title}
-                        </h4>
+                        </h3>
                       </div>
-                      <Minus className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                      <Minus className="w-3.5 h-3.5 text-[#52525b] shrink-0" aria-hidden="true" />
                     </div>
 
                     {/* Description */}
-                    <p className="text-slate-500 text-[12px] leading-relaxed font-normal font-['Manrope'] line-clamp-2 my-1">
+                    <p className="text-[#52525b] text-[12px] leading-relaxed font-normal font-['Manrope'] line-clamp-2 my-1">
                       {tab.description}
                     </p>
 
                     {/* Learners / 4 Avatars + Badge */}
-                    <div className="flex items-center justify-between pt-1">
+                    <div className="flex items-center justify-between w-full pt-1">
                       <div className="flex items-center -space-x-2">
                         {tab.avatars.map((av, i) => (
                           <img
                             key={i}
                             src={av}
-                            alt="Avatar"
+                            alt=""
+                            aria-hidden="true"
                             className="w-[26px] h-[26px] sm:w-[28px] sm:h-[28px] rounded-full object-cover border-2 border-white shadow-xs"
                           />
                         ))}
@@ -288,16 +313,18 @@ export default function HeroSection({
                         {tab.badge}
                       </span>
                     </div>
-                  </div>
+                  </button>
                 );
               }
 
               // Collapsed Tab matching Framer exact layout with locked height
               return (
-                <div
+                <button
                   key={tab.id}
+                  type="button"
+                  aria-pressed="false"
                   onClick={() => setActiveTabId(tab.id)}
-                  className="w-full sm:w-auto sm:flex-1 h-[46px] sm:h-[50px] bg-white hover:bg-slate-50 rounded-[14px] px-3.5 sm:px-4 shadow-[0_20px_40px_-20px_rgba(23,23,23,0.35)] flex items-center justify-between gap-2.5 cursor-pointer transition-all duration-200 select-none shrink-0"
+                  className="w-full sm:w-auto sm:flex-1 h-[46px] sm:h-[50px] bg-white hover:bg-slate-50 rounded-[14px] px-3.5 sm:px-4 shadow-[0_20px_40px_-20px_rgba(23,23,23,0.35)] flex items-center justify-between gap-2.5 cursor-pointer transition-all duration-200 select-none shrink-0 text-left focus:outline-none focus:ring-2 focus:ring-white/80"
                 >
                   <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
                     <span className="w-5 h-5 rounded-full bg-[#171717] text-white text-[10.5px] font-semibold flex items-center justify-center shrink-0 font-['Manrope']">
@@ -306,12 +333,12 @@ export default function HeroSection({
                     <span className="font-['Manrope'] font-semibold text-[15px] sm:text-[17px] text-[#171717] tracking-[-0.05em] shrink-0">
                       {tab.value}
                     </span>
-                    <span className="text-slate-500 text-[12px] sm:text-[13px] font-normal font-['Manrope'] truncate">
+                    <span className="text-[#52525b] text-[12px] sm:text-[13px] font-normal font-['Manrope'] truncate">
                       {tab.title}
                     </span>
                   </div>
-                  <Plus className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                </div>
+                  <Plus className="w-3.5 h-3.5 text-[#52525b] shrink-0" aria-hidden="true" />
+                </button>
               );
             })}
           </div>
