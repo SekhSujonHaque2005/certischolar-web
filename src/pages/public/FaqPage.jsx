@@ -1,15 +1,13 @@
 import React, { useMemo, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import { CheckCircle2, Search, Send, X } from 'lucide-react';
+import { Search, X } from 'lucide-react';
+import { openWorkspace } from '../../utils/navigation';
 import PublicLayout from '../../components/layout/PublicLayout';
 import PageHero from '../../components/sections/PageHero';
 import ClosingCtaSection from '../../components/sections/ClosingCtaSection';
 import FaqAccordion from '../../components/sections/FaqAccordion';
 import FilterTabBar from '../../components/common/FilterTabBar';
-import DialogModal from '../../components/common/DialogModal';
-import AriaListbox from '../../components/common/AriaListbox';
-import { Eyebrow, RollingButton } from '../../components/framer/FramerArtwork';
 
 const CATEGORIES = [
   { id: 'all', label: 'All Questions' },
@@ -20,13 +18,7 @@ const CATEGORIES = [
   { id: 'quorum', label: 'Reviews & Privacy' },
 ];
 
-const SUPPORT_TOPICS = [
-  'Eligibility & Rules',
-  'Reading Marksheets & Scans',
-  'DigiLocker Help',
-  'Tuition Fee Discounts & Status',
-  'Committee Review & Appeals',
-];
+
 
 const FAQS = [
   {
@@ -120,34 +112,14 @@ export default function FaqPage({
   const reduced = useReducedMotion();
   const [activeCategory, setActiveCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
-  const [isSupportModalOpen, setIsSupportModalOpen] = useState(false);
-  const [supportFormSubmitted, setSupportFormSubmitted] = useState(false);
-  const [generatedTicketId, setGeneratedTicketId] = useState('');
-  const [supportError, setSupportError] = useState('');
-
   const rawCategories = t('categories', { returnObjects: true });
   const categories = Array.isArray(rawCategories) ? rawCategories : CATEGORIES;
-
-  const rawSupportTopics = t('supportModal.topics', { returnObjects: true });
-  const supportTopics = Array.isArray(rawSupportTopics) ? rawSupportTopics : SUPPORT_TOPICS;
 
   const rawFaqs = t('items', { returnObjects: true });
   const faqs = Array.isArray(rawFaqs) ? rawFaqs : FAQS;
 
   const rawHeroWords = t('hero.titleWords', { returnObjects: true });
   const heroWords = Array.isArray(rawHeroWords) ? rawHeroWords : HERO_WORDS;
-
-  const [supportFormData, setSupportFormData] = useState({
-    name: '',
-    regNumber: '',
-    email: '',
-    topic: '',
-    message: '',
-  });
-
-  const activeTopic = supportTopics.includes(supportFormData.topic)
-    ? supportFormData.topic
-    : supportTopics[0];
 
   const filteredFaqs = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -159,35 +131,6 @@ export default function FaqPage({
       return `${item.q} ${item.a}`.toLowerCase().includes(q);
     });
   }, [activeCategory, faqs, searchQuery]);
-
-  const handleSupportSubmit = (e) => {
-    e.preventDefault();
-    if (
-      !supportFormData.name.trim() ||
-      !supportFormData.email.trim() ||
-      !supportFormData.message.trim()
-    ) {
-      setSupportError(t('supportModal.errorRequired'));
-      return;
-    }
-
-    setSupportError('');
-    setGeneratedTicketId(`TKT-${Math.floor(100000 + Math.random() * 900000)}`);
-    setSupportFormSubmitted(true);
-  };
-
-  const resetAndCloseModal = () => {
-    setIsSupportModalOpen(false);
-    setSupportFormSubmitted(false);
-    setSupportError('');
-    setSupportFormData({
-      name: '',
-      regNumber: '',
-      email: '',
-      topic: '',
-      message: '',
-    });
-  };
 
   const animatedHeadline = heroWords.map((word, idx) => (
     <React.Fragment key={`${word.text}-${idx}`}>
@@ -291,159 +234,10 @@ export default function FaqPage({
         title={t('closingCta.title')}
         description={t('closingCta.description')}
         buttonLabel={t('closingCta.buttonLabel')}
-        onAction={() => setIsSupportModalOpen(true)}
+        onAction={() => openWorkspace('student', 'support')}
         variant="sheet"
       />
 
-      {/* Accessible Student Helpdesk Support Query Modal */}
-      <DialogModal
-        open={isSupportModalOpen}
-        onClose={resetAndCloseModal}
-        titleId="support-modal-title"
-        closeLabel={t('supportModal.closeLabel')}
-      >
-        {supportFormSubmitted ? (
-          <div className="py-8 text-center space-y-4">
-            <div className="w-14 h-14 rounded-full bg-[#bfe9d2] text-[#171717] flex items-center justify-center mx-auto">
-              <CheckCircle2 className="w-7 h-7" aria-hidden="true" />
-            </div>
-            <h2
-              id="support-modal-title"
-              className="text-2xl font-medium tracking-[-0.03em] text-[#171717]"
-            >
-              {t('supportModal.successTitle')}
-            </h2>
-            <p className="text-sm text-[#5f5f66] max-w-sm mx-auto leading-relaxed">
-              {t('supportModal.successMessage', {
-                ticketId: generatedTicketId,
-                topic: activeTopic,
-                email: supportFormData.email,
-              })}
-            </p>
-            <div className="pt-2">
-              <RollingButton label={t('supportModal.done')} variant="dark" onClick={resetAndCloseModal} />
-            </div>
-          </div>
-        ) : (
-          <form onSubmit={handleSupportSubmit} className="space-y-4" noValidate>
-            <div className="space-y-1.5 pr-8">
-              <Eyebrow label={t('supportModal.eyebrow')} />
-              <h2
-                id="support-modal-title"
-                className="text-2xl font-medium tracking-[-0.03em] text-[#171717]"
-              >
-                {t('supportModal.title')}
-              </h2>
-              <p className="text-xs text-[#5f5f66]">
-                {t('supportModal.subtitle')}
-              </p>
-            </div>
-
-            {supportError && (
-              <div
-                role="alert"
-                className="rounded-xl bg-[#f4f4f5] border border-[#171717]/20 px-3.5 py-2.5 text-xs font-medium text-[#171717]"
-              >
-                {supportError}
-              </div>
-            )}
-
-            <div className="space-y-3 pt-1">
-              <div>
-                <label htmlFor="support-name" className="text-xs font-semibold text-[#171717] block mb-1">
-                  {t('supportModal.nameLabel')}
-                </label>
-                <input
-                  id="support-name"
-                  type="text"
-                  required
-                  value={supportFormData.name}
-                  onChange={(e) => setSupportFormData({ ...supportFormData, name: e.target.value })}
-                  placeholder={t('supportModal.namePlaceholder')}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#f4f4f5] text-sm text-[#171717] placeholder:text-[#5f5f66] border border-[rgba(23,23,23,0.09)] focus:bg-white focus:outline-none focus:border-[#171717]"
-                />
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label htmlFor="support-reg" className="text-xs font-semibold text-[#171717] block mb-1">
-                    {t('supportModal.regLabel')}
-                  </label>
-                  <input
-                    id="support-reg"
-                    type="text"
-                    value={supportFormData.regNumber}
-                    onChange={(e) => setSupportFormData({ ...supportFormData, regNumber: e.target.value })}
-                    placeholder={t('supportModal.regPlaceholder')}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#f4f4f5] text-sm text-[#171717] placeholder:text-[#5f5f66] border border-[rgba(23,23,23,0.09)] focus:bg-white focus:outline-none focus:border-[#171717]"
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="support-email" className="text-xs font-semibold text-[#171717] block mb-1">
-                    {t('supportModal.emailLabel')}
-                  </label>
-                  <input
-                    id="support-email"
-                    type="email"
-                    required
-                    value={supportFormData.email}
-                    onChange={(e) => setSupportFormData({ ...supportFormData, email: e.target.value })}
-                    placeholder={t('supportModal.emailPlaceholder')}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#f4f4f5] text-sm text-[#171717] placeholder:text-[#5f5f66] border border-[rgba(23,23,23,0.09)] focus:bg-white focus:outline-none focus:border-[#171717]"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <span id="support-topic-label" className="text-xs font-semibold text-[#171717] block mb-1">
-                  {t('supportModal.topicLabel')}
-                </span>
-                <AriaListbox
-                  id="support-topic-listbox"
-                  labelledBy="support-topic-label"
-                  variant="field"
-                  options={supportTopics}
-                  value={activeTopic}
-                  onChange={(topic) => setSupportFormData({ ...supportFormData, topic })}
-                />
-              </div>
-
-              <div>
-                <label htmlFor="support-message" className="text-xs font-semibold text-[#171717] block mb-1">
-                  {t('supportModal.messageLabel')}
-                </label>
-                <textarea
-                  id="support-message"
-                  required
-                  rows={3}
-                  value={supportFormData.message}
-                  onChange={(e) => setSupportFormData({ ...supportFormData, message: e.target.value })}
-                  placeholder={t('supportModal.messagePlaceholder')}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#f4f4f5] text-sm text-[#171717] placeholder:text-[#5f5f66] border border-[rgba(23,23,23,0.09)] focus:bg-white focus:outline-none focus:border-[#171717] resize-none"
-                />
-              </div>
-            </div>
-
-            <div className="pt-2 flex items-center justify-end gap-3">
-              <button
-                type="button"
-                onClick={resetAndCloseModal}
-                className="min-h-[44px] px-4 py-2 rounded-full text-xs font-semibold text-[#52525b] hover:text-[#171717] hover:bg-[#f4f4f5] transition-colors cursor-pointer"
-              >
-                {t('supportModal.cancel')}
-              </button>
-              <button
-                type="submit"
-                className="min-h-[44px] px-6 py-2 rounded-full bg-[#171717] hover:bg-black text-white text-xs font-semibold inline-flex items-center gap-2 cursor-pointer shadow-sm transition-colors"
-              >
-                <Send className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>{t('supportModal.submit')}</span>
-              </button>
-            </div>
-          </form>
-        )}
-      </DialogModal>
     </PublicLayout>
   );
 }

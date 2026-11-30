@@ -6,7 +6,7 @@ import EditorialHeader from '../../components/sections/EditorialHeader';
 import ClosingCtaSection from '../../components/sections/ClosingCtaSection';
 import { HeroOut, RevealMedia, RiseCard, ZoomMedia } from '../../components/framer/MotionPrimitives';
 import { Eyebrow, Glyph, RollingButton } from '../../components/framer/FramerArtwork';
-import { MOCK_SCHOLARSHIPS } from '../../services/mockScholarships';
+import { usePublicScholarships } from '../../services/scholarships';
 import { evaluateEligibility, getSchemeImage, shareOnWhatsApp } from '../../utils/eligibility';
 import { navigateTo } from '../../utils/navigation';
 
@@ -24,10 +24,8 @@ export default function ScholarshipDetailPage({
   onNavigateStudentWorkspace = () => {},
 }) {
   const { t } = useTranslation(['pages', 'landing']);
-  const scholarship = useMemo(
-    () => MOCK_SCHOLARSHIPS.find((s) => s.id === schemeId) || null,
-    [schemeId],
-  );
+  const details = usePublicScholarships({ schemeId });
+  const scholarship = details.data;
 
   const [showPreChecker, setShowPreChecker] = useState(true);
   const [percentage, setPercentage] = useState('');
@@ -76,15 +74,15 @@ export default function ScholarshipDetailPage({
             <Glyph shape="asterisk" color="#171717" weight={6} spin={18} className="w-full h-full" />
           </div>
           <h1 className="text-3xl font-medium tracking-[-0.035em] text-[#171717]">
-            {t('pages:schemeDetail.notFoundTitle')}
+            {details.loading ? 'Loading scholarship…' : details.error ? 'Scholarship details unavailable' : t('pages:schemeDetail.notFoundTitle')}
           </h1>
           <p className="text-[15px] text-[#5f5f66] max-w-md mx-auto">
-            {t('pages:schemeDetail.notFoundDescription')}
+            {!details.loading && (details.error ? 'The scholarship service could not be reached.' : t('pages:schemeDetail.notFoundDescription'))}
           </p>
           <RollingButton
-            label={t('pages:schemeDetail.backToDirectory')}
+            label={details.error ? 'Try again' : t('pages:schemeDetail.backToDirectory')}
             variant="dark"
-            onClick={() => navigateTo('/scholarships')}
+            onClick={details.error ? details.retry : () => navigateTo('/scholarships')}
           />
         </section>
       </PublicLayout>
@@ -97,11 +95,13 @@ export default function ScholarshipDetailPage({
   const stages = Array.isArray(rawStages) ? rawStages : [];
   const rawAudiences = t('pages:schemeDetail.audiences', { returnObjects: true });
   const audiences = Array.isArray(rawAudiences) ? rawAudiences : [];
-  const rawReviews = t('landing:testimonial.stories', { returnObjects: true });
-  const reviews = Array.isArray(rawReviews) ? rawReviews : [];
 
   const handleApplyWithIntent = () => {
-    const query = `?redirect=${encodeURIComponent(`/scholarships/${scholarship.id}`)}&action=apply`;
+    if (!scholarship.isOpen) {
+      navigateTo('/scholarships');
+      return;
+    }
+    const query = `?scheme=${encodeURIComponent(scholarship.id)}`;
     onNavigateStudentWorkspace(query);
   };
 
@@ -219,7 +219,7 @@ export default function ScholarshipDetailPage({
 
               <div className="flex flex-col gap-2 pt-1">
                 <RollingButton
-                  label={t('landing:scholarshipModal.applyCta')}
+                  label={scholarship.isOpen ? t('landing:scholarshipModal.applyCta') : 'Browse scholarships'}
                   variant="dark"
                   className="w-full justify-center"
                   onClick={handleApplyWithIntent}
@@ -447,63 +447,11 @@ export default function ScholarshipDetailPage({
         </div>
       </section>
 
-      {/* Section 6: Student Stories 3-col Grid */}
-      <section className="w-full py-16 md:py-24 xl:py-28">
-        <div className="w-full px-4 md:px-7 xl:px-10 space-y-12">
-          <div className="text-center max-w-2xl mx-auto space-y-3">
-            <div className="flex justify-center">
-              <Eyebrow label={t('landing:testimonial.eyebrow')} />
-            </div>
-            <h2 className="text-[32px] md:text-[42px] font-medium leading-[1.1] tracking-[-0.035em] text-[#171717]">
-              {t('landing:testimonial.headline')}
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5">
-            {reviews.map((story, idx) => (
-              <RiseCard
-                key={story.id || idx}
-                variant={['A', 'B', 'C'][idx % 3]}
-                className="bg-[#f4f4f5] rounded-[22px] p-6 flex flex-col justify-between gap-6"
-              >
-                <div className="space-y-3">
-                  <h3 className="text-[17px] font-medium leading-snug text-[#171717]">
-                    {story.quote}
-                  </h3>
-                  <p className="text-[13.5px] leading-relaxed text-[#5f5f66]">
-                    {story.description}
-                  </p>
-                </div>
-                <div
-                  style={{ borderTop: '1px solid rgba(23,23,23,0.08)' }}
-                  className="pt-4 flex items-center gap-3"
-                >
-                  <img
-                    src={story.image}
-                    alt={story.author}
-                    className="w-9 h-9 rounded-full object-cover"
-                    loading="lazy"
-                  />
-                  <div className="min-w-0">
-                    <div className="text-xs font-semibold text-[#171717] truncate">
-                      {story.author}
-                    </div>
-                    <div className="text-[11.5px] text-[#52525b] truncate">
-                      {story.badge}
-                    </div>
-                  </div>
-                </div>
-              </RiseCard>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <ClosingCtaSection
         eyebrow={t('pages:schemeDetail.closingCta.eyebrow')}
         title={t('pages:schemeDetail.closingCta.title')}
         description={t('pages:schemeDetail.closingCta.description')}
-        buttonLabel={t('landing:scholarshipModal.applyCta')}
+        buttonLabel={scholarship.isOpen ? t('landing:scholarshipModal.applyCta') : 'Browse scholarships'}
         onAction={handleApplyWithIntent}
         variant="sheet"
       />

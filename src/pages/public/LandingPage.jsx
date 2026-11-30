@@ -4,31 +4,22 @@ import { WifiOff } from 'lucide-react';
 import PublicLayout from '../../components/layout/PublicLayout';
 import { navigateTo } from '../../utils/navigation';
 import HeroSection from '../../components/landing/HeroSection';
-import TrustStatsGrid from '../../components/landing/TrustStatsGrid';
 import ValuePropositionSection from '../../components/landing/ValuePropositionSection';
 import DomainPillsSection from '../../components/landing/DomainPillsSection';
 import FeaturedShowcaseSection from '../../components/landing/FeaturedShowcaseSection';
 import HowItWorksSteps from '../../components/landing/HowItWorksSteps';
 import BrandStatementSection from '../../components/landing/BrandStatementSection';
-import ReviewerQuorumSection from '../../components/landing/ReviewerQuorumSection';
-import TestimonialSection from '../../components/landing/TestimonialSection';
 import LearningResourcesSection from '../../components/landing/LearningResourcesSection';
 import FaqSection from '../../components/landing/FaqSection';
 import PreFooterCtaSection from '../../components/landing/PreFooterCtaSection';
-import NewsletterSection from '../../components/landing/NewsletterSection';
-import ScholarshipDetailModal from '../../components/landing/ScholarshipDetailModal';
-import { MOCK_SCHOLARSHIPS } from '../../services/mockScholarships';
-import { shareOnWhatsApp } from '../../utils/eligibility';
 
 export default function LandingPage({
   currentView = 'landing',
   onNavigateLogin = () => {},
   onNavigateRegister = () => {},
-  onNavigateStudentWorkspace = () => {},
 }) {
   const { t } = useTranslation(['landing', 'common']);
   const [isOnline, setIsOnline] = useState(navigator.onLine);
-  const [selectedScholarshipForModal, setSelectedScholarshipForModal] = useState(null);
 
   useEffect(() => {
     const handleOnline = () => setIsOnline(true);
@@ -40,14 +31,6 @@ export default function LandingPage({
       window.removeEventListener('offline', handleOffline);
     };
   }, []);
-
-  const handleApplyDirect = () => {
-    const schemeId = selectedScholarshipForModal?.id;
-    setSelectedScholarshipForModal(null);
-    onNavigateStudentWorkspace(
-      schemeId ? `?redirect=${encodeURIComponent(`/scholarships/${schemeId}`)}&action=apply` : '',
-    );
-  };
 
   const scrollToSection = (sectionId) => {
     document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
@@ -80,7 +63,6 @@ export default function LandingPage({
           onHowItWorksClick={() => scrollToSection('how-it-works')}
         />
 
-        <TrustStatsGrid />
       </section>
 
       {/* 04: Why CertiScholar */}
@@ -99,24 +81,13 @@ export default function LandingPage({
       />
 
       {/* 06: Featured Showcase Cards */}
-      <FeaturedShowcaseSection
-        onViewDetails={(card) => {
-          const match = MOCK_SCHOLARSHIPS.find((s) => s.id === card.id) || card;
-          setSelectedScholarshipForModal(match);
-        }}
-      />
+      <FeaturedShowcaseSection />
 
       {/* 07: How It Works */}
       <HowItWorksSteps onViewAllSchemes={() => navigateTo('/scholarships')} />
 
       {/* 08: Statement Watermark */}
       <BrandStatementSection onStartJourney={() => scrollToSection('scholarships')} />
-
-      {/* 09: Governance Portraits */}
-      <ReviewerQuorumSection onMeetReviewers={() => scrollToSection('how-it-works')} />
-
-      {/* 10: Student Testimonial Card */}
-      <TestimonialSection />
 
       {/* 11: Learning Resources */}
       <LearningResourcesSection />
@@ -127,23 +98,6 @@ export default function LandingPage({
       {/* 13: Pre-Footer Orbit CTA */}
       <PreFooterCtaSection onGetStarted={onNavigateRegister} />
 
-      {/* 14: Newsletter Card */}
-      <NewsletterSection />
-
-      {/* Scholarship Details Modal (kept mounted so DialogModal restores trigger focus cleanly) */}
-      <ScholarshipDetailModal
-        scholarship={selectedScholarshipForModal}
-        onClose={() => setSelectedScholarshipForModal(null)}
-        onApply={handleApplyDirect}
-        onWhatsAppShare={(sch) =>
-          shareOnWhatsApp(
-            t('landing:scholarshipModal.whatsAppText', {
-              title: sch.title,
-              benefit: sch.benefit,
-            }),
-          )
-        }
-      />
     </PublicLayout>
   );
 }

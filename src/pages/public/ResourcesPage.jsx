@@ -5,7 +5,6 @@ import PublicLayout from '../../components/layout/PublicLayout';
 import PageHero from '../../components/sections/PageHero';
 import FilterTabBar from '../../components/common/FilterTabBar';
 import ClosingCtaSection from '../../components/sections/ClosingCtaSection';
-import NewsletterSection from '../../components/landing/NewsletterSection';
 import { HeroOut, RevealMedia, RiseCard, ZoomMedia } from '../../components/framer/MotionPrimitives';
 import { ArrowChip, Eyebrow, Glyph, RollingButton } from '../../components/framer/FramerArtwork';
 import { navigateTo } from '../../utils/navigation';
@@ -397,7 +396,6 @@ export default function ResourcesPage({
       </section>
 
       <div className="pb-6">
-        <NewsletterSection />
       </div>
     </PublicLayout>
   );

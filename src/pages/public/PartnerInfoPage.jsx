@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { CheckCircle2, ShieldCheck } from 'lucide-react';
 import PublicLayout from '../../components/layout/PublicLayout';
@@ -7,10 +7,8 @@ import EditorialHeader from '../../components/sections/EditorialHeader';
 import ClosingCtaSection from '../../components/sections/ClosingCtaSection';
 import FilterTabBar from '../../components/common/FilterTabBar';
 import FramerCard from '../../components/common/FramerCard';
-import DialogModal from '../../components/common/DialogModal';
-import AriaListbox from '../../components/common/AriaListbox';
 import { Eyebrow, Art } from '../../components/framer/FramerArtwork';
-import { navigateTo } from '../../utils/navigation';
+import { navigateTo, openWorkspace } from '../../utils/navigation';
 
 /**
  * Shared Framer Info Page for PUB-006 (/institutions) and PUB-007 (/agencies).
@@ -33,43 +31,12 @@ export default function PartnerInfoPage({
     returnObjects: true,
   });
   const checklist = Array.isArray(rawChecklist) ? rawChecklist : [];
-  const rawTracks = t(`partners.${key}.modal.tracks`, { returnObjects: true });
-  const tracks = Array.isArray(rawTracks) ? rawTracks : [];
-
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [submitState, setSubmitState] = useState('idle');
-  const [errorMsg, setErrorMsg] = useState('');
-  const [refCode, setRefCode] = useState('');
-  const [formData, setFormData] = useState({
-    orgName: '',
-    contactEmail: '',
-    track: '',
-    notes: '',
-  });
-
-  const activeTrack = tracks.includes(formData.track)
-    ? formData.track
-    : tracks[0] || '';
-
   const cardImages = [
     '/images/card-business.jpg',
     '/images/card-finance.jpg',
     '/images/card-code.jpg',
     '/images/card-data.jpg',
   ];
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (!formData.orgName.trim() || !formData.contactEmail.trim()) {
-      setSubmitState('error');
-      setErrorMsg(t('partners.sharedModal.errorRequired'));
-      return;
-    }
-    setErrorMsg('');
-    setRefCode(`REQ-${Math.floor(100000 + Math.random() * 900000)}`);
-    setSubmitState('success');
-    setFormData({ orgName: '', contactEmail: '', track: '', notes: '' });
-  };
 
   return (
     <PublicLayout
@@ -198,134 +165,9 @@ export default function PartnerInfoPage({
         title={t(`partners.${key}.closingCta.title`)}
         description={t(`partners.${key}.closingCta.description`)}
         buttonLabel={t(`partners.${key}.closingCta.buttonLabel`)}
-        onAction={() => {
-          setSubmitState('idle');
-          setErrorMsg('');
-          setIsModalOpen(true);
-        }}
+        onAction={() => openWorkspace(key === 'agencies' ? 'agency' : 'admin', key === 'agencies' ? 'organizations' : 'partners')}
       />
 
-      <DialogModal
-        open={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-        titleId="partner-modal-title"
-        closeLabel={t('partners.sharedModal.closeAria')}
-      >
-        <h2
-          id="partner-modal-title"
-          className="text-[22px] font-medium tracking-[-0.02em] text-[#171717]"
-        >
-          {t(`partners.${key}.modal.title`)}
-        </h2>
-        <p className="text-[14px] text-[#52525b] mt-1.5">
-          {t(`partners.${key}.modal.subtitle`)}
-        </p>
-
-        {submitState === 'success' ? (
-          <div className="mt-6 rounded-[20px] bg-[#f4f4f5] p-6 text-center">
-            <CheckCircle2
-              className="w-8 h-8 text-[#171717] mx-auto"
-              aria-hidden="true"
-            />
-            <p className="text-[16px] font-medium text-[#171717] mt-3">
-              {t('partners.sharedModal.successTitle')}
-            </p>
-            <p className="text-[14px] text-[#52525b] mt-1">
-              {t('partners.sharedModal.successBody', { refCode })}
-            </p>
-          </div>
-        ) : (
-          <form onSubmit={handleSubmit} className="mt-5 space-y-4">
-            {submitState === 'error' && errorMsg && (
-              <div
-                role="alert"
-                className="rounded-xl bg-[#fef2f2] border border-[#fecaca] px-4 py-3 text-[13px] text-[#991b1b]"
-              >
-                {errorMsg}
-              </div>
-            )}
-
-            <div>
-              <label
-                htmlFor="partner-org-name"
-                className="block text-[13px] font-medium text-[#171717] mb-1.5"
-              >
-                {t(`partners.${key}.modal.orgLabel`)}
-              </label>
-              <input
-                id="partner-org-name"
-                type="text"
-                value={formData.orgName}
-                onChange={(e) =>
-                  setFormData((p) => ({ ...p, orgName: e.target.value }))
-                }
-                placeholder={t(`partners.${key}.modal.orgPlaceholder`)}
-                className="w-full min-h-[44px] px-3.5 rounded-xl bg-[#f4f4f5] text-[14px] text-[#171717] border border-[rgba(23,23,23,0.09)] focus:bg-white focus:border-[#171717] focus:outline-none"
-              />
-            </div>
-
-            <div>
-              <label
-                htmlFor="partner-contact-email"
-                className="block text-[13px] font-medium text-[#171717] mb-1.5"
-              >
-                {t('partners.sharedModal.emailLabel')}
-              </label>
-              <input
-                id="partner-contact-email"
-                type="email"
-                value={formData.contactEmail}
-                onChange={(e) =>
-                  setFormData((p) => ({ ...p, contactEmail: e.target.value }))
-                }
-                placeholder={t('partners.sharedModal.emailPlaceholder')}
-                className="w-full min-h-[44px] px-3.5 rounded-xl bg-[#f4f4f5] text-[14px] text-[#171717] border border-[rgba(23,23,23,0.09)] focus:bg-white focus:border-[#171717] focus:outline-none"
-              />
-            </div>
-
-            <div>
-              <span
-                id="partner-track-label"
-                className="block text-[13px] font-medium text-[#171717] mb-1.5"
-              >
-                {t(`partners.${key}.modal.trackLabel`)}
-              </span>
-              <AriaListbox
-                options={tracks}
-                value={activeTrack}
-                onChange={(val) => setFormData((p) => ({ ...p, track: val }))}
-                labelledBy="partner-track-label"
-              />
-            </div>
-
-            <div>
-              <label
-                htmlFor="partner-notes"
-                className="block text-[13px] font-medium text-[#171717] mb-1.5"
-              >
-                {t('partners.sharedModal.notesLabel')}
-              </label>
-              <textarea
-                id="partner-notes"
-                rows={3}
-                value={formData.notes}
-                onChange={(e) =>
-                  setFormData((p) => ({ ...p, notes: e.target.value }))
-                }
-                placeholder={t('partners.sharedModal.notesPlaceholder')}
-                className="w-full p-3.5 rounded-xl bg-[#f4f4f5] text-[14px] text-[#171717] border border-[rgba(23,23,23,0.09)] focus:bg-white focus:border-[#171717] focus:outline-none resize-none"
-              />
-            </div>
-
-            <button
-              type="submit"
-              className="w-full min-h-[44px] rounded-full bg-[#171717] hover:bg-black text-white text-[14px] font-medium px-6 py-3 transition-colors cursor-pointer"
-            >
-              {t(`partners.${key}.modal.submitLabel`)}
-            </button>
-          </form>
-        )}
-      </DialogModal>
     </PublicLayout>
   );
 }

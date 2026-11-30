@@ -122,22 +122,46 @@ export function getAuthPortalUrl({ mode = 'login', portal = 'student', query = '
  * Routes Get Started / Apply CTAs directly to student registration/application when auth or
  * student portals are configured, or falls back cleanly to the public scholarships directory.
  */
-export function openStudentPortal(query = '') {
+export function openWorkspace(role, section = '', options = {}) {
   if (typeof window === 'undefined') return;
-  const authUrl = getAuthPortalUrl({ mode: 'register', portal: 'student', query });
+  const origins = {
+    student: import.meta.env?.VITE_STUDENT_PORTAL_URL,
+    agency: import.meta.env?.VITE_AGENCY_PORTAL_URL,
+    admin: import.meta.env?.VITE_ADMIN_PORTAL_URL,
+  };
+  const ports = { student: 3001, agency: 3005, admin: 3004 };
+  const local = import.meta.env.DEV && ['localhost', '127.0.0.1'].includes(window.location.hostname);
+  const target = origins[role] || (local && ports[role] ? `http://${window.location.hostname}:${ports[role]}` : '');
+  if (target) {
+    try {
+      const url = new URL(target);
+      if ((url.protocol === 'https:' || (local && url.protocol === 'http:' && ['localhost', '127.0.0.1'].includes(url.hostname)))
+          && !url.username && !url.password) {
+        const parameters = new URLSearchParams(options);
+        url.hash = '/' + section + (parameters.size ? '?' + parameters : '');
+        window.location.assign(url.href);
+        return;
+      }
+    } catch { /* Use the configured sign-in destination below. */ }
+  }
+  const authUrl = getAuthPortalUrl({ mode: 'login', portal: role });
   if (authUrl) {
     window.location.assign(authUrl);
     return;
   }
-  const externalBase =
-    typeof import.meta !== 'undefined' && import.meta.env?.VITE_STUDENT_PORTAL_URL
-      ? String(import.meta.env.VITE_STUDENT_PORTAL_URL).replace(/\/$/, '')
-      : '';
-  if (externalBase) {
-    window.location.assign(`${externalBase}${query || ''}`);
+  navigateTo(role === 'student' ? '/scholarships' : '/faq');
+}
+
+export function openStudentPortal(query = '') {
+  if (typeof window === 'undefined') return;
+  const scheme = new URLSearchParams(query).get('scheme');
+  if (scheme) {
+    openWorkspace('student', 'scholarships', { scheme });
     return;
   }
-  navigateTo(query ? `/scholarships${query}` : '/scholarships');
+  const registration = getAuthPortalUrl({ mode: 'register', portal: 'student' });
+  if (registration) window.location.assign(registration);
+  else openWorkspace('student');
 }
 
 /**

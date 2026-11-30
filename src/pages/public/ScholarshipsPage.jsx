@@ -6,15 +6,15 @@ import EditorialHeader from '../../components/sections/EditorialHeader';
 import ClosingCtaSection from '../../components/sections/ClosingCtaSection';
 import FramerCard from '../../components/common/FramerCard';
 import FaqAccordion from '../../components/sections/FaqAccordion';
-import NewsletterSection from '../../components/landing/NewsletterSection';
 import ScholarshipFilterBar from '../../components/landing/ScholarshipFilterBar';
 import ScholarshipGrid from '../../components/landing/ScholarshipGrid';
 import { Art } from '../../components/framer/FramerArtwork';
-import { MOCK_SCHOLARSHIPS } from '../../services/mockScholarships';
+import { usePublicScholarships } from '../../services/scholarships';
 import { getCategoryGroup, shareOnWhatsApp } from '../../utils/eligibility';
 import { navigateTo } from '../../utils/navigation';
 
 const SHORTLIST_KEY = 'cs_shortlist';
+const NO_SCHOLARSHIPS = [];
 
 function readFiltersFromSearch(searchStr = '') {
   if (typeof window === 'undefined' && !searchStr) {
@@ -49,6 +49,8 @@ export default function ScholarshipsPage({
   onNavigateStudentWorkspace = () => {},
 }) {
   const { t } = useTranslation(['pages', 'landing']);
+  const directory = usePublicScholarships();
+  const scholarships = directory.data || NO_SCHOLARSHIPS;
   const initialSearch =
     locationSearch || (typeof window !== 'undefined' ? window.location.search : '');
   const initial = useMemo(() => readFiltersFromSearch(initialSearch), [initialSearch]);
@@ -131,7 +133,7 @@ export default function ScholarshipsPage({
   };
 
   const filteredScholarships = useMemo(() => {
-    const list = MOCK_SCHOLARSHIPS.filter((s) => {
+    const list = scholarships.filter((s) => {
       if (onlySaved && !savedIds.includes(s.id)) return false;
 
       if (selectedCategory !== 'All' && getCategoryGroup(s.category) !== selectedCategory) {
@@ -172,7 +174,7 @@ export default function ScholarshipsPage({
       if (sortBy === 'cutoff') return (a.minPercentage || 0) - (b.minPercentage || 0);
       return Date.parse(a.deadline) - Date.parse(b.deadline);
     });
-  }, [onlySaved, savedIds, selectedCategory, selectedLevel, debouncedQuery, sortBy]);
+  }, [scholarships, onlySaved, savedIds, selectedCategory, selectedLevel, debouncedQuery, sortBy]);
 
   const rawBenefits = t('pages:directory.benefits', { returnObjects: true });
   const benefits = Array.isArray(rawBenefits) ? rawBenefits : [];
@@ -222,7 +224,12 @@ export default function ScholarshipsPage({
             searchInputRef={searchInputRef}
           />
 
-          <ScholarshipGrid
+          {directory.loading ? <p role="status">Loading scholarships…</p> : directory.error ? (
+            <div role="alert">
+              <p>Could not load the scholarship directory.</p>
+              <button type="button" onClick={directory.retry} className="mt-3 rounded-lg border px-4 py-2">Try again</button>
+            </div>
+          ) : <ScholarshipGrid
             id="scholarships-catalog-grid"
             scholarships={filteredScholarships}
             savedIds={savedIds}
@@ -237,7 +244,7 @@ export default function ScholarshipsPage({
               )
             }
             onResetFilters={resetFilters}
-          />
+          />}
         </div>
       </section>
 
@@ -302,7 +309,6 @@ export default function ScholarshipsPage({
       </section>
 
       <div className="pb-6">
-        <NewsletterSection />
       </div>
     </PublicLayout>
   );
