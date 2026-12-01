@@ -90,15 +90,40 @@ export default function ScholarshipDetailPage({
   }
 
   const rawRequirements = t('landing:scholarshipModal.documents', { returnObjects: true });
-  const requirements = Array.isArray(rawRequirements) ? rawRequirements : [];
+  const fallbackRequirements = Array.isArray(rawRequirements)
+    ? rawRequirements.map((r) => ({ label: r, required: true, reason: '' }))
+    : [];
+  const requirements = Array.isArray(scholarship.requiredDocuments) && scholarship.requiredDocuments.length > 0
+    ? scholarship.requiredDocuments.map((d) => ({
+        label: d.label || d.docType || 'Supporting document',
+        required: d.required !== false,
+        reason: d.reason || '',
+        formats: Array.isArray(d.acceptedFormats) ? d.acceptedFormats.join(', ') : '',
+      }))
+    : fallbackRequirements;
   const rawStages = t('pages:schemeDetail.stages', { returnObjects: true });
-  const stages = Array.isArray(rawStages) ? rawStages : [];
+  const stages = Array.isArray(scholarship.selectionStages) && scholarship.selectionStages.length > 0
+    ? scholarship.selectionStages
+    : (Array.isArray(rawStages) ? rawStages : []);
   const rawAudiences = t('pages:schemeDetail.audiences', { returnObjects: true });
-  const audiences = Array.isArray(rawAudiences) ? rawAudiences : [];
+  const audiences = Array.isArray(scholarship.targetAudience) && scholarship.targetAudience.length > 0
+    ? scholarship.targetAudience.map((title) => ({ title }))
+    : (Array.isArray(rawAudiences) ? rawAudiences : []);
+
+  const isPartnerExternal = scholarship.sourceType === 'AGENCY' && typeof scholarship.applicationUrl === 'string' && scholarship.applicationUrl.startsWith('https://');
+  const applyButtonLabel = !scholarship.isOpen
+    ? 'Browse scholarships'
+    : isPartnerExternal
+      ? 'Apply on Partner Portal'
+      : t('landing:scholarshipModal.applyCta');
 
   const handleApplyWithIntent = () => {
     if (!scholarship.isOpen) {
       navigateTo('/scholarships');
+      return;
+    }
+    if (isPartnerExternal) {
+      window.open(scholarship.applicationUrl, '_blank', 'noopener,noreferrer');
       return;
     }
     const query = `?scheme=${encodeURIComponent(scholarship.id)}`;
@@ -126,7 +151,7 @@ export default function ScholarshipDetailPage({
       <section aria-label={scholarship.title} className="w-full p-2 md:p-3">
         <div className="relative rounded-[28px] overflow-hidden bg-[#16171B] pt-[120px] md:pt-[160px] xl:pt-[190px] px-5 md:px-8 xl:px-9 pb-8 md:pb-10">
           <img
-            src={getSchemeImage(scholarship.id)}
+            src={getSchemeImage(scholarship)}
             alt={scholarship.title}
             className="absolute inset-0 w-full h-full object-cover object-center opacity-55"
           />
@@ -219,7 +244,7 @@ export default function ScholarshipDetailPage({
 
               <div className="flex flex-col gap-2 pt-1">
                 <RollingButton
-                  label={scholarship.isOpen ? t('landing:scholarshipModal.applyCta') : 'Browse scholarships'}
+                  label={applyButtonLabel}
                   variant="dark"
                   className="w-full justify-center"
                   onClick={handleApplyWithIntent}
@@ -310,18 +335,31 @@ export default function ScholarshipDetailPage({
               {t('pages:schemeDetail.requirementsTitle')}
             </h2>
             <div className="flex flex-col gap-2.5">
-              {requirements.map((req) => (
+              {requirements.map((req, idx) => (
                 <div
-                  key={req}
-                  className="bg-[#f4f4f5] rounded-[16px] p-[18px] flex items-center gap-4 border border-[rgba(23,23,23,0.06)]"
+                  key={`${req.label}-${idx}`}
+                  className="bg-[#f4f4f5] rounded-[16px] p-[18px] flex items-start gap-4 border border-[rgba(23,23,23,0.06)]"
                 >
                   <span
                     aria-hidden="true"
-                    className="w-7 h-7 rounded-full bg-[#171717] text-white flex items-center justify-center shrink-0"
+                    className="w-7 h-7 rounded-full bg-[#171717] text-white flex items-center justify-center shrink-0 mt-0.5"
                   >
                     <Check className="w-3.5 h-3.5 stroke-[2.4]" />
                   </span>
-                  <span className="text-[15px] font-medium text-[#171717]">{req}</span>
+                  <div className="flex-1 min-w-0 space-y-1">
+                    <div className="flex items-center justify-between gap-2 flex-wrap">
+                      <span className="text-[15px] font-medium text-[#171717]">{req.label}</span>
+                      <span className={`text-[11px] font-medium px-2.5 py-0.5 rounded-full ${req.required ? 'bg-[#171717] text-white' : 'bg-white text-[#52525b] border border-[rgba(23,23,23,0.1)]'}`}>
+                        {req.required ? 'Mandatory' : 'Optional'}
+                      </span>
+                    </div>
+                    {req.reason && (
+                      <p className="text-[13px] text-[#52525b] leading-relaxed">{req.reason}</p>
+                    )}
+                    {req.formats && (
+                      <p className="text-[11.5px] text-[#5f5f66]">Accepted: {req.formats}</p>
+                    )}
+                  </div>
                 </div>
               ))}
             </div>
@@ -451,7 +489,7 @@ export default function ScholarshipDetailPage({
         eyebrow={t('pages:schemeDetail.closingCta.eyebrow')}
         title={t('pages:schemeDetail.closingCta.title')}
         description={t('pages:schemeDetail.closingCta.description')}
-        buttonLabel={scholarship.isOpen ? t('landing:scholarshipModal.applyCta') : 'Browse scholarships'}
+        buttonLabel={applyButtonLabel}
         onAction={handleApplyWithIntent}
         variant="sheet"
       />

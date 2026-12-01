@@ -27,8 +27,54 @@ async function read(path, signal) {
   return response.json();
 }
 
+export function resolveApiMediaUrl(path) {
+  if (!path) return '';
+  if (/^https?:\/\//i.test(path) || path.startsWith('/images/') || path.startsWith('/hero-') || path.startsWith('/lpu-') || path.startsWith('/scholars-')) {
+    return path;
+  }
+  if (path.startsWith('/api/')) {
+    try {
+      return new URL(path, apiOrigin()).href;
+    } catch {
+      return path;
+    }
+  }
+  return path;
+}
+
 function toListing(item) {
-  return { ...item, id: item.code, tags: Array.isArray(item.tags) ? item.tags : [] };
+  return {
+    ...item,
+    id: item.code || item.id,
+    imageUrl: resolveApiMediaUrl(item.imageUrl || ''),
+    tags: Array.isArray(item.tags) ? item.tags : [],
+    requiredDocuments: Array.isArray(item.requiredDocuments) ? item.requiredDocuments : [],
+    selectionStages: Array.isArray(item.selectionStages) ? item.selectionStages : [],
+    targetAudience: Array.isArray(item.targetAudience) ? item.targetAudience : [],
+    customSteps: Array.isArray(item.customSteps) ? item.customSteps : [],
+  };
+}
+
+function toPartnerListing(item) {
+  const minPct = item.minimumPercentage !== null && item.minimumPercentage !== undefined
+    ? Number(item.minimumPercentage)
+    : 0;
+  return {
+    ...item,
+    id: item.id,
+    code: item.id,
+    sourceType: item.sourceType || 'AGENCY',
+    trustLabel: item.trustLabel || 'Verified Partner Listing',
+    minPercentage: Number.isFinite(minPct) ? minPct : 0,
+    maxAnnualIncome: item.maximumIncome ?? null,
+    isOpen: item.isOpen !== false,
+    imageUrl: resolveApiMediaUrl(item.imageUrl || ''),
+    tags: Array.isArray(item.tags) ? item.tags : [],
+    requiredDocuments: Array.isArray(item.requiredDocuments) ? item.requiredDocuments : [],
+    selectionStages: Array.isArray(item.selectionStages) ? item.selectionStages : [],
+    targetAudience: Array.isArray(item.targetAudience) ? item.targetAudience : [],
+    customSteps: Array.isArray(item.customSteps) ? item.customSteps : [],
+  };
 }
 
 async function list({ signal, featured }) {
@@ -41,7 +87,28 @@ async function list({ signal, featured }) {
     results.push(...payload.results.map(toListing));
     offset = payload.nextOffset;
   } while (!featured && Number.isInteger(offset) && offset > 0);
+
+  try {
+    const partnerSearch = new URLSearchParams({ limit: featured ? '4' : '100', offset: '0' });
+    const partnerPayload = await read(`/api/v1/marketplace/opportunities/?${partnerSearch}`, signal);
+    if (Array.isArray(partnerPayload?.results)) {
+      results.push(...partnerPayload.results.map(toPartnerListing));
+    }
+  } catch {
+    // Partner directory degrades gracefully when marketplace feed is unavailable.
+  }
   return results;
+}
+
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+async function readDetail(schemeId, signal) {
+  if (UUID_RE.test(schemeId)) {
+    const opp = await read(`/api/v1/marketplace/opportunities/${encodeURIComponent(schemeId)}/`, signal).catch(() => null);
+    if (opp) return toPartnerListing(opp);
+  }
+  const item = await read(`/api/v1/schemes/${encodeURIComponent(schemeId)}/?include_demo=false`, signal);
+  return item ? toListing(item) : null;
 }
 
 export function usePublicScholarships({ schemeId, featured = false } = {}) {
@@ -52,7 +119,7 @@ export function usePublicScholarships({ schemeId, featured = false } = {}) {
     const controller = new AbortController();
     const signal = controller.signal;
     const operation = schemeId
-      ? read(`/api/v1/schemes/${encodeURIComponent(schemeId)}/?include_demo=false`, signal).then(item => item && toListing(item))
+      ? readDetail(schemeId, signal)
       : list({ signal, featured });
     operation.then(data => { if (!signal.aborted) setState({ key, data }); })
       .catch(error => { if (!signal.aborted) setState({ key, error }); });

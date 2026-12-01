@@ -7,8 +7,12 @@ const SCHEME_IMAGES = {
   'lpu-research-2026': '/images/card-marketing.jpg',
 };
 
-export function getSchemeImage(id) {
-  return SCHEME_IMAGES[id] || '/images/card-code.jpg';
+export function getSchemeImage(schemeOrId) {
+  if (schemeOrId && typeof schemeOrId === 'object') {
+    if (schemeOrId.imageUrl) return schemeOrId.imageUrl;
+    return SCHEME_IMAGES[schemeOrId.id || schemeOrId.code] || '/images/card-code.jpg';
+  }
+  return SCHEME_IMAGES[schemeOrId] || '/images/card-code.jpg';
 }
 
 export function getCategoryGroup(category = '') {

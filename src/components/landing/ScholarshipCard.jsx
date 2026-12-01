@@ -61,7 +61,7 @@ export default function ScholarshipCard({
           >
             <ZoomMedia className="w-full h-full">
               <img
-                src={getSchemeImage(scholarship.id)}
+                src={getSchemeImage(scholarship)}
                 alt={scholarship.title}
                 className="w-full h-full object-cover object-center"
                 loading="lazy"
@@ -69,9 +69,16 @@ export default function ScholarshipCard({
             </ZoomMedia>
           </button>
 
-          <span className="pointer-events-none absolute top-3 left-3 bg-white/95 backdrop-blur-xs text-[#171717] text-[11px] font-medium px-3 py-1 rounded-full border border-[rgba(23,23,23,0.08)]">
-            {scholarship.educationLevel}
-          </span>
+          <div className="pointer-events-none absolute top-3 left-3 flex flex-wrap gap-1.5">
+            <span className="bg-white/95 backdrop-blur-xs text-[#171717] text-[11px] font-medium px-3 py-1 rounded-full border border-[rgba(23,23,23,0.08)]">
+              {scholarship.educationLevel}
+            </span>
+            {scholarship.sourceType === 'AGENCY' && (
+              <span className="bg-[#171717]/90 text-white text-[11px] font-medium px-2.5 py-1 rounded-full">
+                External Partner
+              </span>
+            )}
+          </div>
 
           <button
             type="button"
