@@ -60,3 +60,10 @@ export function usePublicScholarships({ schemeId, featured = false } = {}) {
   }, [key, schemeId, featured]);
   return { ...(state?.key === key ? state : { loading: true }), retry: () => setVersion(count => count + 1) };
 }
+
+export async function fetchSchemeMatches({ percentage, income } = {}) {
+  const qs = new URLSearchParams({ include_demo: 'false' });
+  if (percentage !== '' && percentage !== undefined) qs.set('percentage', String(percentage));
+  if (income !== '' && income !== undefined) qs.set('income', String(income));
+  return read(`/api/v1/schemes/match/?${qs}`);
+}

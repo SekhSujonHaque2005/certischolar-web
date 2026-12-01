@@ -9,7 +9,7 @@ import FaqAccordion from '../../components/sections/FaqAccordion';
 import ScholarshipFilterBar from '../../components/landing/ScholarshipFilterBar';
 import ScholarshipGrid from '../../components/landing/ScholarshipGrid';
 import { Art } from '../../components/framer/FramerArtwork';
-import { usePublicScholarships } from '../../services/scholarships';
+import { fetchSchemeMatches, usePublicScholarships } from '../../services/scholarships';
 import { getCategoryGroup, shareOnWhatsApp } from '../../utils/eligibility';
 import { navigateTo } from '../../utils/navigation';
 
@@ -61,6 +61,10 @@ export default function ScholarshipsPage({
   const [sortBy, setSortBy] = useState(initial.sort);
   const [onlySaved, setOnlySaved] = useState(false);
   const [savedIds, setSavedIds] = useState(readShortlist);
+  const [viewMode, setViewMode] = useState('grid');
+  const [fitInput, setFitInput] = useState({ percentage: '', income: '' });
+  const [fitMatches, setFitMatches] = useState(null);
+  const [fitBusy, setFitBusy] = useState(false);
   const searchInputRef = useRef(null);
   const lastExternalSearchRef = useRef(initialSearch);
 
@@ -130,6 +134,23 @@ export default function ScholarshipsPage({
     setSelectedLevel('All');
     setSortBy('deadline');
     setOnlySaved(false);
+  };
+
+  const runFitCheck = async (e) => {
+    e.preventDefault();
+    setFitBusy(true);
+    try {
+      const payload = await fetchSchemeMatches({
+        percentage: fitInput.percentage,
+        income: fitInput.income,
+      });
+      const byCode = Object.fromEntries((payload?.results || []).map((item) => [item.code, item]));
+      setFitMatches(byCode);
+    } catch {
+      setFitMatches(null);
+    } finally {
+      setFitBusy(false);
+    }
   };
 
   const filteredScholarships = useMemo(() => {
@@ -224,14 +245,116 @@ export default function ScholarshipsPage({
             searchInputRef={searchInputRef}
           />
 
-          {directory.loading ? <p role="status">Loading scholarships…</p> : directory.error ? (
+          <div className="rounded-2xl border border-neutral-200 bg-neutral-50 p-4 md:p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+            <form onSubmit={runFitCheck} className="flex flex-wrap items-end gap-3">
+              <div>
+                <label htmlFor="fit-pct" className="block text-xs font-semibold text-neutral-700 mb-1">
+                  Your marks (%)
+                </label>
+                <input
+                  id="fit-pct"
+                  type="number"
+                  step="0.1"
+                  min="0"
+                  max="100"
+                  value={fitInput.percentage}
+                  onChange={(e) => setFitInput({ ...fitInput, percentage: e.target.value })}
+                  placeholder="e.g. 88"
+                  className="w-28 rounded-xl border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-900"
+                />
+              </div>
+              <div>
+                <label htmlFor="fit-inc" className="block text-xs font-semibold text-neutral-700 mb-1">
+                  Annual income (INR)
+                </label>
+                <input
+                  id="fit-inc"
+                  type="number"
+                  min="0"
+                  value={fitInput.income}
+                  onChange={(e) => setFitInput({ ...fitInput, income: e.target.value })}
+                  placeholder="e.g. 200000"
+                  className="w-36 rounded-xl border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-900"
+                />
+              </div>
+              <button
+                type="submit"
+                disabled={fitBusy}
+                className="rounded-full bg-neutral-900 px-4 py-2 text-sm font-semibold text-white hover:bg-neutral-800 transition-colors"
+              >
+                {fitBusy ? 'Scoring...' : 'Check Eligibility Fit'}
+              </button>
+              {fitMatches && (
+                <button
+                  type="button"
+                  onClick={() => setFitMatches(null)}
+                  className="text-xs font-semibold text-neutral-700 underline px-2 py-2"
+                >
+                  Clear fit score
+                </button>
+              )}
+            </form>
+
+            <div className="flex items-center gap-2" role="group" aria-label="Catalog display view">
+              <button
+                type="button"
+                aria-pressed={viewMode === 'grid'}
+                onClick={() => setViewMode('grid')}
+                className={`rounded-full px-4 py-2 text-xs font-semibold border transition-colors ${
+                  viewMode === 'grid' ? 'bg-neutral-900 text-white border-neutral-900' : 'bg-white text-neutral-700 border-neutral-300'
+                }`}
+              >
+                Catalog Grid
+              </button>
+              <button
+                type="button"
+                aria-pressed={viewMode === 'calendar'}
+                onClick={() => setViewMode('calendar')}
+                className={`rounded-full px-4 py-2 text-xs font-semibold border transition-colors ${
+                  viewMode === 'calendar' ? 'bg-neutral-900 text-white border-neutral-900' : 'bg-white text-neutral-700 border-neutral-300'
+                }`}
+              >
+                Deadline Calendar
+              </button>
+            </div>
+          </div>
+
+          {directory.loading ? <p role="status">Loading scholarships...</p> : directory.error ? (
             <div role="alert">
               <p>Could not load the scholarship directory.</p>
               <button type="button" onClick={directory.retry} className="mt-3 rounded-lg border px-4 py-2">Try again</button>
             </div>
+          ) : viewMode === 'calendar' ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {[...filteredScholarships]
+                .sort((a, b) => String(a.deadline || '').localeCompare(String(b.deadline || '')))
+                .map((s) => {
+                  const match = fitMatches?.[s.code];
+                  return (
+                    <div key={s.id} className="rounded-2xl border border-neutral-200 bg-white p-5 flex flex-col justify-between gap-3">
+                      <div className="space-y-1.5">
+                        <div className="flex items-center justify-between gap-2 text-xs font-semibold">
+                          <span className="rounded-full bg-neutral-100 px-2.5 py-1 text-neutral-800">Cutoff: {s.deadline}</span>
+                          {match && <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-emerald-800">{match.matchScore}% Fit</span>}
+                        </div>
+                        <h3 className="text-base font-bold text-neutral-900">{s.title}</h3>
+                        <p className="text-sm font-semibold text-[#c23b12]">{s.benefit}</p>
+                        <p className="text-xs text-neutral-600">{s.publisher} | Seats: {s.quotaSeats || 'Open'}</p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => navigateTo(`/scholarships/${encodeURIComponent(s.id)}`)}
+                        className="rounded-full border border-neutral-300 px-4 py-2 text-xs font-semibold text-neutral-900 hover:bg-neutral-50 text-center"
+                      >
+                        Inspect Timeline &amp; Eligibility
+                      </button>
+                    </div>
+                  );
+                })}
+            </div>
           ) : <ScholarshipGrid
             id="scholarships-catalog-grid"
-            scholarships={filteredScholarships}
+            scholarships={filteredScholarships.map((s) => (fitMatches?.[s.code] ? { ...s, matchScore: fitMatches[s.code].matchScore } : s))}
             savedIds={savedIds}
             onToggleSave={toggleSave}
             onViewDetails={(s) => navigateTo(`/scholarships/${encodeURIComponent(s.id)}`)}
